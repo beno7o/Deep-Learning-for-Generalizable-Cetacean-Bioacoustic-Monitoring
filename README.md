@@ -39,8 +39,9 @@ clearly better**: +6 points accuracy, +0.06–0.08 macro-F1 over the best tuned 
 | Perch-Hoplite database + similarity search | done |
 | Hoplite active learning | not yet |
 | Next ideas: see "Open questions / next steps" | |
-| DCLDE killer whale dataset: read paper, inspect a small sample | **next step** |
-| DCLDE cross-dataset generalization experiments | later |
+| DCLDE 2027: per-deployment summary of the annotations (no audio yet) | done (first version) |
+| DCLDE: label / split rules, checkpoint with Mohammed, subset download | **next step** |
+| DCLDE: train on some deployments, test on an unseen one (EfficientNet vs Perch 2.0) | after the subset is chosen |
 
 ## Folder structure (REPSOL layout)
 
@@ -64,6 +65,7 @@ onlab-cetacean/
 │   └── Evaluation.ipynb          # ⭐ final comparison of all runs
 ├── Models_output/                # checkpoints (*_best_NN.pth, auto-numbered) + training histories
 ├── outputs/
+│   ├── dclde/                    # DCLDE 2027 deployment summary + same-hour overlap check
 │   ├── exploration/              # dataset exploration figures
 │   ├── evaluation/               # metrics, reports, confusion matrices, per-class F1, predictions,
 │   │                             #   experiments.csv (every seed), final_comparison.csv/.png
@@ -75,6 +77,9 @@ onlab-cetacean/
     ├── augment.py                # random low-pass, SpecAugment, noise
     ├── evaluate.py               # predictions, metrics, saved reports
     ├── plot_analysis.py          # learning curves, confusion matrix, per-class F1
+    ├── DCLDE/
+    │   ├── deployments.csv       # hand-made deployment table (paper Table 1 + provider sections, bucket sizes)
+    │   └── summary.py            # per-deployment summary of Annotations.csv → outputs/dclde/
     ├── EfficientNet/
     │   ├── model.py              # EfficientNet-B0 for 1-channel spectrograms
     │   ├── train.py              # Trainer (2025 recipe by default; every change is a parameter)
@@ -105,6 +110,9 @@ D:\UNI&WORK\Watkins\              # config.DATA_ROOT (override with env var WATK
 ├── Hoplite\watkins_perch_v2\     # Hoplite database (SQLite + USearch index) of the same embeddings
 └── old\                          # 2025 metadata + splits, index.csv (reference only)
 ```
+
+DCLDE 2027 (Phase 2): so far only `Annotations.csv` (50 MB, from the public NOAA/NCEI bucket), in `config.DCLDE_ROOT`
+(override with env var `DCLDE_ROOT`). Audio goes to the external drive once the subset is chosen.
 
 ## Pipeline
 
@@ -303,7 +311,8 @@ See `Models/Evaluation.ipynb`, `outputs/evaluation/final_comparison.png`.
 
 - Combine both: fine-tune Perch, or a small MLP / ensemble of Perch + EfficientNet (they fail on different species).
 - Recording-balanced sampling (a few long recordings dominate training), per-frequency background removal.
-- **Next:** read the DCLDE paper, inspect a small sample (sites, years, hydrophones, annotation format), propose a subset.
+- **Next (Phase 2):** the DCLDE 2027 summary is done ([`outputs/dclde/deployment_summary.md`](outputs/dclde/deployment_summary.md));
+  write the label / split rules, propose three independent deployments, then train on some deployments and test on an unseen one.
 - Cross-dataset test: train on Watkins, test on DCLDE killer whale (and later DCLDE sites against each other).
 - Hoplite active learning; similarity search restricted to other deployments.
 - Compare more embedding models available in Hoplite (BirdNET, SurfPerch, AVES), as in the Perch 2.0 paper.

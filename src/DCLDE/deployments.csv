@@ -1,0 +1,33 @@
+dataset,provider,location,lat,lon,depth_m,fs_khz,recorder,kw_labels,bucket_folder,audio_gb,audio_files,notes
+HaroStraitNorth,JASCO_VFPA,Haro Strait (northbound lane),48.52,-123.19,251,96,AMAR,complete,vfpa/audio/vfpa-harostrait-nb,74.13,143,Shipping lane; files chosen by a detector before annotation
+HaroStraitSouth,JASCO_VFPA,Haro Strait (southbound lane),48.52,-123.21,210,96,AMAR,complete,vfpa/audio/vfpa-harostrait-sb,71.53,138,Shipping lane; files chosen by a detector before annotation
+BoundaryPass,JASCO_VFPA,Boundary Pass,48.76,-123.07,193,128,AMAR 418,complete,vfpa/audio/boundarypass,6.22,9,Fs 128 kHz in Table 1 but 96 kHz in the text
+StraitofGeorgia,JASCO_VFPA_ONC,Strait of Georgia ULS,49.04,-123.32,168,64,GeoSpectrum M8,complete,vfpa/audio/straitofgeorgia_globus-robertsbank,3.46,42,64 kHz until 2017 then 128 kHz
+LimeKiln,SMRUConsulting,"Lime Kiln, San Juan Island",48.51,-123.15,23,150,Reson TC4032 (cabled),complete,smru/audio/lime-kiln,4.44,148,Fs 150 kHz in Table 1 but 250 kHz in the text; periods with visually confirmed killer whales or humpbacks
+BarkleyCanyon,ONC,Barkley Canyon upper slope,48.43,-126.17,168,64,Ocean Sonics SC2,complete,onc/audio/barkleycanyon,70.99,1233,Depth 40 m in Table 1 but 168 m in the text; ADCP clicks every 2 s and tones at 12.5 and 25 kHz; dolphins (Lb/Lo) labelled UndBio; empty KW_certain means certain
+orcasound_lab,OrcaSound,"Orcasound Lab, San Juan Island",48.52,-123.16,8,48,"Various (HTI-99, AS-1, ITC1032)",complete,orcasound/audio/orcasound_lab,3.44,384,Lossy streamed audio; some files 20 kHz; 16.5 kHz low-pass; Abiotic labels are whole-file and unvalidated
+bush_point,OrcaSound,"Bush Point, Whidbey Island",48.03,-122.61,12.5,48,CRT26-08,complete,orcasound/audio/bush_point,1.12,194,Lossy streamed audio; 16.5 kHz low-pass; Abiotic labels are whole-file and unvalidated
+port_townsend,OrcaSound,Port Townsend,48.14,-122.76,8,48,LabCore-40 / CRT26-08,complete,orcasound/audio/port_townsend,1.24,109,Lossy streamed audio; 16.5 kHz low-pass; Abiotic labels are whole-file and unvalidated
+Cpe_Elz,SIO,Cape Elizabeth (Washington outer coast),47.36,-124.68,100,200,HARP,complete (pulsed calls),scripps/audio/ce,24.08,49,Whistles only partly annotated; HARP self-noise labelled Abiotic
+Quin_Can,SIO,Quinault Canyon (Washington outer coast),47.50,-125.35,1400,200,HARP,complete (pulsed calls),scripps/audio/qc,22.26,31,Whistles only partly annotated
+Tekteksen,SIMRES,"East Point, Saturna Island (Boundary Pass)",48.78,-123.05,18,64,Ocean Sonics icListen (cabled),complete,simres/audio/eastpoint,5.85,143,Depth 27 m in Table 1 but 18 m in the text; recorded at 128 kHz and decimated to 64 kHz; low-confidence calls have KW_certain 0
+WVanIsl,DFO_CRP,West Vancouver Island (exact location not public),,,114,16.384,AURAL-M2,detector-based,dfo_crp/audio/wvanisl,24.88,5644,PAMGuard detections (800 Hz high-pass) reviewed by experts; one call can be several boxes; the paper's Table 2 swaps the two DFO CRP rows
+NorthBc,DFO_CRP,Northern mainland BC (exact location not public),,,35,16,SM2M,detector-based,dfo_crp/audio/northbc,8.42,3730,PAMGuard detections (800 Hz high-pass) reviewed by experts; one call can be several boxes
+CarmanahPt,DFO_WDLP,Carmanah Point (exact location not public),,,55,192,SoundTrap ST600 HF,partial,dfo_wdlp/audio/carmanahpt,17.56,254,Only calls found by the PAMGuard detector are labelled
+StrGeoN1,DFO_WDLP,Strait of Georgia North 1 (exact location not public),,,72,256,AMAR 610,partial,dfo_wdlp/audio/strgeon1,32.44,176,Bucket folder probably also holds StrGeoN2 (to check); only detector-found calls labelled
+StrGeoN2,DFO_WDLP,Strait of Georgia North 2 (exact location not public),,,72,256,AMAR 617,partial,dfo_wdlp/audio/strgeon1,,,Audio probably in the strgeon1 folder (to check); only detector-found calls labelled
+StrGeoS1,DFO_WDLP,Strait of Georgia South 1 (exact location not public),,,193,256,AMAR 607,partial,dfo_wdlp/audio/strgeos1,46.26,251,Bucket folder probably also holds StrGeoS2 (to check); only detector-found calls labelled
+StrGeoS2,DFO_WDLP,Strait of Georgia South 2 (exact location not public),,,193,256,AMAR 779,partial,dfo_wdlp/audio/strgeos1,,,Audio probably in the strgeos1 folder (to check); only detector-found calls labelled
+SwanChan,DFO_WDLP,Swanson Channel (exact location not public),,,245,256,AMAR 777,partial,dfo_wdlp/audio/swanchan,49.95,271,Only calls found by the PAMGuard detector are labelled
+Field_HTI,UAF_NGOS,Prince William Sound and Kenai Fjords (focal follows),60.15,-147.59,8-10,24,HTI-96-min + TASCAM DR100,complete (pulsed calls),uaf/audio/field,1146.91,51,Field folder holds both field datasets (1.15 TB); killer whales only
+Field_SondTrap,UAF_NGOS,Prince William Sound and Kenai Fjords (focal follows),60.15,-147.59,20-30,24,SoundTrap ST300,complete (pulsed calls),uaf/audio/field,,,Audio in the field folder; killer whales only
+HE_67391498,UAF_NGOS,Hinchinbrook Entrance,60.31,-146.97,42,24,SoundTrap ST300,complete (pulsed calls),uaf/audio/he,0.21,15,Folder holds both HE moorings; duty-cycled; killer whales only
+HE_67424266,UAF_NGOS,Hinchinbrook Entrance,60.31,-146.97,42,24,SoundTrap ST300,complete (pulsed calls),uaf/audio/he,,,Duty-cycled; killer whales only
+KB_5354,UAF_NGOS,Kachemak Bay,59.88,-151.85,21,24,SoundTrap ST300,complete (pulsed calls),uaf/audio/kb,0.46,32,Folder holds all three KB moorings; duty-cycled; killer whales only
+KB_67383303,UAF_NGOS,Kachemak Bay,59.88,-151.85,21,24,SoundTrap ST300,complete (pulsed calls),uaf/audio/kb,,,Duty-cycled; killer whales only
+KB_67424266,UAF_NGOS,Kachemak Bay,59.88,-151.85,21,24,SoundTrap ST300,complete (pulsed calls),uaf/audio/kb,,,Duty-cycled; killer whales only
+MS_5360,UAF_NGOS,Montague Strait,60.18,-147.82,35,24,SoundTrap ST500,complete (pulsed calls),uaf/audio/ms,0.59,41,Folder holds all three MS moorings; duty-cycled; killer whales only
+MS_671879205,UAF_NGOS,Montague Strait,60.18,-147.82,35,24,SoundTrap ST500,complete (pulsed calls),uaf/audio/ms,,,Duty-cycled; killer whales only
+MS_6897,UAF_NGOS,Montague Strait,60.18,-147.82,35,24,SoundTrap ST600,complete (pulsed calls),uaf/audio/ms,,,Duty-cycled; killer whales only
+RB_335826997,UAF_NGOS,Resurrection Bay,59.73,-149.53,34,24,SoundTrap ST300,complete (pulsed calls),uaf/audio/rb,0.03,3,Folder holds both RB moorings; duty-cycled; killer whales only
+RB_67424266,UAF_NGOS,Resurrection Bay,59.73,-149.53,34,24,SoundTrap ST300,complete (pulsed calls),uaf/audio/rb,,,Duty-cycled; killer whales only

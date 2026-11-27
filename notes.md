@@ -67,11 +67,36 @@ Short entries, newest at the bottom. This file feeds the supervisor updates; `RE
 - Nearest neighbour: same species 0.94, from the same recording 0.79; same species among other recordings only 0.59 (0.48 averaged over the 34 species with ≥ 3 recordings). → neighbours are mostly "same tape", same story as HDBSCAN.
 - Not done: Hoplite active-learning loop.
 - Repo published on GitHub (public, no data, no checkpoints).
+- README: clarified that 10 of the 44 species are not cetaceans (8 seals, walrus, West Indian manatee; 797 clips, ~6 %). All 44 kept so the results stay comparable to 2025.
+
+## 2026-11-19: Supervisor feedback
+- Mohammed is happy with the progress, especially the leakage / label checks and the clip-level vs recording-level gap. Perch 2.0 beating EfficientNet on unseen recordings is a good starting point.
+- His tasks for the next two weeks: (1) explore DCLDE 2027 and summarise the deployments before downloading audio; (2) start with killer whale vs other events and check how complete the annotations are (unannotated audio is not automatically negative); (3) split by deployment, and double-check that the Watkins recording IDs are independent sessions; (4) EfficientNet vs Perch 2.0 only, with comparable audio durations; (5) read the cascade paper (arXiv 2609.01792).
+
+## 2026-11-20: DCLDE first look + Watkins ID check (no downloads)
+- **DCLDE 2027** (paper Tables 1–2 + listing of the public NCEI bucket): 10 providers, ~32 deployments, 2011–2023, 16–250 kHz, 1.6 TB (1.15 TB is one UAF field-recording folder; most deployments 3–75 GB). One collated `Annotations.csv` (50 MB). Only files with annotations are archived.
+- **Annotation completeness:** killer whale calls are fully annotated for ONC, SMRU, SIO (pulsed calls), JASCO, SIMRES, Orcasound and UAF; humpback / other biological / abiotic sounds and killer whale clicks only partly, everywhere; DFO WDLP partly for all classes, DFO CRP detector-based.
+- **Cascade paper:** ResNet-18 detection + ecotype cascade, macro-F1 ≈ 0.96, but split by sound file with no per-deployment results; Perch 2.0 only compared for ecotypes. Like the Perch 2.0 marine paper, it never tests killer whale detection on an unseen deployment → our gap.
+- **Watkins IDs** (2025 table, data drive not connected): filenames = 5 digits + 3 characters; the first two digits run 49–99 → probably the year, so our "recording" = year + tape. 244 of 384 tapes have a neighbouring tape (same year, number ±2) with the same species → likely the same expedition. Merged into sessions: 151 groups (killer whale 65 → 15). The grouped split may still be slightly optimistic.
+- **Durations:** median Watkins clip 1.8 s; only 12 % are longer than 4.65 s, so EfficientNet (≈ 4.65 s) and Perch's first window (5 s) see almost the same audio. Perch's "mean of windows" (F1 0.568) uses the whole clip → the fair comparison is the first window: 0.543 vs 0.484.
+
+## 2026-11-27: Phase 2 plan + DCLDE annotation summary
+- Careful first: DCLDE summary table, label and split rules, Watkins session check, then a checkpoint email. Audio is downloaded only after Mohammed picks the subset.
+- Proposed subset: Barkley Canyon (ONC) + Lime Kiln (SMRU) + Cape Elizabeth (SIO): different providers, recorders, regions and years, all ≥ 64 kHz, each with confusing sounds (dolphins and humpbacks; humpbacks and vessels; recorder self-noise).
+- Task: killer whale vs everything else (certain killer whale calls only). Negatives = annotated other events + background windows only from files where killer whale calls are fully annotated (reported separately).
+- Setup: 5 s windows at 32 kHz for both models; leave one deployment out + by-file split as the optimistic reference; PR-AUC + F1 at the validation threshold.
+- **Annotations downloaded** (`Annotations.csv`, 50 MB, checksum matches the bucket; no audio): 207,574 annotations, 13,084 files, 32 deployments, 10 providers. Humpback 124,977, killer whale 59,107, other biological 11,821, abiotic 11,669.
+- **Summary per deployment:** `outputs/dclde/deployment_summary.md` (code `src/DCLDE/summary.py`; hand-made deployment table `src/DCLDE/deployments.csv` from the paper + bucket sizes).
+- **The paper's Table 2 has mix-ups** (the CSV agrees with Table 1 and with itself): the two DFO CRP rows are swapped, the SIO ecotypes are swapped (Cape Elizabeth is mostly Bigg's, 1,928), and Tekteksen's 21 extra annotations are humpbacks. Depth / sample-rate conflicts between Table 1 and the text are noted in the deployment table.
+- **Same-hour killer whale calls** (`outputs/dclde/kw_hour_overlap.csv`): Haro Strait N + S share 54 hours → one deployment for splitting; Orcasound Lab shares 3 hours with Haro Strait and 3 with Lime Kiln; Cape Elizabeth and W. Vancouver Island share 5. The proposed trio shares none. "Same calls on different hydrophones" is not workable as an experiment.
+- To exclude later: 841 uncertain killer whale calls (449 at Tekteksen) and Orcasound's 668 whole-file Abiotic labels (no times). ONC leaves `KW_certain` empty, but the paper says it has no uncertain calls → treated as certain.
 
 ## Next
-- **DCLDE:** read the paper, inspect a small sample, propose a subset (next step after the update).
-- Ideas: fine-tune Perch / MLP / ensemble with EfficientNet; recording-balanced sampling; DCLDE cross-dataset test; other Hoplite models (BirdNET, SurfPerch, AVES); Hoplite active learning.
-- Send the update to Mohammed (overdue).
+- Write the task / label / split rules into the README.
+- Read the cascade paper; short "already done / our gap" note.
+- Watkins session check (needs the data drive): confirm the years, session-level split, rerun Perch + EfficientNet.
+- Checkpoint email to Mohammed (summary + proposed subset) → he picks → download audio → first experiment.
+- Later, only if they answer a specific question: more models (BirdNET, SurfPerch, AVES), few-shot adaptation to a new site, Hoplite active learning.
 
 ## Environment
 
