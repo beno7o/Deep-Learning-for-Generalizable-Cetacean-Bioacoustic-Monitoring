@@ -90,9 +90,11 @@ Short entries, newest at the bottom. This file feeds the supervisor updates; `RE
 - **The paper's Table 2 has mix-ups** (the CSV agrees with Table 1 and with itself): the two DFO CRP rows are swapped, the SIO ecotypes are swapped (Cape Elizabeth is mostly Bigg's, 1,928), and Tekteksen's 21 extra annotations are humpbacks. Depth / sample-rate conflicts between Table 1 and the text are noted in the deployment table.
 - **Same-hour killer whale calls** (`outputs/dclde/kw_hour_overlap.csv`): Haro Strait N + S share 54 hours → one deployment for splitting; Orcasound Lab shares 3 hours with Haro Strait and 3 with Lime Kiln; Cape Elizabeth and W. Vancouver Island share 5. The proposed trio shares none. "Same calls on different hydrophones" is not workable as an experiment.
 - To exclude later: 841 uncertain killer whale calls (449 at Tekteksen) and Orcasound's 668 whole-file Abiotic labels (no times). ONC leaves `KW_certain` empty, but the paper says it has no uncertain calls → treated as certain.
+- **Label and split rules** written into the README (section "DCLDE 2027: task, labels and splits") and applied in code (`src/DCLDE/rules.py`, counts in `outputs/dclde/after_rules.csv`). Dropped: 841 uncertain killer whale calls, 668 whole-file labels, 23 zero-length boxes, 18 boxes entirely above 16 kHz.
+- New rule: within each deployment as many negative as positive windows (other events first, background fills the rest). Lime Kiln and Cape Elizabeth are mostly killer whale, so otherwise the deployment itself would predict the label.
+- Proposed subset after the rules: Barkley Canyon 948 killer whale / 1,758 other events (47 days); Lime Kiln 1,261 / 325 (10 days); Cape Elizabeth 2,012 / 147 (34 days).
 
 ## Next
-- Write the task / label / split rules into the README.
 - Read the cascade paper; short "already done / our gap" note.
 - Watkins session check (needs the data drive): confirm the years, session-level split, rerun Perch + EfficientNet.
 - Checkpoint email to Mohammed (summary + proposed subset) → he picks → download audio → first experiment.

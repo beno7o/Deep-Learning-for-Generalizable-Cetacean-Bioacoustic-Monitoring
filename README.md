@@ -40,7 +40,8 @@ clearly better**: +6 points accuracy, +0.06–0.08 macro-F1 over the best tuned 
 | Hoplite active learning | not yet |
 | Next ideas: see "Open questions / next steps" | |
 | DCLDE 2027: per-deployment summary of the annotations (no audio yet) | done (first version) |
-| DCLDE: label / split rules, checkpoint with Mohammed, subset download | **next step** |
+| DCLDE: task, label and split rules (`src/DCLDE/rules.py`) | done |
+| DCLDE: checkpoint with Mohammed, subset download | **next step** |
 | DCLDE: train on some deployments, test on an unseen one (EfficientNet vs Perch 2.0) | after the subset is chosen |
 
 ## Folder structure (REPSOL layout)
@@ -79,7 +80,8 @@ onlab-cetacean/
     ├── plot_analysis.py          # learning curves, confusion matrix, per-class F1
     ├── DCLDE/
     │   ├── deployments.csv       # hand-made deployment table (paper Table 1 + provider sections, bucket sizes)
-    │   └── summary.py            # per-deployment summary of Annotations.csv → outputs/dclde/
+    │   ├── summary.py            # per-deployment summary of Annotations.csv → outputs/dclde/
+    │   └── rules.py              # task / label / split rules, applied to Annotations.csv
     ├── EfficientNet/
     │   ├── model.py              # EfficientNet-B0 for 1-channel spectrograms
     │   ├── train.py              # Trainer (2025 recipe by default; every change is a parameter)
@@ -306,6 +308,57 @@ See `Models/Evaluation.ipynb`, `outputs/evaluation/final_comparison.png`.
   conditions, not species recognition per se, is the hard part.
 
 ![Per-species F1 on unseen recordings: Perch 2.0 vs EfficientNet_05](outputs/evaluation/per_class_f1_perch_vs_effnet05.png)
+
+## DCLDE 2027: task, labels and splits (Phase 2)
+
+The first DCLDE experiment, following Mohammed's suggestions: a simple task, careful labels, and test data from a
+deployment the model has never seen. The rules are applied in code by `src/DCLDE/rules.py`
+(per-deployment counts after the rules: `outputs/dclde/after_rules.csv`).
+
+**Task:** killer whale vs everything else. Each negative keeps its type (humpback / other biological / abiotic /
+background) for the error analysis.
+
+**Labels**
+
+- **Positive:** a killer whale annotation with `KW_certain = 1` (ONC leaves the field empty but included no uncertain
+  calls, so those count as certain). Clicks were not annotated consistently, so the class means killer whale calls
+  and whistles.
+- **Negative, other event:** an annotated humpback, other biological or abiotic sound with start and end times.
+- **Negative, background:** a 5 s stretch of unannotated audio that overlaps no annotation at all, **only** from
+  deployments where killer whale calls are fully annotated (`kw_labels = complete` in `src/DCLDE/deployments.csv`).
+  Never from the DFO deployments, where only detector-found calls are labelled.
+- **Dropped:** uncertain killer whale calls (841), Orcasound's whole-file labels without times (668), zero-length
+  boxes (23), boxes entirely above 16 kHz (18, not visible at 32 kHz).
+
+**Windows:** 5 s at 32 kHz centred on each kept annotation, the same audio for EfficientNet (log-mel) and Perch 2.0.
+An other-event window that also contains a killer whale annotation is dropped. Within each deployment there are as
+many negative as positive windows: annotated other events first (subsampled by type where they outnumber the
+positives), background windows fill the rest. This way the deployment itself cannot predict the label.
+
+**Splits**
+
+- **Main: leave one deployment out.** Train on two deployments, test on the third, rotate. Deployments that recorded
+  the same encounters count as one (Haro Strait N + S, see `outputs/dclde/kw_hour_overlap.csv`).
+- **Validation:** about 20 % of the UTC days of each training deployment, whole days only, so one encounter never sits
+  on both sides. Checkpoint and threshold are chosen there, never on the test deployment.
+- **Reference:** the three deployments pooled and split 70/15/15 by sound file, the cascade paper's protocol. The gap
+  between this and the main split is the result, like clip-level vs recording-level on Watkins.
+
+**Metrics:** per held-out deployment: PR-AUC and ROC-AUC (no threshold needed), F1 at the threshold picked on
+validation (does it transfer to a new site?), and the false-positive rate per negative type. EfficientNet with three
+seeds.
+
+**Proposed subset after the rules** (Mohammed picks the final one):
+
+| Deployment | Killer whale | Humpback | Other bio | Abiotic | Files | Days (with killer whale) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Barkley Canyon (ONC) | 948 | 881 | 877 (dolphins) | 0 | 1,233 | 47 (14) |
+| Lime Kiln (SMRU) | 1,261 | 140 | 94 | 91 | 148 | 10 (9) |
+| Cape Elizabeth (SIO) | 2,012 | 100 | 0 | 47 | 46 | 34 (34) |
+
+Lime Kiln and Cape Elizabeth have few annotated other events, so background windows matter there. Cape Elizabeth's
+whistles are only partly annotated, so its background windows may contain killer whale whistles: they are reported
+separately, and a sample of their spectrograms is checked first.
 
 ## Open questions / next steps
 
