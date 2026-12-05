@@ -5,7 +5,8 @@
 The project investigates bioacoustic foundation models (Perch 2.0, later AVES) for classifying marine mammal
 (mainly whale and dolphin) vocalizations, and how well they generalize to recordings from different datasets, locations, hydrophones and
 recording conditions. So far: a clean **EfficientNet baseline** and **Perch 2.0 embeddings + linear probe** on the
-**Watkins Marine Mammal Sound Database**, compared on exactly the same splits.
+**Watkins Marine Mammal Sound Database**, compared on exactly the same splits, and a first **DCLDE 2027** experiment:
+killer whale detection on a deployment the model has never seen ([results](#first-dclde-experiment-killer-whale-detection-on-an-unseen-deployment)).
 
 Watkins is a general marine mammal database, so the 44 species are not all cetaceans: 34 are whales, dolphins and
 porpoises (13,301 clips), and 10 are other marine mammals (8 seals, walrus and West Indian manatee; 797 clips, ~6 %).
@@ -45,9 +46,9 @@ On whole unseen **sessions** (the strictest split) both drop further and Perch's
 | DCLDE: task, label and split rules (`src/DCLDE/rules.py`) | done |
 | Cascade paper (closest work): what is done there, our gap | done |
 | Watkins: session-level split check + audio-duration note (Mohammed's tasks 3–4) | done |
-| DCLDE: subset Barkley Canyon + Lime Kiln + Cape Elizabeth | chosen, waiting for Mohammed's OK |
-| DCLDE: download the subset audio (732 files, 59.4 GB, `src/DCLDE/download.py`) | in progress |
-| DCLDE: train on two deployments, test on the third (EfficientNet vs Perch 2.0) | **next step** |
+| DCLDE: subset Barkley Canyon + Lime Kiln + Cape Elizabeth | chosen, email sent, waiting for Mohammed's OK |
+| DCLDE: download the subset audio (732 files, 59.4 GB, `src/DCLDE/download.py`) | done |
+| DCLDE: 5 s windows, leave one deployment out, EfficientNet vs Perch 2.0, why it fails | done (first version) |
 
 ## Folder structure (REPSOL layout)
 
@@ -426,14 +427,47 @@ separately, and a sample of their spectrograms is checked first.
 **Audio downloaded** (`outputs/dclde/subset_files.csv`, MD5-checked): every file with a kept annotation from Lime
 Kiln (145 files, 4.4 GB) and Cape Elizabeth (46, 24.0 GB); from Barkley Canyon the 441 files with killer whale or
 other biological calls plus 100 random humpback-only files (31.1 GB). Barkley's other 692 humpback-only files
-(about one call each) would add 40 GB but far more humpback than the per-deployment balance can use.
+(about one call each, 40 GB) were not downloaded, so Barkley's negatives are 174 humpback and 774 other biological
+(dolphin) windows. Lime Kiln and Cape Elizabeth sample rates confirmed from the file headers: 250 kHz (Table 1 of the
+paper says 150) and 200 kHz; Barkley Canyon 64 kHz.
+
+## First DCLDE experiment: killer whale detection on an unseen deployment
+
+`src/DCLDE/windows.py` (7,790 windows: Barkley Canyon 1,896, Lime Kiln 1,870, Cape Elizabeth 4,024; Lime Kiln has too
+little unannotated audio, so 935 of its 1,261 killer whale windows are used), `src/DCLDE/experiment.py`,
+`src/DCLDE/perch.py`. Results: `outputs/dclde/results.csv`, `by_type.csv`, `embedding_check.csv`.
+
+Test PR-AUC (killer whale vs rest; 0.5 = chance), EfficientNet mean of 3 seeds:
+
+| Test deployment | EfficientNet, by file | Perch, by file | EfficientNet, **held out** | Perch, **held out** |
+| --- | --- | --- | --- | --- |
+| Barkley Canyon | 0.998 | 0.996 | **0.64** | **0.51** |
+| Lime Kiln | 0.990 | 0.983 | **0.73** | **0.84** |
+| Cape Elizabeth | 0.984 | 0.979 | **0.81** | **0.81** |
+
+![PR-AUC by file vs held-out deployment](outputs/dclde/results_pr_auc.png)
+
+**Why it fails**
+- **Validation gives no warning:** validation PR-AUC (other days of the training deployments) is 0.98-0.99 in every fold.
+- **Negative types the model never saw:** with Barkley held out, the training negatives are 83 % background and 3 %
+  other biological, while Barkley's negatives are 82 % dolphins. 76 % (EfficientNet) / 81 % (Perch) of Barkley's
+  dolphin windows are called killer whale. Cape Elizabeth's HARP self-noise (abiotic): 71 % for both.
+- **Thresholds do not transfer:** EfficientNet with Lime Kiln held out keeps precision 0.79 but recall falls to 0.30
+  (F1 0.43 at the validation threshold, 0.71 with the best test threshold).
+- **The embedding encodes the site:** for Perch 2.0, 98 % of a window's 10 nearest windows (other files) come from the
+  same deployment (chance 38 %), and the deployment is predicted from one embedding with 99.9 % accuracy even within
+  killer whale windows; UMAP shows one island per site (`outputs/dclde/perch_umap.png`).
+- **Part of the "errors" are probably missing labels:** by eye, most top-scoring false positives at Cape Elizabeth
+  and Lime Kiln contain harmonic call contours like killer whale calls (`top_false_positives_*.png`), so precision
+  there is underestimated; at Barkley they are real errors (dolphin whistles and clicks). To confirm by listening.
+- Neither model is consistently better under the shift (EfficientNet better on Barkley, Perch on Lime Kiln).
 
 ## Open questions / next steps
 
 - Combine both: fine-tune Perch, or a small MLP / ensemble of Perch + EfficientNet (they fail on different species).
 - Recording-balanced sampling (a few long recordings dominate training), per-frequency background removal.
-- **Next (Phase 2):** finish the download (running), cut the 5 s windows,
-  then train on two deployments and test on the third, EfficientNet vs Perch 2.0 (rules above).
+- **Next (Phase 2):** listen to the top false positives; add the missing negative types (e.g. dolphins) to
+  training, few-shot adaptation with a few labelled windows from the new site, per-site threshold calibration.
 - Cross-dataset test: train on Watkins, test on DCLDE killer whale (and later DCLDE sites against each other).
 - Hoplite active learning; similarity search restricted to other deployments.
 - Compare more embedding models available in Hoplite (BirdNET, SurfPerch, AVES), as in the Perch 2.0 paper.

@@ -1,0 +1,120 @@
+"""Perch 2.0 on the DCLDE windows (runs in the .venv-perch environment).
+
+embed: one 1536-d embedding per 5 s window (a window is exactly Perch's input), saved next to waveforms.npy.
+check: do the windows group by deployment or by class? (Phase 2, step 9)
+  * nearest neighbours (cosine, windows of the same sound file excluded, since their windows overlap):
+    share from the same deployment vs with the same label
+  * how well the deployment can be predicted from the embedding within one class (logistic regression,
+    5-fold, folds by sound file)
+  * UMAP picture coloured by deployment and by label
+
+Usage: .venv-perch\\Scripts\\python -m src.DCLDE.perch [embed|check]
+"""
+import sys
+import time
+
+import numpy as np
+import pandas as pd
+
+from src import config
+from src.DCLDE.windows import WAVEFORMS, WINDOWS_CSV
+
+EMBEDDINGS = WAVEFORMS.with_name("perch_v2.npy")
+CHECK_CSV = config.DCLDE_OUT / "embedding_check.csv"
+UMAP_PNG = config.DCLDE_OUT / "perch_umap.png"
+UMAP_XY = WAVEFORMS.with_name("perch_umap_xy.npy")
+BATCH = 32
+K = 10
+
+
+def embed():
+    from src.Perch.embed import load_model
+
+    X = np.load(WAVEFORMS, mmap_mode="r")
+    model = load_model()
+    out = np.zeros((len(X), 1536), np.float32)
+    t0 = time.time()
+    for i in range(0, len(X), BATCH):
+        e = model.batch_embed(np.asarray(X[i:i + BATCH], dtype=np.float32))
+        out[i:i + BATCH] = np.asarray(e.embeddings).reshape(-1, 1536)
+        if (i // BATCH) % 25 == 0:
+            print(f"{min(i + BATCH, len(X))}/{len(X)} windows, {(time.time() - t0) / 60:.1f} min", flush=True)
+    np.save(EMBEDDINGS, out)
+    print("saved", EMBEDDINGS, out.shape)
+
+
+def neighbours(E: np.ndarray, files: np.ndarray, k: int = K) -> np.ndarray:
+    """Indices of the k nearest windows (cosine) from other sound files."""
+    E = E / np.linalg.norm(E, axis=1, keepdims=True)
+    idx = np.zeros((len(E), k), int)
+    for i in range(0, len(E), 1000):
+        s = E[i:i + 1000] @ E.T
+        s[files[i:i + 1000, None] == files[None, :]] = -np.inf
+        idx[i:i + 1000] = np.argpartition(-s, k, axis=1)[:, :k]
+    return idx
+
+
+def check():
+    import matplotlib.pyplot as plt
+    import umap
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.model_selection import GroupKFold, cross_val_score
+    from sklearn.pipeline import make_pipeline
+    from sklearn.preprocessing import StandardScaler
+
+    w = pd.read_csv(WINDOWS_CSV)
+    E = np.load(EMBEDDINGS)
+    nb = neighbours(E, w.Soundfile.to_numpy())
+    dep, lab, y = w.Dataset.to_numpy(), w.label.to_numpy(), w.y.to_numpy()
+    rows = []
+    for name, v in [("deployment", dep), ("killer whale or not", y), ("label (5 types)", lab)]:
+        same = (v[nb] == v[:, None]).mean()
+        chance = (pd.Series(v).value_counts(normalize=True) ** 2).sum()
+        rows.append({"check": f"{K} nearest windows (other files): same {name}", "value": same, "chance": chance})
+    for cls, m in [("killer whale windows", y == 1), ("other windows", y == 0)]:
+        clf = make_pipeline(StandardScaler(), LogisticRegression(C=0.1, max_iter=3000))
+        acc = cross_val_score(clf, E[m], dep[m], groups=w.Soundfile[m], cv=GroupKFold(5)).mean()
+        rows.append({"check": f"deployment predicted from the embedding, {cls} (5-fold by file)", "value": acc,
+                     "chance": pd.Series(dep[m]).value_counts(normalize=True).max()})
+    res = pd.DataFrame(rows).round(3)
+    res.to_csv(CHECK_CSV, index=False)
+    print(res.to_string(index=False))
+
+    xy = umap.UMAP(n_neighbors=30, min_dist=0.1, metric="cosine", random_state=config.SEED).fit_transform(E)
+    np.save(UMAP_XY, xy)
+    plot_umap(w, xy)
+
+
+# default categorical palette (dataviz skill), assigned in a fixed order
+PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]
+GROUPS = {
+    "deployment": ("Dataset", {"BarkleyCanyon": "Barkley Canyon", "LimeKiln": "Lime Kiln", "Cpe_Elz": "Cape Elizabeth"}),
+    "label": ("label", {"KW": "killer whale", "BG": "background", "HW": "humpback", "UndBio": "other biological",
+                        "AB": "abiotic"}),
+}
+
+
+def plot_umap(w: pd.DataFrame, xy: np.ndarray):
+    import matplotlib.pyplot as plt
+
+    fig, axes = plt.subplots(1, 2, figsize=(13, 5.5))
+    for ax, (title, (col, names)) in zip(axes, GROUPS.items()):
+        for color, (key, name) in sorted(zip(PALETTE, names.items()), key=lambda c: -(w[col] == c[1][0]).sum()):
+            m = (w[col] == key).to_numpy()  # largest group drawn first, so small groups stay visible
+            ax.scatter(xy[m, 0], xy[m, 1], s=3, alpha=0.6, color=color, linewidths=0, label=f"{name} ({m.sum():,})")
+        handles, labels = ax.get_legend_handles_labels()
+        order = [labels.index(next(l for l in labels if l.startswith(n + " ("))) for n in names.values()]
+        ax.legend([handles[i] for i in order], [labels[i] for i in order], markerscale=5, fontsize=9, frameon=False)
+        ax.set_title(f"Perch 2.0 embeddings (UMAP), coloured by {title}", fontsize=10)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        for s in ax.spines.values():
+            s.set_color("#d0d0d0")
+    fig.tight_layout()
+    fig.savefig(UMAP_PNG, dpi=130)
+    print("saved", UMAP_PNG)
+
+
+if __name__ == "__main__":
+    {"embed": embed, "check": check,
+     "plot": lambda: plot_umap(pd.read_csv(WINDOWS_CSV), np.load(UMAP_XY))}[sys.argv[1]]()

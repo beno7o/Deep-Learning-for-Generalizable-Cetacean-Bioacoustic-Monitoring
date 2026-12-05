@@ -94,7 +94,7 @@ Short entries, newest at the bottom. This file feeds the supervisor updates; `RE
 - New rule: within each deployment as many negative as positive windows (other events first, background fills the rest). Lime Kiln and Cape Elizabeth are mostly killer whale, so otherwise the deployment itself would predict the label.
 - Proposed subset after the rules: Barkley Canyon 948 killer whale / 1,758 other events (47 days); Lime Kiln 1,261 / 325 (10 days); Cape Elizabeth 2,012 / 147 (34 days).
 
-## 2026-12-05: Cascade paper, Watkins session check, subset chosen
+## 2026-12-05: Cascade paper, Watkins session check, subset chosen, first DCLDE experiment
 - **Cascade paper** (Ruiz et al., arXiv 2609.01792), full text: ResNet-18 detector + ecotype classifier, 3 s windows at 24 kHz, all deployments pooled and split by sound file: detection macro-F1 0.960, ecotypes 0.958; Perch 2.0 compared only for ecotypes (0.933). They use the same three annotation filters as ours and drop the same 1,532 annotations. At a new site (Puget Sound, private data) their detector's killer whale precision fell to 0.28 (F1 0.405) until it was fine-tuned with local data. Two thirds of their non-biological windows come from another corpus (Cook Inlet). → Our gap: a held-out deployment on public data, EfficientNet vs Perch 2.0 for detection, and why it fails. Written up in the README (DCLDE section, "Closest work").
 - **Watkins session check** (`src/preprocess/sessions.py`, Mohammed's task 3): the year folders confirm that the first two digits of every filename are the year, so a "recording" is year + tape. Tapes of the same year within ±2 that share a species are joined into sessions: 378 tapes → 198 sessions (241 tapes have such a neighbour); killer whale 65 tapes → 15 sessions; 26 species keep ≥ 3 sessions (34 kept ≥ 3 tapes; only 21 would keep ≥ 3 years). The 20 Nov first look (151 groups) joined neighbouring tapes even without a shared species; per species the counts are the same.
 - New **session split** (26 species; 8,402 / 2,159 / 1,744 clips), both models rerun with unchanged settings. Macro-F1 on the same 26 species, tape split → session split: EfficientNet_05 0.515 → 0.252 ± 0.02 (3 seeds), Perch `first` 0.577 → 0.380, Perch `mean` 0.605 → 0.381. So the tape-level split was still optimistic: tapes from the same session leaked across train and test. Perch's lead holds and grows (0.38 vs 0.25). The session split is the Watkins reference from now on (`outputs/evaluation/session_vs_recording.csv`, README "Are the recordings independent sessions?").
@@ -102,11 +102,15 @@ Short entries, newest at the bottom. This file feeds the supervisor updates; `RE
 - **Subset chosen:** Barkley Canyon + Lime Kiln + Cape Elizabeth. Checkpoint email to Mohammed covers his five tasks and the subset; because of the deadline the download and the first experiment start now, and the subset changes if he prefers another one.
 - **Download started** (`src/DCLDE/download.py`, MD5-checked, can be restarted): 732 files, 59.4 GB to the external drive. Lime Kiln and Cape Elizabeth: every annotated file; Barkley Canyon: the 441 files with killer whale or dolphin calls + 100 random humpback-only files (the other 692, about 40 GB, hold about one humpback call each). File list: `outputs/dclde/subset_files.csv`.
 
+- **Checkpoint email sent** to Mohammed (after pushing 0e175b0). Lime Kiln is 250 kHz (file headers), not 150.
+- **First DCLDE experiment** (`src/DCLDE/windows.py`, `experiment.py`, `perch.py`): 7,790 windows of 5 s at 32 kHz. Test PR-AUC, by file → held-out deployment: Barkley 0.998 → 0.64 (EfficientNet) / 0.996 → 0.51 (Perch), Lime Kiln 0.990 → 0.73 / 0.983 → 0.84, Cape Elizabeth 0.984 → 0.81 / 0.979 → 0.81. Validation stays at 0.98-0.99, so it gives no warning.
+- **Why it fails:** negative types missing from training (Barkley's dolphins: 76-81 % called killer whale; Cape Elizabeth's HARP noise 71 %), thresholds that don't transfer (EfficientNet recall 0.30 on Lime Kiln), and Perch embeddings that encode the site (98 % same-site neighbours, site predictable at 99.9 %). Many top false positives at Cape Elizabeth and Lime Kiln look like unannotated killer whale calls (to confirm by listening).
+
 ## Next
-- Finish the download, then cut the 5 s windows at 32 kHz.
-- First experiment: leave one deployment out + the by-file reference, EfficientNet vs Perch 2.0.
-- Why it fails: errors per site and negative type; do the embeddings group by site or by class?
-- Later, only if they answer a specific question: more models (BirdNET, SurfPerch, AVES), few-shot adaptation to a new site, Hoplite active learning.
+- Listen to the top false positives (unannotated killer whale calls or real errors?).
+- Make detection more reliable: add the missing negative types (dolphins) to training, few-shot adaptation with a few labelled windows from the new site, per-site thresholds.
+- Short results report to Mohammed.
+- Later, only if they answer a specific question: more models (BirdNET, SurfPerch, AVES), Hoplite active learning.
 
 ## Environment
 

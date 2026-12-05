@@ -4,7 +4,7 @@
 | JASCO_VFPA | HaroStraitSouth | 2017-07 to 2017-10 | 96 | AMAR | 210 | 4786 | 0 | 0 | 384 | complete | SRKW 2658, TKW 57 | 71.53 |
 | JASCO_VFPA | BoundaryPass | 2018-09 to 2019-04 | 128 | AMAR 418 | 193 | 1966 | 0 | 3 | 52 | complete | SRKW 988, TKW 47 | 6.22 |
 | JASCO_VFPA_ONC | StraitofGeorgia | 2015-09 to 2018-03 | 64 | GeoSpectrum M8 | 168 | 1886 | 51 | 24 | 117 | complete | SRKW 1263, TKW 248 | 3.46 |
-| SMRUConsulting | LimeKiln | 2016-11 to 2020-09 | 150 | Reson TC4032 (cabled) | 23 | 1336 | 140 | 94 | 97 | complete | SRKW 760 | 4.44 |
+| SMRUConsulting | LimeKiln | 2016-11 to 2020-09 | 250 | Reson TC4032 (cabled) | 23 | 1336 | 140 | 94 | 97 | complete | SRKW 760 | 4.44 |
 | ONC | BarkleyCanyon | 2013-05 to 2014-12 | 64 | Ocean Sonics SC2 | 168 | 948 | 881 | 877 | 0 | complete | TKW 350, OKW 325, SRKW 128 | 70.99 |
 | OrcaSound | orcasound_lab | 2017-09 to 2020-09 | 48 | Various (HTI-99, AS-1, ITC1032) | 8 | 1022 | 0 | 0 | 294 | complete | SRKW 1022 | 3.44 |
 | OrcaSound | bush_point | 2020-09 to 2020-10 | 48 | CRT26-08 | 12.5 | 510 | 0 | 0 | 231 | complete | SRKW 510 | 1.12 |

@@ -1,0 +1,71 @@
+split,Dataset,type,called_kw,windows,model
+by file,BarkleyCanyon,HW,0.050505050505050504,33,effnet
+by file,BarkleyCanyon,KW OKW,1.0,67,effnet
+by file,BarkleyCanyon,KW SRKW,1.0,25,effnet
+by file,BarkleyCanyon,KW TKW,1.0,43,effnet
+by file,BarkleyCanyon,KW unknown,0.8888888888888888,9,effnet
+by file,BarkleyCanyon,UndBio,0.02727272727272727,110,effnet
+by file,Cpe_Elz,AB,0.07407407407407407,9,effnet
+by file,Cpe_Elz,BG,0.03896103896103896,308,effnet
+by file,Cpe_Elz,KW SRKW,0.9523809523809523,7,effnet
+by file,Cpe_Elz,KW TKW,0.9498910675381264,306,effnet
+by file,Cpe_Elz,KW unknown,0.6666666666666666,1,effnet
+by file,LimeKiln,AB,0.08333333333333333,12,effnet
+by file,LimeKiln,BG,0.03900709219858156,94,effnet
+by file,LimeKiln,HW,0.0,23,effnet
+by file,LimeKiln,KW SRKW,0.9087301587301587,84,effnet
+by file,LimeKiln,KW unknown,0.9523809523809523,56,effnet
+by file,LimeKiln,UndBio,0.0,10,effnet
+held-out deployment,BarkleyCanyon,HW,0.24521072796934865,174,effnet
+held-out deployment,BarkleyCanyon,KW OKW,0.9292307692307692,325,effnet
+held-out deployment,BarkleyCanyon,KW SRKW,0.7473958333333334,128,effnet
+held-out deployment,BarkleyCanyon,KW TKW,0.9076190476190477,350,effnet
+held-out deployment,BarkleyCanyon,KW unknown,0.7333333333333333,145,effnet
+held-out deployment,BarkleyCanyon,UndBio,0.7639965546942291,774,effnet
+held-out deployment,Cpe_Elz,AB,0.7142857142857143,42,effnet
+held-out deployment,Cpe_Elz,BG,0.2789661319073084,1870,effnet
+held-out deployment,Cpe_Elz,HW,0.6733333333333333,100,effnet
+held-out deployment,Cpe_Elz,KW SRKW,0.9678714859437751,83,effnet
+held-out deployment,Cpe_Elz,KW TKW,0.8819156293222683,1928,effnet
+held-out deployment,Cpe_Elz,KW unknown,0.6666666666666666,1,effnet
+held-out deployment,LimeKiln,AB,0.09523809523809523,70,effnet
+held-out deployment,LimeKiln,BG,0.09590461378952825,643,effnet
+held-out deployment,LimeKiln,HW,0.05755395683453238,139,effnet
+held-out deployment,LimeKiln,KW SRKW,0.3167554766133807,563,effnet
+held-out deployment,LimeKiln,KW unknown,0.2777777777777778,372,effnet
+held-out deployment,LimeKiln,UndBio,0.0321285140562249,83,effnet
+by file,BarkleyCanyon,HW,0.0,33,perch
+by file,BarkleyCanyon,KW OKW,1.0,67,perch
+by file,BarkleyCanyon,KW SRKW,0.96,25,perch
+by file,BarkleyCanyon,KW TKW,1.0,43,perch
+by file,BarkleyCanyon,KW unknown,0.8888888888888888,9,perch
+by file,BarkleyCanyon,UndBio,0.045454545454545456,110,perch
+by file,Cpe_Elz,AB,0.1111111111111111,9,perch
+by file,Cpe_Elz,BG,0.05844155844155844,308,perch
+by file,Cpe_Elz,KW SRKW,0.8571428571428571,7,perch
+by file,Cpe_Elz,KW TKW,0.9215686274509803,306,perch
+by file,Cpe_Elz,KW unknown,1.0,1,perch
+by file,LimeKiln,AB,0.08333333333333333,12,perch
+by file,LimeKiln,BG,0.05319148936170213,94,perch
+by file,LimeKiln,HW,0.2608695652173913,23,perch
+by file,LimeKiln,KW SRKW,0.8690476190476191,84,perch
+by file,LimeKiln,KW unknown,1.0,56,perch
+by file,LimeKiln,UndBio,0.0,10,perch
+held-out deployment,BarkleyCanyon,HW,0.21264367816091953,174,perch
+held-out deployment,BarkleyCanyon,KW OKW,0.8215384615384616,325,perch
+held-out deployment,BarkleyCanyon,KW SRKW,0.7109375,128,perch
+held-out deployment,BarkleyCanyon,KW TKW,0.8428571428571429,350,perch
+held-out deployment,BarkleyCanyon,KW unknown,0.7586206896551724,145,perch
+held-out deployment,BarkleyCanyon,UndBio,0.8074935400516796,774,perch
+held-out deployment,Cpe_Elz,AB,0.7142857142857143,42,perch
+held-out deployment,Cpe_Elz,BG,0.17700534759358288,1870,perch
+held-out deployment,Cpe_Elz,HW,0.22,100,perch
+held-out deployment,Cpe_Elz,KW SRKW,0.7349397590361446,83,perch
+held-out deployment,Cpe_Elz,KW TKW,0.7593360995850622,1928,perch
+held-out deployment,Cpe_Elz,KW unknown,1.0,1,perch
+held-out deployment,LimeKiln,AB,0.2,70,perch
+held-out deployment,LimeKiln,BG,0.1119751166407465,643,perch
+held-out deployment,LimeKiln,HW,0.35251798561151076,139,perch
+held-out deployment,LimeKiln,KW SRKW,0.783303730017762,563,perch
+held-out deployment,LimeKiln,KW unknown,0.7688172043010753,372,perch
+held-out deployment,LimeKiln,UndBio,0.3132530120481928,83,perch

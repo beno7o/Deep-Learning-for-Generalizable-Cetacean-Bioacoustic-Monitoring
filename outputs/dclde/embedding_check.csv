@@ -1,0 +1,6 @@
+check,value,chance
+10 nearest windows (other files): same deployment,0.984,0.384
+10 nearest windows (other files): same killer whale or not,0.894,0.5
+10 nearest windows (other files): same label (5 types),0.826,0.369
+"deployment predicted from the embedding, killer whale windows (5-fold by file)",0.999,0.517
+"deployment predicted from the embedding, other windows (5-fold by file)",0.986,0.517
