@@ -19,11 +19,13 @@ A dated log of everything done is in [`notes.md`](notes.md).
 | --- | --- | --- |
 | **main**: 44 species, recordings partly seen in training | **acc 0.971 / macro-F1 0.944** | acc 0.941 / macro-F1 0.924 |
 | **grouped**: 34 species, **unseen recordings** | acc 0.658 / macro-F1 0.484 ± 0.02 (best tuned, 3 seeds) | **acc 0.722–0.724 / macro-F1 0.543–0.568** |
+| **session**: 26 species, **unseen sessions** (neighbouring tapes joined) | acc 0.411 / macro-F1 0.252 ± 0.02 (same recipe, 3 seeds) | **acc 0.514–0.521 / macro-F1 0.380–0.381** |
 
 When test recordings have been partly heard during training, the fine-tuned EfficientNet is slightly better.
 **On recordings never heard before, frozen Perch 2.0 embeddings with a simple linear classifier generalize
 clearly better**: +6 points accuracy, +0.06–0.08 macro-F1 over the best tuned EfficientNet. With only
 **32 clips per species**, Perch (macro-F1 0.51) already beats EfficientNet trained on all ~9,500 clips.
+On whole unseen **sessions** (the strictest split) both drop further and Perch's lead grows (0.38 vs 0.25).
 
 ![Test accuracy and macro-F1 of all models on both splits](outputs/evaluation/final_comparison.png)
 
@@ -41,8 +43,11 @@ clearly better**: +6 points accuracy, +0.06–0.08 macro-F1 over the best tuned 
 | Next ideas: see "Open questions / next steps" | |
 | DCLDE 2027: per-deployment summary of the annotations (no audio yet) | done (first version) |
 | DCLDE: task, label and split rules (`src/DCLDE/rules.py`) | done |
-| DCLDE: checkpoint with Mohammed, subset download | **next step** |
-| DCLDE: train on some deployments, test on an unseen one (EfficientNet vs Perch 2.0) | after the subset is chosen |
+| Cascade paper (closest work): what is done there, our gap | done |
+| Watkins: session-level split check + audio-duration note (Mohammed's tasks 3–4) | done |
+| DCLDE: subset Barkley Canyon + Lime Kiln + Cape Elizabeth | chosen, waiting for Mohammed's OK |
+| DCLDE: download the subset audio (732 files, 59.4 GB, `src/DCLDE/download.py`) | in progress |
+| DCLDE: train on two deployments, test on the third (EfficientNet vs Perch 2.0) | **next step** |
 
 ## Folder structure (REPSOL layout)
 
@@ -81,7 +86,8 @@ onlab-cetacean/
     ├── DCLDE/
     │   ├── deployments.csv       # hand-made deployment table (paper Table 1 + provider sections, bucket sizes)
     │   ├── summary.py            # per-deployment summary of Annotations.csv → outputs/dclde/
-    │   └── rules.py              # task / label / split rules, applied to Annotations.csv
+    │   ├── rules.py              # task / label / split rules, applied to Annotations.csv
+    │   └── download.py           # chosen subset's audio from the public bucket (MD5-checked, resumable)
     ├── EfficientNet/
     │   ├── model.py              # EfficientNet-B0 for 1-channel spectrograms
     │   ├── train.py              # Trainer (2025 recipe by default; every change is a parameter)
@@ -94,6 +100,7 @@ onlab-cetacean/
         ├── prepare_watkins.py    # unzip download → raw/, build old/index.csv (2025 vs download)
         ├── clean.py              # → Annotations/audio_annotations.csv + excluded.csv
         ├── split.py              # → main + grouped splits
+        ├── sessions.py           # → session split (neighbouring tapes joined) + recording vs session comparison
         └── preprocess.py         # → Spectrograms/<category>/<file>.wav.norm.pt
 ```
 
@@ -106,15 +113,17 @@ D:\UNI&WORK\Watkins\              # config.DATA_ROOT (override with env var WATK
 │   ├── audio_annotations.csv     # clean clips, one row each
 │   ├── excluded.csv              # every dropped clip + reason
 │   ├── train.csv val.csv test.csv split_summary.csv    # main split (44 species)
-│   └── grouped_34\               # grouped split (34 species) + species_left_out.csv
+│   ├── grouped_34\               # grouped split (34 species) + species_left_out.csv
+│   └── session\                  # session split (26 species) + species_left_out.csv
 ├── Spectrograms\<category>\*.norm.pt   # one per clean clip, shared by both splits
 ├── Embeddings\perch_v2\embeddings.npz  # Perch 2.0: emb_first / emb_mean (14,098 × 1536)
 ├── Hoplite\watkins_perch_v2\     # Hoplite database (SQLite + USearch index) of the same embeddings
 └── old\                          # 2025 metadata + splits, index.csv (reference only)
 ```
 
-DCLDE 2027 (Phase 2): so far only `Annotations.csv` (50 MB, from the public NOAA/NCEI bucket), in `config.DCLDE_ROOT`
-(override with env var `DCLDE_ROOT`). Audio goes to the external drive once the subset is chosen.
+DCLDE 2027 (Phase 2): `Annotations.csv` (50 MB, from the public NOAA/NCEI bucket) in `config.DCLDE_ROOT` (override
+with env var `DCLDE_ROOT`). The audio of the chosen subset goes to `D:\UNI&WORK\DCLDE\audio\<Dataset>\` (`config.DCLDE_AUDIO_DIR`,
+env var `DCLDE_AUDIO`), downloaded by `src/DCLDE/download.py`; the file list is `outputs/dclde/subset_files.csv`.
 
 ## Pipeline
 
@@ -159,7 +168,9 @@ Result: 15,248 files → **14,098 clean clips, 44 species, 378 recordings**; 1,1
 multi_species 299, too_short 272, species_not_in_44 31, duplicate_audio 13, no_audio 1). Sample-rate flags:
 670 low, 1,874 high.
 
-A *recording* = the first 5 characters of the Watkins filename (tape/session), e.g. `61025` in `6102500A.wav`.
+A *recording* = the first 5 characters of the Watkins filename (year + tape number), e.g. `61025` in `6102500A.wav`.
+The first two digits are the year: they match the `raw/<species>/<year>/` folder for all 14,098 clips. A tape
+is not always an independent session, see [Are the recordings independent sessions?](#are-the-recordings-independent-sessions).
 
 ![Clips and recordings per species after cleaning](outputs/exploration/clips_recordings_per_species.png)
 
@@ -167,12 +178,13 @@ Example spectrograms (one clip per species, `Dataset_exploration.ipynb`):
 
 ![Example spectrograms](outputs/exploration/example_spectrograms.png)
 
-## Splits and why there are two
+## Splits and why there are three
 
 | Split | Species | Method | Sizes (train / val / test) | What it measures |
 | --- | --- | --- | --- | --- |
 | **main** (`Annotations/`) | 44 | clip-level, stratified 70/15/15, seed 42 (same method as 2025) | 9,868 / 2,115 / 2,115 | recognising species in recordings the model has **partly seen** |
 | **grouped** (`Annotations/grouped_34/`) | 34 | by recording: each recording entirely in train, val *or* test (across all species, since some tapes hold several species), ≈70/15/15 per species | 9,502 / 2,102 / 2,057 | recognising species in recordings the model has **never heard** |
+| **session** (`Annotations/session/`) | 26 | like grouped, but by session: neighbouring tapes of the same year that hold the same species are joined (see below) | 8,402 / 2,159 / 1,744 | recognising species in **sessions** the model has never heard |
 
 **Why the main split keeps all 44 species:** comparability with the 2025 work and with most Watkins papers, which
 also split by clip, and every species keeps enough clips.
@@ -188,6 +200,34 @@ a model relies on recognising recordings.**
 
 Caveat: the grouped val/test sets often contain only one recording per species, so per-species results and
 validation-based choices are noisy. That is why tuning runs use 3 seeds.
+
+### Are the recordings independent sessions?
+
+Mohammed's task 3 (`src/preprocess/sessions.py`, per species: `outputs/evaluation/session_check.csv`).
+
+- The file name is year + tape + cut (`YYTTTCCC`), and the year prefix matches the `raw/<species>/<year>/` folder
+  for all 14,098 clips, so a recording ID is one **tape**.
+- But neighbouring tapes of the same year often hold the same species, so they are probably one cruise or session.
+  **Session proxy:** tapes of the same year whose numbers differ by ≤ 2 and that share a species are joined (chains
+  allowed). 378 tapes → **198 sessions**; 241 tapes have such a neighbour (killer whale: 65 tapes → 15 sessions).
+- 26 species keep ≥ 3 sessions (34 kept ≥ 3 tapes), so the session split has 26 species. Also left out: Atlantic
+  spotted dolphin, Clymene dolphin, false killer whale, gray whale, harp seal, minke whale, ribbon seal, Weddell seal.
+
+Same models and settings, test macro-F1 (`outputs/evaluation/session_vs_recording.csv`):
+
+| Model | by tape, 34 species | by tape, same 26 species | **by session, 26 species** |
+| --- | --- | --- | --- |
+| EfficientNet_05 (3 seeds) | 0.484 | 0.515 | **0.252 ± 0.02** |
+| Perch 2.0 + LR, first 5 s | 0.543 | 0.577 | **0.380** |
+| Perch 2.0 + LR, whole clip | 0.568 | 0.605 | **0.381** |
+
+("Same 26 species" = the tape-split models' per-species F1 averaged over the 26; those models still chose among 34.)
+
+**Conclusion:** the tape-level split was still optimistic, because tapes of one session share animals and
+conditions. Split by session, macro-F1 falls by a third (Perch) to a half (EfficientNet). Perch's lead holds and
+grows (0.38 vs 0.25), so the main finding stands, and the session split is now the strictest Watkins reference.
+The ±2-tape rule is only a proxy (Watkins has no cruise metadata): a few sessions may still be split, or unrelated
+tapes joined.
 
 ## EfficientNet
 
@@ -249,6 +289,8 @@ C chosen on validation macro-F1 from {0.001 … 10}, test evaluated once.
 | main | mean | 0.943 | 0.937 | 0.918 | 0.924 | 0.999 |
 | grouped | first | 0.722 | 0.601 | 0.544 | 0.543 | 0.936 |
 | grouped | mean | 0.724 | 0.605 | 0.574 | 0.568 | 0.947 |
+| session | first | 0.521 | 0.420 | 0.443 | 0.380 | 0.921 |
+| session | mean | 0.514 | 0.424 | 0.453 | 0.381 | 0.925 |
 
 **Few-shot** (k clips per species from train, 5 random draws, full test set; as in the Perch 2.0 paper):
 
@@ -302,10 +344,16 @@ See `Models/Evaluation.ipynb`, `outputs/evaluation/final_comparison.png`.
 - **Unseen recordings:** frozen Perch > best tuned EfficientNet (0.543–0.568 vs 0.484 macro-F1; 0.72 vs 0.66 acc),
   with a linear classifier that trains in seconds. This matches the Perch 2.0 paper's claim, now on a test where
   recordings are held out, which the paper did not do.
+- **Unseen sessions** (neighbouring tapes joined, 26 species): Perch 0.38 vs EfficientNet 0.25 macro-F1, so the
+  gap grows when the split gets stricter (see [Are the recordings independent sessions?](#are-the-recordings-independent-sessions)).
 - Per species the picture is mixed: Perch is better on 18 of 34 species; 5 (Perch) and 6 (EfficientNet) species
   get F1 ≈ 0. The two models fail on different species.
 - Everything on unseen recordings is far below the seen-recording numbers: generalization to new recording
   conditions, not species recognition per se, is the hard part.
+- **Audio duration (Mohammed's task 4):** the median clip is 1.8 s and only 13 % of clips are longer than 4.65 s, so
+  EfficientNet (first 4.65 s) and Perch `first` (first 5 s) hear practically the same audio: **EfficientNet vs Perch
+  `first` (0.484 vs 0.543) is the like-for-like comparison.** Perch `mean` averages all 5 s windows of a clip, so on
+  the 13 % of longer clips it hears more audio than EfficientNet; its 0.568 is not a like-for-like number.
 
 ![Per-species F1 on unseen recordings: Perch 2.0 vs EfficientNet_05](outputs/evaluation/per_class_f1_perch_vs_effnet05.png)
 
@@ -348,7 +396,22 @@ positives), background windows fill the rest. This way the deployment itself can
 validation (does it transfer to a new site?), and the false-positive rate per negative type. EfficientNet with three
 seeds.
 
-**Proposed subset after the rules** (Mohammed picks the final one):
+**Closest work: the cascade paper** ([Ruiz et al. 2026, arXiv 2609.01792](https://arxiv.org/abs/2609.01792)), Mohammed's task 5.
+
+- *Done there:* a ResNet-18 detector (killer whale / other biological / non-biological) followed by an ecotype
+  classifier, 3 s windows at 24 kHz, all DCLDE deployments pooled and split 70/15/15 **by sound file**: detection
+  macro-F1 0.960, ecotypes 0.958. Perch 2.0 + logistic regression is compared only for ecotypes (0.933). They use the
+  same three annotation filters as our first three rules and drop the same total, 1,532 annotations.
+- *Their own warning sign:* at a new site (Puget Sound, private data) the DCLDE-trained detector's killer whale
+  precision fell to 0.28 (F1 0.405; 0.96 on the DCLDE test). Fine-tuning with expert-verified local detections raised
+  F1 to 0.755. They also say their ecotype confidence threshold has to be recalibrated for each new deployment.
+- *Our gap:* (1) no DCLDE result on a held-out deployment and no per-site results: we train on some deployments and
+  test on an unseen one, on public data; (2) Perch 2.0 is not compared for detection or under deployment shift: we
+  compare EfficientNet and Perch 2.0 per held-out deployment; (3) two thirds of their non-biological windows (133,060 of
+  200,000) come from another corpus (Cook Inlet), so "non-biological" partly means "recorded elsewhere". We take
+  background only from fully annotated deployments and balance the negatives within each deployment.
+
+**Chosen subset after the rules** (sent to Mohammed for his OK; the experiment starts meanwhile because of the deadline):
 
 | Deployment | Killer whale | Humpback | Other bio | Abiotic | Files | Days (with killer whale) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -360,12 +423,17 @@ Lime Kiln and Cape Elizabeth have few annotated other events, so background wind
 whistles are only partly annotated, so its background windows may contain killer whale whistles: they are reported
 separately, and a sample of their spectrograms is checked first.
 
+**Audio downloaded** (`outputs/dclde/subset_files.csv`, MD5-checked): every file with a kept annotation from Lime
+Kiln (145 files, 4.4 GB) and Cape Elizabeth (46, 24.0 GB); from Barkley Canyon the 441 files with killer whale or
+other biological calls plus 100 random humpback-only files (31.1 GB). Barkley's other 692 humpback-only files
+(about one call each) would add 40 GB but far more humpback than the per-deployment balance can use.
+
 ## Open questions / next steps
 
 - Combine both: fine-tune Perch, or a small MLP / ensemble of Perch + EfficientNet (they fail on different species).
 - Recording-balanced sampling (a few long recordings dominate training), per-frequency background removal.
-- **Next (Phase 2):** the DCLDE 2027 summary is done ([`outputs/dclde/deployment_summary.md`](outputs/dclde/deployment_summary.md));
-  write the label / split rules, propose three independent deployments, then train on some deployments and test on an unseen one.
+- **Next (Phase 2):** finish the download (running), cut the 5 s windows,
+  then train on two deployments and test on the third, EfficientNet vs Perch 2.0 (rules above).
 - Cross-dataset test: train on Watkins, test on DCLDE killer whale (and later DCLDE sites against each other).
 - Hoplite active learning; similarity search restricted to other deployments.
 - Compare more embedding models available in Hoplite (BirdNET, SurfPerch, AVES), as in the Perch 2.0 paper.

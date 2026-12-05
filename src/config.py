@@ -18,12 +18,15 @@ OLD_DIR = DATA_ROOT / "old"                  # 2025 metadata/splits + index.csv 
 
 MAIN_SPLIT_DIR = ANNOT_DIR                   # 44 species, clip-level split
 GROUPED_SPLIT_DIR = ANNOT_DIR / "grouped_34"  # 34 species, split by recording
+SESSION_SPLIT_DIR = ANNOT_DIR / "session"     # split by session (neighbouring tapes joined), see src/preprocess/sessions.py
+SPLIT_DIRS = {"main": MAIN_SPLIT_DIR, "grouped": GROUPED_SPLIT_DIR, "session": SESSION_SPLIT_DIR}
 
 # ---------- DCLDE 2027 killer whale dataset (Phase 2) ----------
 # Only the annotation table so far (50 MB); audio goes to the external drive once the subset is chosen.
 DCLDE_ROOT = Path(os.environ.get("DCLDE_ROOT", r"C:\WORK&UNI\Master\Önlab\DCLDE"))
 DCLDE_ANNOTATIONS = DCLDE_ROOT / "Annotations.csv"  # collated annotations, from the bucket below
 DCLDE_BUCKET = "noaa-passive-bioacoustic/dclde/2027/dclde_2027_killer_whales"  # public Google Cloud bucket
+DCLDE_AUDIO_DIR = Path(os.environ.get("DCLDE_AUDIO", r"D:\UNI&WORK\DCLDE\audio"))  # chosen subset, <Dataset>/<file>.wav
 
 # ---------- outputs (in repo) ----------
 MODELS_OUTPUT = PROJECT_ROOT / "Models_output"

@@ -60,9 +60,10 @@ def _best_assignment(rec_sizes: np.ndarray, fixed: np.ndarray, rng: np.random.Ge
 
 
 def split_by_recording(df: pd.DataFrame, min_recordings: int = config.MIN_RECORDINGS_GROUPED,
-                       seed: int = config.SEED):
+                       seed: int = config.SEED, group: str = "recording"):
+    """group: the column that must not cross sets ('recording' = tape, 'session' = joined tapes)."""
     rng = np.random.default_rng(seed)
-    rec_counts = df.groupby("category").recording.nunique()
+    rec_counts = df.groupby("category")[group].nunique()
     keep_species = rec_counts[rec_counts >= min_recordings].index
     dropped = rec_counts[rec_counts < min_recordings]
     sub = df[df.category.isin(keep_species)]
@@ -70,42 +71,42 @@ def split_by_recording(df: pd.DataFrame, min_recordings: int = config.MIN_RECORD
     # Some Watkins tapes hold several species, so a recording is assigned ONCE for all
     # species. Species with the fewest recordings choose first (they have the least freedom).
     rec_split: dict[str, int] = {}
-    order = sub.groupby("category").recording.nunique().sort_values(kind="stable").index
+    order = sub.groupby("category")[group].nunique().sort_values(kind="stable").index
     for species in order:
-        sizes = sub[sub.category == species].groupby("recording").size()
+        sizes = sub[sub.category == species].groupby(group).size()
         fixed = np.array([rec_split.get(r, -1) for r in sizes.index])
         a = _best_assignment(sizes.values.astype(float), fixed, rng)
         for rec, s in zip(sizes.index, a):
             rec_split[rec] = int(s)
-    split_col = [NAMES[rec_split[r]] for r in sub.recording]
+    split_col = [NAMES[rec_split[r]] for r in sub[group]]
     sub = sub.assign(split=split_col)
     parts = tuple(sub[sub.split == n].drop(columns="split") for n in NAMES)
     return parts, dropped
 
 
-def check(parts, grouped: bool):
+def check(parts, grouped: bool, group: str = "recording"):
     tr, va, te = parts
     keys = [set(p.filename) for p in parts]
     assert not (keys[0] & keys[1] or keys[0] & keys[2] or keys[1] & keys[2]), "clip in two sets"
     if grouped:  # a recording (tape) may hold several species: check across species
-        recs = [set(p.recording) for p in parts]
-        assert not (recs[0] & recs[1] or recs[0] & recs[2] or recs[1] & recs[2]), "recording in two sets"
+        recs = [set(p[group]) for p in parts]
+        assert not (recs[0] & recs[1] or recs[0] & recs[2] or recs[1] & recs[2]), f"{group} in two sets"
     for p, n in zip(parts, NAMES):
         assert p.category.nunique() == tr.category.nunique(), f"{n} is missing species"
 
 
-def summary(parts) -> pd.DataFrame:
+def summary(parts, group: str = "recording") -> pd.DataFrame:
     out = pd.concat([p.groupby("category").agg(**{f"{n}_clips": ("filename", "size"),
-                                                  f"{n}_recordings": ("recording", "nunique")})
+                                                  f"{n}_{group}s": (group, "nunique")})
                      for p, n in zip(parts, NAMES)], axis=1).fillna(0).astype(int)
     return out
 
 
-def write(parts, out_dir):
+def write(parts, out_dir, group: str = "recording"):
     out_dir.mkdir(parents=True, exist_ok=True)
     for p, n in zip(parts, NAMES):
         p.sort_values(["category", "filename"]).to_csv(out_dir / f"{n}.csv", index=False)
-    summary(parts).to_csv(out_dir / "split_summary.csv")
+    summary(parts, group).to_csv(out_dir / "split_summary.csv")
 
 
 def make_all_splits():

@@ -44,7 +44,7 @@ def _fit(Xtr, ytr, C, seed=0):
 
 
 def linear_probe(split: str, kind: str = "first", run: str | None = None, verbose: bool = True):
-    split_dir = config.MAIN_SPLIT_DIR if split == "main" else config.GROUPED_SPLIT_DIR
+    split_dir = config.SPLIT_DIRS[split]
     data, classes = split_arrays(split_dir, kind)
     (Xtr, ytr, _), (Xva, yva, _), (Xte, yte, fte) = data["train"], data["val"], data["test"]
 
@@ -72,7 +72,7 @@ def linear_probe(split: str, kind: str = "first", run: str | None = None, verbos
 
 def few_shot(split: str, kind: str = "first", ks=(4, 8, 16, 32), repeats: int = 5, C: float = 1.0):
     """Train on k random clips per species (from train), evaluate on the full test set."""
-    split_dir = config.MAIN_SPLIT_DIR if split == "main" else config.GROUPED_SPLIT_DIR
+    split_dir = config.SPLIT_DIRS[split]
     data, classes = split_arrays(split_dir, kind)
     (Xtr, ytr, _), (Xte, yte, _) = data["train"], data["test"]
     rows = []

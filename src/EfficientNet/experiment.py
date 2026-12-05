@@ -24,7 +24,7 @@ EXPERIMENTS_CSV = config.EVAL_DIR / "experiments.csv"
 
 def run_seeds(run: str, split: str = "grouped", seeds=SEEDS, augment: bool = False,
               augment_kwargs: dict | None = None, **trainer_kwargs) -> pd.DataFrame:
-    split_dir = config.MAIN_SPLIT_DIR if split == "main" else config.GROUPED_SPLIT_DIR
+    split_dir = config.SPLIT_DIRS[split]
     rows = []
     for seed in seeds:
         t0 = time.time()

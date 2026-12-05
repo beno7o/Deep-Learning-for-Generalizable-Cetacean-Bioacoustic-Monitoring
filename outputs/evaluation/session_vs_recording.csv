@@ -1,0 +1,4 @@
+model,recording_split_34,recording_split_same_26,session_split_26
+EfficientNet_05 (3 seeds),0.484,0.515,0.252
+Perch 2.0 + LR (first 5 s),0.543,0.577,0.38
+Perch 2.0 + LR (whole clip),0.568,0.605,0.381

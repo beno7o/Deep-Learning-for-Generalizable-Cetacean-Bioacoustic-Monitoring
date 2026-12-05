@@ -94,10 +94,18 @@ Short entries, newest at the bottom. This file feeds the supervisor updates; `RE
 - New rule: within each deployment as many negative as positive windows (other events first, background fills the rest). Lime Kiln and Cape Elizabeth are mostly killer whale, so otherwise the deployment itself would predict the label.
 - Proposed subset after the rules: Barkley Canyon 948 killer whale / 1,758 other events (47 days); Lime Kiln 1,261 / 325 (10 days); Cape Elizabeth 2,012 / 147 (34 days).
 
+## 2026-12-05: Cascade paper, Watkins session check, subset chosen
+- **Cascade paper** (Ruiz et al., arXiv 2609.01792), full text: ResNet-18 detector + ecotype classifier, 3 s windows at 24 kHz, all deployments pooled and split by sound file: detection macro-F1 0.960, ecotypes 0.958; Perch 2.0 compared only for ecotypes (0.933). They use the same three annotation filters as ours and drop the same 1,532 annotations. At a new site (Puget Sound, private data) their detector's killer whale precision fell to 0.28 (F1 0.405) until it was fine-tuned with local data. Two thirds of their non-biological windows come from another corpus (Cook Inlet). → Our gap: a held-out deployment on public data, EfficientNet vs Perch 2.0 for detection, and why it fails. Written up in the README (DCLDE section, "Closest work").
+- **Watkins session check** (`src/preprocess/sessions.py`, Mohammed's task 3): the year folders confirm that the first two digits of every filename are the year, so a "recording" is year + tape. Tapes of the same year within ±2 that share a species are joined into sessions: 378 tapes → 198 sessions (241 tapes have such a neighbour); killer whale 65 tapes → 15 sessions; 26 species keep ≥ 3 sessions (34 kept ≥ 3 tapes; only 21 would keep ≥ 3 years). The 20 Nov first look (151 groups) joined neighbouring tapes even without a shared species; per species the counts are the same.
+- New **session split** (26 species; 8,402 / 2,159 / 1,744 clips), both models rerun with unchanged settings. Macro-F1 on the same 26 species, tape split → session split: EfficientNet_05 0.515 → 0.252 ± 0.02 (3 seeds), Perch `first` 0.577 → 0.380, Perch `mean` 0.605 → 0.381. So the tape-level split was still optimistic: tapes from the same session leaked across train and test. Perch's lead holds and grows (0.38 vs 0.25). The session split is the Watkins reference from now on (`outputs/evaluation/session_vs_recording.csv`, README "Are the recordings independent sessions?").
+- **Durations** (task 4, cleaned data): median clip 1.84 s, 13.1 % longer than 4.65 s → EfficientNet vs Perch `first` is the like-for-like comparison; Perch `mean` hears more audio on the longer clips. Noted in the README.
+- **Subset chosen:** Barkley Canyon + Lime Kiln + Cape Elizabeth. Checkpoint email to Mohammed covers his five tasks and the subset; because of the deadline the download and the first experiment start now, and the subset changes if he prefers another one.
+- **Download started** (`src/DCLDE/download.py`, MD5-checked, can be restarted): 732 files, 59.4 GB to the external drive. Lime Kiln and Cape Elizabeth: every annotated file; Barkley Canyon: the 441 files with killer whale or dolphin calls + 100 random humpback-only files (the other 692, about 40 GB, hold about one humpback call each). File list: `outputs/dclde/subset_files.csv`.
+
 ## Next
-- Read the cascade paper; short "already done / our gap" note.
-- Watkins session check (needs the data drive): confirm the years, session-level split, rerun Perch + EfficientNet.
-- Checkpoint email to Mohammed (summary + proposed subset) → he picks → download audio → first experiment.
+- Finish the download, then cut the 5 s windows at 32 kHz.
+- First experiment: leave one deployment out + the by-file reference, EfficientNet vs Perch 2.0.
+- Why it fails: errors per site and negative type; do the embeddings group by site or by class?
 - Later, only if they answer a specific question: more models (BirdNET, SurfPerch, AVES), few-shot adaptation to a new site, Hoplite active learning.
 
 ## Environment

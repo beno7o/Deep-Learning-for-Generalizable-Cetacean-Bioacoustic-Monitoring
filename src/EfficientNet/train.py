@@ -165,9 +165,9 @@ if __name__ == "__main__":
     import argparse
 
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", choices=["main", "grouped"], default="main")
+    ap.add_argument("--split", choices=list(config.SPLIT_DIRS), default="main")
     ap.add_argument("--run", default="EfficientNet_01")
     ap.add_argument("--epochs", type=int, default=10)
     args = ap.parse_args()
-    split_dir = config.MAIN_SPLIT_DIR if args.split == "main" else config.GROUPED_SPLIT_DIR
+    split_dir = config.SPLIT_DIRS[args.split]
     Trainer(split_dir, next_checkpoint_path(args.run), max_epochs=args.epochs).fit()
