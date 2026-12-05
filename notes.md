@@ -111,9 +111,16 @@ Short entries, newest at the bottom. This file feeds the supervisor updates; `RE
   - Threshold from a few local windows (no retraining): only fixes EfficientNet on Lime Kiln (F1 0.40 → 0.62-0.69).
   - Listening to the top-scoring "negatives" (77 clips exported): dropped, by ear they couldn't be told apart from real killer whale calls. Missing labels stay a hypothesis (by eye).
 
+## 2026-12-06: What is still open after the first tries (planning only, nothing run)
+- Label rules checked once more: other-event windows that overlap any killer whale annotation (uncertain ones too) are dropped, and background windows keep ≥ 1 s from every annotation. So the suspected missing labels are not label noise we made ourselves.
+- Two cheap checks next, on the existing results (no downloads): confidence intervals for the held-out PR-AUCs by resampling whole recording days (each number comes from one test set, so a difference like +0.04 from per-site normalisation may be noise); missing labels without listening: how close in time the top false positives are to annotated killer whale calls in the same file.
+- Bigger steps after Mohammed's answer: which windows to label and how few are enough; EfficientNet fine-tuned on local windows (a fair few-shot comparison with Perch); more deployments (Strait of Georgia 3.5 GB, Tekteksen 5.9 GB: small, killer whale calls fully annotated).
+- Report email to Mohammed redrafted with this plan (not sent yet).
+
 ## Next
-- Which windows to label in a new deployment and how few are enough (from the model's top scores, as in active learning); can the other deployments' data help at all.
-- Send the results report to Mohammed (drafted, includes the first tries).
+- Confidence intervals by recording day and the missing-label check (time to the nearest annotated killer whale call).
+- Then: which windows to label in a new deployment and how few are enough (from the model's top scores, as in active learning); can the other deployments' data help at all; EfficientNet fine-tuned on local windows; more deployments (Strait of Georgia, Tekteksen).
+- Send the results report to Mohammed (drafted, includes the first tries and this plan).
 - Later, only if they answer a specific question: more models (BirdNET, SurfPerch, AVES), Hoplite active learning.
 
 ## Environment

@@ -51,6 +51,7 @@ On whole unseen **sessions** (the strictest split) both drop further and Perch's
 | DCLDE: download the subset audio (732 files, 59.4 GB, `src/DCLDE/download.py`) | done |
 | DCLDE: 5 s windows, leave one deployment out, EfficientNet vs Perch 2.0, why it fails | done (first version) |
 | DCLDE: first tries to make it more reliable (per-site normalisation, a few local labels, local thresholds) | done (first version) |
+| DCLDE: confidence intervals by recording day, missing-label check (time to the nearest annotated call) | planned |
 
 ## Folder structure (REPSOL layout)
 
@@ -501,10 +502,15 @@ its validation days, so the baselines differ a little from the table above.
 
 - Combine both: fine-tune Perch, or a small MLP / ensemble of Perch + EfficientNet (they fail on different species).
 - Recording-balanced sampling (a few long recordings dominate training), per-frequency background removal.
-- **Next (Phase 2):** which windows to label in a new deployment
-  and how few are enough (from the model's top scores instead of at random, as in active learning); can the other
-  deployments' data help at all (e.g. as the starting point of the local classifier); EfficientNet fine-tuned on
-  local windows; more deployments; the missing negative types (dolphins) in training.
+- **Next (Phase 2), first two cheap checks on the existing results (no new data):** confidence intervals for the
+  held-out PR-AUCs by resampling whole recording days (each number comes from one test set, so a difference like
+  +0.04 from per-site normalisation may be noise); missing labels without listening: how close in time the top
+  false positives are to annotated killer whale calls in the same file.
+- **Then:** which windows to label in a new deployment and how few are enough (from the model's top scores instead of
+  at random, as in active learning); can the other deployments' data help at all (e.g. as the starting point of the
+  local classifier); EfficientNet fine-tuned on local windows (a fair few-shot comparison with Perch); more
+  deployments (three held-out tests are few; Strait of Georgia, 3.5 GB, and Tekteksen, 5.9 GB, are small and their
+  killer whale calls are fully annotated); the missing negative types (dolphins) in training.
 - Cross-dataset test: train on Watkins, test on DCLDE killer whale (and later DCLDE sites against each other).
 - Hoplite active learning; similarity search restricted to other deployments.
 - Compare more embedding models available in Hoplite (BirdNET, SurfPerch, AVES), as in the Perch 2.0 paper.
