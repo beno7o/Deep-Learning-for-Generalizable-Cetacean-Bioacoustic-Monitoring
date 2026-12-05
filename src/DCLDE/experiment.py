@@ -87,6 +87,23 @@ def run_perch():
 
 
 # ---------------- EfficientNet-B0 ----------------
+def log_mel(X, device: str, batch: int = 256):
+    """Log-mel [B, 1, 128, 313] of waveforms X [N, 160000] (32 kHz), batch by batch; not yet z-scored."""
+    import torch
+    import torchaudio
+
+    mel = torchaudio.transforms.MelSpectrogram(sample_rate=32_000, n_fft=1024, hop_length=512, n_mels=128,
+                                               f_max=16_000).to(device)
+    to_db = torchaudio.transforms.AmplitudeToDB(top_db=80)  # [B, 1, F, T]: the 80 dB floor is per window
+    for i in range(0, len(X), batch):
+        yield to_db(mel(torch.from_numpy(np.asarray(X[i:i + batch], dtype=np.float32)).to(device).unsqueeze(1)))
+
+
+def zscore(s):
+    """Per-window z-score of a log-mel batch."""
+    return (s - s.mean((2, 3), keepdim=True)) / (s.std((2, 3), keepdim=True) + 1e-6)
+
+
 def spectrograms(device: str, site_norm: bool = False):
     """Log-mel of every window: [N, 1, 128, 313] float16 on the CPU (z-scored per window).
 
@@ -94,27 +111,17 @@ def spectrograms(device: str, site_norm: bool = False):
     windows), which removes the site's own noise floor and constant tones; no labels of any site are used.
     """
     import torch
-    import torchaudio
-
-    mel = torchaudio.transforms.MelSpectrogram(sample_rate=32_000, n_fft=1024, hop_length=512, n_mels=128,
-                                               f_max=16_000).to(device)
-    to_db = torchaudio.transforms.AmplitudeToDB(top_db=80)  # [B, 1, F, T]: the 80 dB floor is per window
-
-    def db(X, batch=256):
-        for i in range(0, len(X), batch):
-            yield to_db(mel(torch.from_numpy(np.asarray(X[i:i + batch], dtype=np.float32)).to(device).unsqueeze(1)))
 
     if site_norm:
         r = pd.read_csv(RANDOM_CSV)
-        prof = torch.cat([s.mean(3) for s in db(np.load(RANDOM_WAVEFORMS, mmap_mode="r"))])  # [Nr, 1, F]
+        prof = torch.cat([s.mean(3) for s in log_mel(np.load(RANDOM_WAVEFORMS, mmap_mode="r"), device)])  # [Nr, 1, F]
         site = {d: prof[torch.from_numpy((r.Dataset == d).to_numpy()).to(device)].mean(0) for d in r.Dataset.unique()}
         dep = pd.read_csv(WINDOWS_CSV).Dataset.to_numpy()
     out = []
-    for k, s in enumerate(db(np.load(WAVEFORMS, mmap_mode="r"))):
+    for k, s in enumerate(log_mel(np.load(WAVEFORMS, mmap_mode="r"), device)):
         if site_norm:
             s = s - torch.stack([site[d] for d in dep[k * 256:k * 256 + len(s)]]).unsqueeze(-1)
-        s = (s - s.mean((2, 3), keepdim=True)) / (s.std((2, 3), keepdim=True) + 1e-6)
-        out.append(s.half().cpu())
+        out.append(zscore(s).half().cpu())
     return torch.cat(out)
 
 

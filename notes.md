@@ -111,17 +111,17 @@ Short entries, newest at the bottom. This file feeds the supervisor updates; `RE
   - Threshold from a few local windows (no retraining): only fixes EfficientNet on Lime Kiln (F1 0.40 → 0.62-0.69).
   - Listening to the top-scoring "negatives" (77 clips exported): dropped, by ear they couldn't be told apart from real killer whale calls. Missing labels stay a hypothesis (by eye).
 
-## 2026-12-06: What is still open after the first tries (planning only, nothing run)
+## 2026-12-06: Second round: confidence intervals, missing-label check, which windows to label, Watkins clips, EfficientNet with local windows
 - Label rules checked once more: other-event windows that overlap any killer whale annotation (uncertain ones too) are dropped, and background windows keep ≥ 1 s from every annotation. So the suspected missing labels are not label noise we made ourselves.
-- Two cheap checks next, on the existing results (no downloads): confidence intervals for the held-out PR-AUCs by resampling whole recording days (each number comes from one test set, so a difference like +0.04 from per-site normalisation may be noise); missing labels without listening: how close in time the top false positives are to annotated killer whale calls in the same file.
-- Bigger steps after Mohammed's answer: which windows to label and how few are enough; EfficientNet fine-tuned on local windows (a fair few-shot comparison with Perch); more deployments (Strait of Georgia 3.5 GB, Tekteksen 5.9 GB: small, killer whale calls fully annotated).
-- Report email to Mohammed redrafted with this plan (not sent yet).
+- **Confidence intervals** (`src/DCLDE/checks.py ci`, resampling whole recording days 1,000 times): a single held-out PR-AUC is very uncertain (Barkley Canyon EfficientNet 0.64, interval 0.31-0.84), paired differences are informative. Beyond noise: EfficientNet better than Perch on Barkley Canyon (+0.13); per-site normalisation helps Perch on Barkley Canyon (+0.08) and Lime Kiln (+0.04) and EfficientNet on Lime Kiln (+0.12), hurts EfficientNet on Cape Elizabeth (−0.07); 5 + 5 local windows: +0.09 to +0.38 everywhere; local-only better than the local windows added to the other deployments' data only on Lime Kiln.
+- **Missing labels, without listening** (`checks.py labels`: time to the nearest annotated killer whale call): Barkley Canyon's false positives are real errors (dolphins, mostly more than an hour from any call). At Cape Elizabeth the top false positives sit a median 11-21 s from an annotated call (all negatives 76 s); leaving out the negatives within 1 min raises PR-AUC by 0.03-0.07. At Lime Kiln EfficientNet's top errors are next to calls (median 9 s), Perch's are not. Found on the way: Cape Elizabeth's UTC column is the file's start, not the call's.
+- **No labels from the new deployment:** the rank average of EfficientNet and Perch is better than both on Lime Kiln and Cape Elizabeth, between them on Barkley Canyon. Watkins dolphin + killer whale clips (Perch embeddings from Phase 1) added to the training: Barkley Canyon 0.56 → 0.65 (beyond noise; its dolphins called killer whale 81 % → 56 %), the others +0.01 to +0.03. AdaBN for EfficientNet (BatchNorm statistics from the new deployment's unlabelled windows): Lime Kiln 0.74 → 0.87, the others slightly worse, like per-site normalisation.
+- **A few labels** (`src/DCLDE/fewshot.py`): one window per k-means cluster of the embeddings is the best way to choose which windows to label (10 windows: 0.94, random 0.92; with rare killer whales 0.90 vs 0.88); about 20 windows are enough (0.92-0.95). The other deployments' data added with a small weight: ±0.01, not beyond noise. EfficientNet fine-tuned on the same windows: 0.83-0.92 (5 per class) / 0.88-0.94 (20), below Perch on every deployment (0.90-0.96 / 0.93-0.97); trained on the local windows alone (from ImageNet weights) only 0.67-0.73 with 5 per class, so EfficientNet needs the other deployments as a starting point, Perch doesn't.
 
 ## Next
-- Confidence intervals by recording day and the missing-label check (time to the nearest annotated killer whale call).
-- Then: which windows to label in a new deployment and how few are enough (from the model's top scores, as in active learning); can the other deployments' data help at all; EfficientNet fine-tuned on local windows; more deployments (Strait of Georgia, Tekteksen).
-- Send the results report to Mohammed (drafted, includes the first tries and this plan).
-- Later, only if they answer a specific question: more models (BirdNET, SurfPerch, AVES), Hoplite active learning.
+- More deployments (Strait of Georgia 3.5 GB, Tekteksen 5.9 GB: small, killer whale calls fully annotated) to see whether this holds beyond three held-out tests; needs a new download.
+- Send the results report to Mohammed (drafted, includes both rounds).
+- Later, only if they answer a specific question: more models (BirdNET, SurfPerch, AVES), Hoplite active learning, fine-tuning Perch.
 
 ## Environment
 

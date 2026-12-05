@@ -1,0 +1,67 @@
+site,model,k,draw,pr_auc
+BarkleyCanyon,EfficientNet (other deployments),0,0,0.5879824532719885
+BarkleyCanyon,EfficientNet + AdaBN (no labels),0,0,0.5442161911613301
+BarkleyCanyon,EfficientNet fine-tuned on 5 local windows per class,5,0,0.7772097254328213
+BarkleyCanyon,EfficientNet trained only on 5 local windows per class,5,0,0.7459638147418604
+BarkleyCanyon,EfficientNet fine-tuned on 5 local windows per class,5,1,0.8497563407740656
+BarkleyCanyon,EfficientNet trained only on 5 local windows per class,5,1,0.8140917657569464
+BarkleyCanyon,EfficientNet fine-tuned on 5 local windows per class,5,2,0.8137967677138476
+BarkleyCanyon,EfficientNet trained only on 5 local windows per class,5,2,0.6742872060694268
+BarkleyCanyon,EfficientNet fine-tuned on 5 local windows per class,5,3,0.8019627555533648
+BarkleyCanyon,EfficientNet trained only on 5 local windows per class,5,3,0.6943662440335135
+BarkleyCanyon,EfficientNet fine-tuned on 5 local windows per class,5,4,0.8907918301555376
+BarkleyCanyon,EfficientNet trained only on 5 local windows per class,5,4,0.7330197191909573
+BarkleyCanyon,EfficientNet fine-tuned on 20 local windows per class,20,0,0.9088764270876363
+BarkleyCanyon,EfficientNet trained only on 20 local windows per class,20,0,0.8704814121719999
+BarkleyCanyon,EfficientNet fine-tuned on 20 local windows per class,20,1,0.8001034656817954
+BarkleyCanyon,EfficientNet trained only on 20 local windows per class,20,1,0.7800764145301715
+BarkleyCanyon,EfficientNet fine-tuned on 20 local windows per class,20,2,0.9003210129010526
+BarkleyCanyon,EfficientNet trained only on 20 local windows per class,20,2,0.8608145495011285
+BarkleyCanyon,EfficientNet fine-tuned on 20 local windows per class,20,3,0.8881444087164649
+BarkleyCanyon,EfficientNet trained only on 20 local windows per class,20,3,0.8879956939215171
+BarkleyCanyon,EfficientNet fine-tuned on 20 local windows per class,20,4,0.8887078702881013
+BarkleyCanyon,EfficientNet trained only on 20 local windows per class,20,4,0.9014441255910471
+Cpe_Elz,EfficientNet (other deployments),0,0,0.8192417180736801
+Cpe_Elz,EfficientNet + AdaBN (no labels),0,0,0.8057745550455723
+Cpe_Elz,EfficientNet fine-tuned on 5 local windows per class,5,0,0.8771774866927133
+Cpe_Elz,EfficientNet trained only on 5 local windows per class,5,0,0.6323154335228407
+Cpe_Elz,EfficientNet fine-tuned on 5 local windows per class,5,1,0.8728651778060242
+Cpe_Elz,EfficientNet trained only on 5 local windows per class,5,1,0.630922534611583
+Cpe_Elz,EfficientNet fine-tuned on 5 local windows per class,5,2,0.853504187450299
+Cpe_Elz,EfficientNet trained only on 5 local windows per class,5,2,0.6731090034567947
+Cpe_Elz,EfficientNet fine-tuned on 5 local windows per class,5,3,0.8032764455167999
+Cpe_Elz,EfficientNet trained only on 5 local windows per class,5,3,0.6973235998513668
+Cpe_Elz,EfficientNet fine-tuned on 5 local windows per class,5,4,0.8743407473093967
+Cpe_Elz,EfficientNet trained only on 5 local windows per class,5,4,0.7202428842807206
+Cpe_Elz,EfficientNet fine-tuned on 20 local windows per class,20,0,0.9138366726339884
+Cpe_Elz,EfficientNet trained only on 20 local windows per class,20,0,0.8302332107184993
+Cpe_Elz,EfficientNet fine-tuned on 20 local windows per class,20,1,0.8747342451961297
+Cpe_Elz,EfficientNet trained only on 20 local windows per class,20,1,0.8292919453276244
+Cpe_Elz,EfficientNet fine-tuned on 20 local windows per class,20,2,0.8839387857198999
+Cpe_Elz,EfficientNet trained only on 20 local windows per class,20,2,0.8423764496332574
+Cpe_Elz,EfficientNet fine-tuned on 20 local windows per class,20,3,0.8812497255683105
+Cpe_Elz,EfficientNet trained only on 20 local windows per class,20,3,0.7896251845274923
+Cpe_Elz,EfficientNet fine-tuned on 20 local windows per class,20,4,0.9014527593077082
+Cpe_Elz,EfficientNet trained only on 20 local windows per class,20,4,0.8228283296814595
+LimeKiln,EfficientNet (other deployments),0,0,0.7444302382965965
+LimeKiln,EfficientNet + AdaBN (no labels),0,0,0.868387178830553
+LimeKiln,EfficientNet fine-tuned on 5 local windows per class,5,0,0.9206304897874704
+LimeKiln,EfficientNet trained only on 5 local windows per class,5,0,0.6667576127079538
+LimeKiln,EfficientNet fine-tuned on 5 local windows per class,5,1,0.9086241908895613
+LimeKiln,EfficientNet trained only on 5 local windows per class,5,1,0.7077936285739267
+LimeKiln,EfficientNet fine-tuned on 5 local windows per class,5,2,0.9321494814423952
+LimeKiln,EfficientNet trained only on 5 local windows per class,5,2,0.6942588309556427
+LimeKiln,EfficientNet fine-tuned on 5 local windows per class,5,3,0.920507665018361
+LimeKiln,EfficientNet trained only on 5 local windows per class,5,3,0.7301434108815223
+LimeKiln,EfficientNet fine-tuned on 5 local windows per class,5,4,0.9292065823574205
+LimeKiln,EfficientNet trained only on 5 local windows per class,5,4,0.7512270840368606
+LimeKiln,EfficientNet fine-tuned on 20 local windows per class,20,0,0.9390528901604185
+LimeKiln,EfficientNet trained only on 20 local windows per class,20,0,0.8785417032412703
+LimeKiln,EfficientNet fine-tuned on 20 local windows per class,20,1,0.9351249045938608
+LimeKiln,EfficientNet trained only on 20 local windows per class,20,1,0.8420437181410971
+LimeKiln,EfficientNet fine-tuned on 20 local windows per class,20,2,0.9293033877337834
+LimeKiln,EfficientNet trained only on 20 local windows per class,20,2,0.8388455038768398
+LimeKiln,EfficientNet fine-tuned on 20 local windows per class,20,3,0.9496362512642108
+LimeKiln,EfficientNet trained only on 20 local windows per class,20,3,0.8628686133080955
+LimeKiln,EfficientNet fine-tuned on 20 local windows per class,20,4,0.9463898749429287
+LimeKiln,EfficientNet trained only on 20 local windows per class,20,4,0.8698176092075935

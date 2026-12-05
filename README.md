@@ -7,7 +7,8 @@ The project investigates bioacoustic foundation models (Perch 2.0, later AVES) f
 recording conditions. So far: a clean **EfficientNet baseline** and **Perch 2.0 embeddings + linear probe** on the
 **Watkins Marine Mammal Sound Database**, compared on exactly the same splits, and a first **DCLDE 2027** experiment:
 killer whale detection on a deployment the model has never seen ([results](#first-dclde-experiment-killer-whale-detection-on-an-unseen-deployment)),
-where a few labelled windows from the new deployment fix most of the drop ([first tries](#can-it-be-made-more-reliable-first-tries)).
+where a few labelled windows from the new deployment fix most of the drop ([first tries](#can-it-be-made-more-reliable-first-tries),
+[second round](#second-round-how-sure-are-the-numbers-and-what-else-helps)).
 
 Watkins is a general marine mammal database, so the 44 species are not all cetaceans: 34 are whales, dolphins and
 porpoises (13,301 clips), and 10 are other marine mammals (8 seals, walrus and West Indian manatee; 797 clips, ~6 %).
@@ -51,7 +52,7 @@ On whole unseen **sessions** (the strictest split) both drop further and Perch's
 | DCLDE: download the subset audio (732 files, 59.4 GB, `src/DCLDE/download.py`) | done |
 | DCLDE: 5 s windows, leave one deployment out, EfficientNet vs Perch 2.0, why it fails | done (first version) |
 | DCLDE: first tries to make it more reliable (per-site normalisation, a few local labels, local thresholds) | done (first version) |
-| DCLDE: confidence intervals by recording day, missing-label check (time to the nearest annotated call) | planned |
+| DCLDE: second round (confidence intervals, missing-label check, which windows to label, Watkins clips, EfficientNet with local windows) | done (first version) |
 
 ## Folder structure (REPSOL layout)
 
@@ -462,8 +463,8 @@ Test PR-AUC (killer whale vs rest; 0.5 = chance), EfficientNet mean of 3 seeds:
   killer whale windows; UMAP shows one island per site (`outputs/dclde/perch_umap.png`).
 - **Part of the "errors" are probably missing labels:** by eye, most top-scoring false positives at Cape Elizabeth
   and Lime Kiln contain harmonic call contours like killer whale calls (`top_false_positives_*.png`), so precision
-  there is underestimated; at Barkley they are real errors (dolphin whistles and clicks). Checked only by eye:
-  listening to the clips was not conclusive.
+  there is underestimated; at Barkley they are real errors (dolphin whistles and clicks). Checked without
+  listening in the [second round](#second-round-how-sure-are-the-numbers-and-what-else-helps): partly confirmed.
 - Neither model is consistently better under the shift (EfficientNet better on Barkley, Perch on Lime Kiln).
 
 ### Can it be made more reliable? First tries
@@ -486,32 +487,112 @@ its validation days, so the baselines differ a little from the table above.
 
 - **Per-site normalisation** (no labels: each deployment's Perch embeddings are standardised with 500 random
   unlabelled windows of that deployment; for EfficientNet their mean log-mel spectrum is subtracted): mixed.
-  It helps on Barkley Canyon and Lime Kiln (up to +0.12, EfficientNet on Lime Kiln) but hurts on Cape Elizabeth
-  (EfficientNet -0.07), and the gains are far smaller than those from a few local labels.
+  Beyond day-to-day noise (second round) it helps Perch on Barkley Canyon (+0.08) and Lime Kiln (+0.04) and
+  EfficientNet on Lime Kiln (+0.12), but hurts EfficientNet on Cape Elizabeth (−0.07). The gains are far smaller
+  than those from a few local labels.
 - **A few labelled windows from the new deployment are what works.** 5 killer whale + 5 other windows lift Perch to
   0.89-0.93. A logistic regression on those windows **alone** (Perch embeddings, nothing from the other two
-  deployments) is as good or better in all 12 cases (3 deployments × 4 sizes): 0.90-0.96 with 5 per class, 0.93-0.97
-  with 20. Adding the other deployments' data (weighted equally with the local windows) did not help, so what
-  transfers is Perch's embedding, not a classifier trained elsewhere. With 5 per class the result depends on which
-  windows are picked (Cape Elizabeth 0.82-0.94 over 5 draws); from 20 per class every draw is at least 0.92.
+  deployments) is as good or better in all 12 cases (3 deployments × 4 sizes; beyond noise only on Lime Kiln):
+  0.90-0.96 with 5 per class, 0.93-0.97 with 20. Adding the local windows to the other deployments' training data
+  did not help; the reverse (their data added with a small weight to the local-only classifier) changes the result
+  by only about ±0.01 (second round). So what transfers is mainly Perch's embedding, not a classifier trained
+  elsewhere. With 5 per class the result depends on which windows are picked (Cape Elizabeth 0.82-0.94 over 5
+  draws); from 20 per class every draw is at least 0.92.
 - **Threshold from a few local windows** (no retraining) only helps where the ranking is fine but the threshold is
-  off: EfficientNet on Lime Kiln, F1 0.40 → 0.62 (5 per class) / 0.69 (50). Elsewhere it barely helps, and with only 5
-  per class it can make F1 worse (Perch on Barkley 0.62 → 0.53); on Barkley the ranking itself is the problem.
+  off: EfficientNet on Lime Kiln, F1 0.40 → 0.62 (5 per class) / 0.69 (50). Elsewhere it barely helps, and with
+  only 5 per class it can make F1 worse (Perch on Barkley 0.62 → 0.53); on Barkley the ranking itself is the problem.
+
+### Second round: how sure are the numbers, and what else helps?
+
+`src/DCLDE/checks.py` (confidence intervals, missing labels), `src/DCLDE/fewshot.py` (Watkins clips, which windows
+to label, the other deployments' data, EfficientNet with local windows). Same test days as the first tries.
+
+In short: single held-out numbers vary a lot from day to day, so only paired differences are reliable. The top
+false positives are partly unannotated calls at Cape Elizabeth, but real errors (dolphins) at Barkley Canyon.
+Without local labels, averaging the two models' rankings or adding Watkins clips helps a little. With local labels,
+about 20 windows chosen per k-means cluster are enough, and Perch beats EfficientNet fine-tuned on the same windows.
+
+**How sure are the numbers?** 95 % intervals from resampling whole recording days of the held-out deployment
+(1,000 times; 28 / 7 / 26 test days, so Lime Kiln's are rough). A single PR-AUC is very uncertain because the days
+differ a lot (EfficientNet with Barkley Canyon held out: 0.64, interval 0.31-0.84), so only paired differences (both
+scored on the same resampled days) are worth reading. Bold: the interval excludes 0.
+
+| PR-AUC difference (95 % interval) | Barkley Canyon | Lime Kiln | Cape Elizabeth |
+| --- | --- | --- | --- |
+| Perch − EfficientNet (whole held-out deployment) | **−0.13** (−0.22, −0.04) | +0.11 (−0.02, 0.20) | 0.00 (−0.04, 0.05) |
+| Per-site normalisation, Perch | **+0.08** (0.02, 0.12) | **+0.04** (0.01, 0.07) | −0.01 (−0.03, 0.01) |
+| Per-site normalisation, EfficientNet | +0.05 (−0.08, 0.11) | **+0.12** (0.04, 0.21) | **−0.07** (−0.13, −0.01) |
+| Rank average of EfficientNet and Perch − EfficientNet | **−0.08** (−0.12, −0.02) | **+0.11** (0.06, 0.15) | **+0.04** (0.002, 0.08) |
+| Rank average of EfficientNet and Perch − Perch | **+0.05** (0.002, 0.11) | +0.03 (−0.04, 0.14) | **+0.05** (0.02, 0.08) |
+| Watkins dolphin + killer whale clips added to training (Perch + site norm) | **+0.09** (0.04, 0.14) | +0.01 (−0.01, 0.06) | +0.03 (−0.04, 0.06) |
+| 5 + 5 local windows (local only) − no local labels (Perch + site norm) | **+0.38** (0.14, 0.56) | **+0.09** (0.003, 0.30) | **+0.12** (0.06, 0.16) |
+| 20 instead of 5 local windows per class | 0.00 (−0.05, 0.02) | **+0.01** (0.003, 0.02) | **+0.04** (0.02, 0.08) |
+| Local only − local windows added to the other deployments' training data | +0.03 (−0.01, 0.10) | **+0.06** (0.01, 0.21) | +0.01 (−0.07, 0.04) |
+| Other deployments' data added with a small weight (alpha 1) − local only | +0.01 (−0.02, 0.08) | −0.01 (−0.04, 0.01) | +0.01 (−0.002, 0.06) |
+
+**Are the top "false positives" missing labels?** Checked without listening: the time from each negative window to
+the nearest annotated killer whale call of the same deployment (certain or not; calls come in bouts, so missed calls
+should sit near annotated ones).
+
+![Share of negative windows called killer whale by time to the nearest annotated call](outputs/dclde/missing_labels.png)
+
+- **Barkley Canyon: real errors.** 898 of its 948 negatives are more than an hour from any killer whale call, and
+  67-70 % of them are still called killer whale (the dolphins).
+- **Cape Elizabeth: partly missing labels.** All its negatives come from encounter files. Perch calls killer whale
+  on 26 % of the negatives within 1 min of a call but on only 12-13 % of those farther away, and the top 50
+  negatives of both models sit a median 11-21 s from an annotated call (all negatives: 76 s). Leaving out the
+  negatives within 1 min (the rest weighted up to keep the class balance) raises PR-AUC by 0.07 (Perch) and 0.03
+  (EfficientNet). EfficientNet, though, also calls killer whale on 40 % of the negatives 10-60 min away, so many
+  of its errors there are real.
+- **Lime Kiln: EfficientNet's top errors are next to calls, Perch's are not.** EfficientNet's top 50 negatives sit a
+  median 9 s from an annotated call (80 % within 10 min; all negatives 49 %), Perch's mostly far away (10 % within
+  10 min). Without the negatives within 1 min: EfficientNet +0.05, Perch −0.04.
+- Near a call is not proof: such windows can also hold echoes or clicks (killer whale sounds, but not annotated as
+  calls).
+
+**No labels from the new deployment**
+- **Rank average of EfficientNet and Perch:** better than both on Lime Kiln and Cape Elizabeth, between them on
+  Barkley Canyon (table). Mean over the three deployments 0.74 (EfficientNet 0.72, Perch 0.70).
+- **The missing negative type from another corpus:** Watkins dolphin clips (4,839; Perch embedding of their first
+  5 s) added as negatives, together weighing as much as the training negatives: Barkley Canyon 0.56 → 0.59, the
+  others ±0.01. With Watkins' 2,644 killer whale clips added as positives too: Barkley Canyon 0.56 → **0.65**
+  (beyond noise; its dolphins called killer whale 81 % → 56 %), Lime Kiln 0.87 → 0.89, Cape Elizabeth
+  0.78 → 0.81. Data from another corpus helps where the training lacks a sound type, but far less than a few local
+  labels.
+- **EfficientNet with its BatchNorm statistics re-estimated on the new deployment's 500 unlabelled random windows
+  (AdaBN, one seed):** like per-site normalisation, it helps on Lime Kiln (0.74 → 0.87) but not elsewhere
+  (Barkley Canyon 0.59 → 0.54, Cape Elizabeth 0.82 → 0.81).
+
+**A few labels from the new deployment**
+
+![Which windows to label in a new deployment](outputs/dclde/fewshot_select.png)
+
+- **Which windows:** one window per k-means cluster of the new deployment's Perch embeddings (needs no classifier)
+  is the best choice at every budget: 10 windows give 0.94 (at random 0.92). From a pool where only 10 % are killer
+  whale (closer to a real recording) it gives 0.90 with 10 windows (at random 0.88, and a quarter of the random
+  draws have no killer whale at all). Taking the highest-scoring or the most uncertain windows is worse with few
+  labels (they are often all one class).
+- **How few:** about 20 labelled windows (per k-means cluster or at random) give 0.92-0.95 on average over the three
+  deployments; 100 give 0.94-0.96.
+- **The other deployments' data:** added with a total weight of 0.1-1 × the local windows', it changes PR-AUC by
+  −0.01 to +0.01 (table: not beyond noise); with 3 × it starts to hurt (Lime Kiln −0.03).
+- **EfficientNet fine-tuned on the same local windows** (starting from the model trained on the other deployments;
+  30 epochs, one seed): 0.83 / 0.92 / 0.86 with 5 per class and 0.88 / 0.94 / 0.89 with 20 (Barkley Canyon /
+  Lime Kiln / Cape Elizabeth). A clear gain, but below Perch with the same windows on every deployment (0.93 / 0.96
+  / 0.90 and 0.93 / 0.97 / 0.94). Trained on the local windows alone (from ImageNet weights) it reaches only
+  0.67-0.73 with 5 per class: unlike Perch, EfficientNet needs the other deployments as its starting point.
 
 ## Open questions / next steps
 
-- Combine both: fine-tune Perch, or a small MLP / ensemble of Perch + EfficientNet (they fail on different species).
+- Combine both: fine-tune Perch, or a small MLP / ensemble of Perch + EfficientNet (they fail on different species;
+  on DCLDE a plain rank average already helps on two of three deployments).
 - Recording-balanced sampling (a few long recordings dominate training), per-frequency background removal.
-- **Next (Phase 2), first two cheap checks on the existing results (no new data):** confidence intervals for the
-  held-out PR-AUCs by resampling whole recording days (each number comes from one test set, so a difference like
-  +0.04 from per-site normalisation may be noise); missing labels without listening: how close in time the top
-  false positives are to annotated killer whale calls in the same file.
-- **Then:** which windows to label in a new deployment and how few are enough (from the model's top scores instead of
-  at random, as in active learning); can the other deployments' data help at all (e.g. as the starting point of the
-  local classifier); EfficientNet fine-tuned on local windows (a fair few-shot comparison with Perch); more
-  deployments (three held-out tests are few; Strait of Georgia, 3.5 GB, and Tekteksen, 5.9 GB, are small and their
-  killer whale calls are fully annotated); the missing negative types (dolphins) in training.
+- **Next (Phase 2):** more deployments, to see whether the second round holds beyond three held-out tests
+  (Strait of Georgia, 3.5 GB, and Tekteksen, 5.9 GB, are small and their killer whale calls are fully annotated);
+  choosing windows per k-means cluster in a real labelling loop (label, retrain, choose again); the missing negative
+  types (dolphins) from more sources.
 - Cross-dataset test: train on Watkins, test on DCLDE killer whale (and later DCLDE sites against each other).
+  First sign: Watkins clips added to training help on Barkley Canyon.
 - Hoplite active learning; similarity search restricted to other deployments.
 - Compare more embedding models available in Hoplite (BirdNET, SurfPerch, AVES), as in the Perch 2.0 paper.
 - Verify the 519 White-beaked / White-sided labels if the WHOI site comes back.

@@ -1,0 +1,25 @@
+site,model,distance,negatives,called_kw
+BarkleyCanyon,EfficientNet,< 1 min,5,0.7333333333333333
+BarkleyCanyon,EfficientNet,1-10 min,14,0.8333333333333334
+BarkleyCanyon,EfficientNet,10-60 min,31,0.5268817204301075
+BarkleyCanyon,EfficientNet,> 1 h,898,0.6707498144023756
+LimeKiln,EfficientNet,< 1 min,412,0.12378640776699029
+LimeKiln,EfficientNet,1-10 min,48,0.006944444444444444
+LimeKiln,EfficientNet,10-60 min,178,0.039325842696629205
+LimeKiln,EfficientNet,> 1 h,297,0.0695847362514029
+Cpe_Elz,EfficientNet,< 1 min,937,0.3102098897189612
+Cpe_Elz,EfficientNet,1-10 min,615,0.237940379403794
+Cpe_Elz,EfficientNet,10-60 min,460,0.39565217391304347
+Cpe_Elz,EfficientNet,> 1 h,0,
+BarkleyCanyon,Perch,< 1 min,5,0.8
+BarkleyCanyon,Perch,1-10 min,14,0.8571428571428571
+BarkleyCanyon,Perch,10-60 min,31,0.5806451612903226
+BarkleyCanyon,Perch,> 1 h,898,0.6993318485523385
+LimeKiln,Perch,< 1 min,412,0.12135922330097088
+LimeKiln,Perch,1-10 min,48,0.020833333333333332
+LimeKiln,Perch,10-60 min,178,0.20224719101123595
+LimeKiln,Perch,> 1 h,297,0.24915824915824916
+Cpe_Elz,Perch,< 1 min,937,0.26360725720384204
+Cpe_Elz,Perch,1-10 min,615,0.13170731707317074
+Cpe_Elz,Perch,10-60 min,460,0.11956521739130435
+Cpe_Elz,Perch,> 1 h,0,
