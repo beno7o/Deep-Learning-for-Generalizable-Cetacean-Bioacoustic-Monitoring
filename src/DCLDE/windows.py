@@ -18,8 +18,12 @@ Outputs: outputs/dclde/windows.csv (one row per window) and D:\\UNI&WORK\\DCLDE\
 ([n_windows, 160000] float16 at 32 kHz, row order of windows.csv, each window scaled to peak 0.5; both models
 normalise the level themselves, the original peak is in the CSV).
 
-Run (after src.DCLDE.download): .venv\\Scripts\\python -m src.DCLDE.windows
+With the argument "random": 500 unlabelled windows at random positions of each deployment's files, the audio a new
+site provides without any labels; used only for per-site normalisation (src/DCLDE/improve.py).
+
+Run (after src.DCLDE.download):.venv\\Scripts\\python -m src.DCLDE.windows [random]
 """
+import sys
 from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
@@ -37,6 +41,9 @@ REF_FRACS = (0.7, 0.15, 0.15)
 N_SAMPLES = int(SAMPLE_RATE * WINDOW_S)
 WINDOWS_CSV = config.DCLDE_OUT / "windows.csv"
 WAVEFORMS = config.DCLDE_AUDIO_DIR.parent / "windows" / "waveforms.npy"
+N_RANDOM = 500
+RANDOM_CSV = config.DCLDE_OUT / "random_windows.csv"
+RANDOM_WAVEFORMS = WAVEFORMS.with_name("random_waveforms.npy")
 
 
 def audio_path(dataset: str, soundfile: str):
@@ -178,7 +185,28 @@ def background_sheet(w: pd.DataFrame, dataset: str = "Cpe_Elz", n: int = 24, see
     print("saved", out)
 
 
-if __name__ == "__main__":
+def random_table(n: int = N_RANDOM, subset=PROPOSED_SUBSET, seed: int = config.SEED) -> pd.DataFrame:
+    """n windows at random positions of each deployment's downloaded files (every second equally likely)."""
+    files = pd.read_csv(config.DCLDE_OUT / "subset_files.csv")
+    rng, rows = np.random.default_rng(seed), []
+    for d, g in files[files.dataset.isin(subset)].groupby("dataset"):
+        dur = np.array([sf.info(str(audio_path(d, f))).duration for f in g.file])
+        pick = rng.choice(len(g), size=n, p=dur / dur.sum())
+        rows.append(pd.DataFrame({"Dataset": d, "Soundfile": g.file.to_numpy()[pick],
+                                  "start": rng.uniform(0, dur[pick] - WINDOW_S)}))
+    r = pd.concat(rows, ignore_index=True)
+    r.insert(0, "window", range(len(r)))
+    return r
+
+
+def cut_random():
+    r = random_table()
+    r["peak"] = cut(r, out=RANDOM_WAVEFORMS)
+    r.to_csv(RANDOM_CSV, index=False)
+    print("saved", RANDOM_CSV, "and", RANDOM_WAVEFORMS, r.Dataset.value_counts().to_dict())
+
+
+def main():
     w = make_table()
     print(pd.crosstab(w.Dataset, w.label, margins=True).to_string())
     print("val share of windows:", w.groupby("Dataset").val.mean().round(3).to_dict())
@@ -187,3 +215,7 @@ if __name__ == "__main__":
     w.to_csv(WINDOWS_CSV, index=False)
     print("saved", WINDOWS_CSV, "and", WAVEFORMS, "| silent windows (peak < 1e-6):", int((w.peak < 1e-6).sum()))
     background_sheet(w)
+
+
+if __name__ == "__main__":
+    {"all": main, "random": cut_random}[sys.argv[1] if len(sys.argv) > 1 else "all"]()

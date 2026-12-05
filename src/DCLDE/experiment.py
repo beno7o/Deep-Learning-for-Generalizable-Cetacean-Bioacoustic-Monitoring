@@ -15,7 +15,9 @@ Threshold: the one with the best F1 on validation, so test F1 shows whether it t
 Outputs (outputs/dclde/): preds_<model>.csv (test probability per window), effnet_history.csv,
 results.csv (per model, split, deployment, seed), by_type.csv (share called killer whale per label / ecotype),
 results_pr_auc.png, top_false_positives_<model>_<deployment>.png (spectrograms to check by eye)
-Run: .venv\\Scripts\\python -m src.DCLDE.experiment perch|effnet|report
+effnet_sitenorm: EfficientNet with each deployment's mean log-mel spectrum subtracted first (held-out folds only;
+preds_effnet_sitenorm.csv, compared in src/DCLDE/improve.py)
+Run: .venv\\Scripts\\python -m src.DCLDE.experiment perch|effnet|effnet_sitenorm|report
 """
 import copy
 import sys
@@ -26,7 +28,7 @@ import pandas as pd
 from sklearn.metrics import average_precision_score, precision_recall_curve, roc_auc_score
 
 from src import config
-from src.DCLDE.windows import WAVEFORMS, WINDOWS_CSV
+from src.DCLDE.windows import RANDOM_CSV, RANDOM_WAVEFORMS, WAVEFORMS, WINDOWS_CSV
 
 SEEDS = (42, 43, 44)
 C_GRID = (0.001, 0.01, 0.1, 1.0)
@@ -85,18 +87,32 @@ def run_perch():
 
 
 # ---------------- EfficientNet-B0 ----------------
-def spectrograms(device: str):
-    """Log-mel of every window: [N, 1, 128, 313] float16 on the CPU (z-scored per window)."""
+def spectrograms(device: str, site_norm: bool = False):
+    """Log-mel of every window: [N, 1, 128, 313] float16 on the CPU (z-scored per window).
+
+    site_norm: first subtract the deployment's mean log-mel spectrum (per mel band, from its 500 random unlabelled
+    windows), which removes the site's own noise floor and constant tones; no labels of any site are used.
+    """
     import torch
     import torchaudio
 
-    X = np.load(WAVEFORMS, mmap_mode="r")
     mel = torchaudio.transforms.MelSpectrogram(sample_rate=32_000, n_fft=1024, hop_length=512, n_mels=128,
                                                f_max=16_000).to(device)
     to_db = torchaudio.transforms.AmplitudeToDB(top_db=80)  # [B, 1, F, T]: the 80 dB floor is per window
+
+    def db(X, batch=256):
+        for i in range(0, len(X), batch):
+            yield to_db(mel(torch.from_numpy(np.asarray(X[i:i + batch], dtype=np.float32)).to(device).unsqueeze(1)))
+
+    if site_norm:
+        r = pd.read_csv(RANDOM_CSV)
+        prof = torch.cat([s.mean(3) for s in db(np.load(RANDOM_WAVEFORMS, mmap_mode="r"))])  # [Nr, 1, F]
+        site = {d: prof[torch.from_numpy((r.Dataset == d).to_numpy()).to(device)].mean(0) for d in r.Dataset.unique()}
+        dep = pd.read_csv(WINDOWS_CSV).Dataset.to_numpy()
     out = []
-    for i in range(0, len(X), 256):
-        s = to_db(mel(torch.from_numpy(np.asarray(X[i:i + 256], dtype=np.float32)).to(device).unsqueeze(1)))
+    for k, s in enumerate(db(np.load(WAVEFORMS, mmap_mode="r"))):
+        if site_norm:
+            s = s - torch.stack([site[d] for d in dep[k * 256:k * 256 + len(s)]]).unsqueeze(-1)
         s = (s - s.mean((2, 3), keepdim=True)) / (s.std((2, 3), keepdim=True) + 1e-6)
         out.append(s.half().cpu())
     return torch.cat(out)
@@ -114,7 +130,8 @@ def predict(model, S, mask, device, batch: int = 128) -> np.ndarray:
     return torch.cat(out).numpy()
 
 
-def train_effnet(S, y, tr, va, seed, device, fold, max_epochs=15, patience=4, batch=16, lr=1e-4, wd=1e-2):
+def train_effnet(S, y, tr, va, seed, device, fold, history=OUT / "effnet_history.csv", max_epochs=15, patience=4,
+                 batch=16, lr=1e-4, wd=1e-2):
     import torch
 
     from src.EfficientNet.model import get_model, get_weighted_criterion
@@ -155,28 +172,29 @@ def train_effnet(S, y, tr, va, seed, device, fold, max_epochs=15, patience=4, ba
             if bad >= patience:
                 break
     model.load_state_dict(best)
-    pd.DataFrame(hist).to_csv(OUT / "effnet_history.csv", mode="a", index=False,
-                              header=not (OUT / "effnet_history.csv").exists())
+    pd.DataFrame(hist).to_csv(history, mode="a", index=False, header=not history.exists())
     return model, best_epoch, best_ap
 
 
-def run_effnet(seeds=SEEDS):
+def run_effnet(seeds=SEEDS, site_norm: bool = False):
+    """site_norm: the per-site spectrum normalisation variant (held-out deployments only)."""
+    tag = "_sitenorm" if site_norm else ""
     import torch
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
     w = pd.read_csv(WINDOWS_CSV)
     y = w.y.to_numpy()
-    S = spectrograms(device).to(device)  # 0.6 GB: kept on the GPU so batches need no CPU gathering
+    S = spectrograms(device, site_norm).to(device)  # 0.6 GB: kept on the GPU so batches need no CPU gathering
     print(f"spectrograms {tuple(S.shape)} on {device}", flush=True)
-    out_csv = OUT / "preds_effnet.csv"
+    out_csv = OUT / f"preds_effnet{tag}.csv"
     done = set(map(tuple, pd.read_csv(out_csv)[["fold", "seed"]].drop_duplicates().to_numpy())) if out_csv.exists() else set()
     for name, (tr, va, te) in folds(w).items():
         for seed in seeds:
-            if (name, seed) in done:
+            if (name, seed) in done or (site_norm and name == "by_file"):
                 continue
             t0 = time.time()
             print(f"{name} seed {seed}: train {tr.sum()} val {va.sum()} test {te.sum()}", flush=True)
-            model, epoch, ap = train_effnet(S, y, tr, va, seed, device, name)
+            model, epoch, ap = train_effnet(S, y, tr, va, seed, device, name, OUT / f"effnet{tag}_history.csv")
             pt = predict(model, S, te, device)
             pd.DataFrame({"window": w.window[te], "fold": name, "seed": seed, "prob": pt,
                           "threshold": best_threshold(y[va], predict(model, S, va, device)),
@@ -271,4 +289,5 @@ def plot(res: pd.DataFrame):
 
 
 if __name__ == "__main__":
-    {"perch": run_perch, "effnet": run_effnet, "report": report}[sys.argv[1]]()
+    {"perch": run_perch, "effnet": run_effnet, "effnet_sitenorm": lambda: run_effnet(site_norm=True),
+     "report": report}[sys.argv[1]]()

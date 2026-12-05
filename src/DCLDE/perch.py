@@ -17,9 +17,10 @@ import numpy as np
 import pandas as pd
 
 from src import config
-from src.DCLDE.windows import WAVEFORMS, WINDOWS_CSV
+from src.DCLDE.windows import RANDOM_WAVEFORMS, WAVEFORMS, WINDOWS_CSV
 
 EMBEDDINGS = WAVEFORMS.with_name("perch_v2.npy")
+RANDOM_EMBEDDINGS = WAVEFORMS.with_name("perch_v2_random.npy")  # unlabelled random windows
 CHECK_CSV = config.DCLDE_OUT / "embedding_check.csv"
 UMAP_PNG = config.DCLDE_OUT / "perch_umap.png"
 UMAP_XY = WAVEFORMS.with_name("perch_umap_xy.npy")
@@ -27,10 +28,10 @@ BATCH = 32
 K = 10
 
 
-def embed():
+def embed(src=WAVEFORMS, dst=EMBEDDINGS):
     from src.Perch.embed import load_model
 
-    X = np.load(WAVEFORMS, mmap_mode="r")
+    X = np.load(src, mmap_mode="r")
     model = load_model()
     out = np.zeros((len(X), 1536), np.float32)
     t0 = time.time()
@@ -39,8 +40,8 @@ def embed():
         out[i:i + BATCH] = np.asarray(e.embeddings).reshape(-1, 1536)
         if (i // BATCH) % 25 == 0:
             print(f"{min(i + BATCH, len(X))}/{len(X)} windows, {(time.time() - t0) / 60:.1f} min", flush=True)
-    np.save(EMBEDDINGS, out)
-    print("saved", EMBEDDINGS, out.shape)
+    np.save(dst, out)
+    print("saved", dst, out.shape)
 
 
 def neighbours(E: np.ndarray, files: np.ndarray, k: int = K) -> np.ndarray:
@@ -116,5 +117,5 @@ def plot_umap(w: pd.DataFrame, xy: np.ndarray):
 
 
 if __name__ == "__main__":
-    {"embed": embed, "check": check,
+    {"embed": embed, "check": check, "embed_random": lambda: embed(RANDOM_WAVEFORMS, RANDOM_EMBEDDINGS),
      "plot": lambda: plot_umap(pd.read_csv(WINDOWS_CSV), np.load(UMAP_XY))}[sys.argv[1]]()
