@@ -28,17 +28,31 @@ BATCH = 32
 K = 10
 
 
-def embed(src=WAVEFORMS, dst=EMBEDDINGS):
+def embed(src=WAVEFORMS, dst=EMBEDDINGS, check: int = 64):
+    """One embedding per window. If dst already holds the embeddings of the first windows (the window tables only
+    grow: new deployments sort after the old ones), only the new windows are embedded, after re-embedding `check`
+    random old windows to make sure they still match."""
     from src.Perch.embed import load_model
 
     X = np.load(src, mmap_mode="r")
     model = load_model()
-    out = np.zeros((len(X), 1536), np.float32)
+
+    def run(a):
+        return np.asarray(model.batch_embed(np.asarray(a, dtype=np.float32)).embeddings).reshape(-1, 1536)
+
+    out, n_old = np.zeros((len(X), 1536), np.float32), 0
+    if dst.exists():
+        old = np.load(dst)
+        if len(old) <= len(X):
+            idx = np.sort(np.random.default_rng(0).choice(len(old), min(check, len(old)), replace=False))
+            diff = np.abs(np.concatenate([run(X[idx[i:i + BATCH]]) for i in range(0, len(idx), BATCH)]) - old[idx]).max()
+            print(f"{len(old)} windows already embedded; largest difference on {len(idx)} re-embedded: {diff:.1e}")
+            if diff < 1e-3:
+                out[:len(old)], n_old = old, len(old)
     t0 = time.time()
-    for i in range(0, len(X), BATCH):
-        e = model.batch_embed(np.asarray(X[i:i + BATCH], dtype=np.float32))
-        out[i:i + BATCH] = np.asarray(e.embeddings).reshape(-1, 1536)
-        if (i // BATCH) % 25 == 0:
+    for i in range(n_old, len(X), BATCH):
+        out[i:i + BATCH] = run(X[i:i + BATCH])
+        if ((i - n_old) // BATCH) % 25 == 0:
             print(f"{min(i + BATCH, len(X))}/{len(X)} windows, {(time.time() - t0) / 60:.1f} min", flush=True)
     np.save(dst, out)
     print("saved", dst, out.shape)
@@ -89,7 +103,8 @@ def check():
 # default categorical palette (dataviz skill), assigned in a fixed order
 PALETTE = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac"]
 GROUPS = {
-    "deployment": ("Dataset", {"BarkleyCanyon": "Barkley Canyon", "LimeKiln": "Lime Kiln", "Cpe_Elz": "Cape Elizabeth"}),
+    "deployment": ("Dataset", {"BarkleyCanyon": "Barkley Canyon", "LimeKiln": "Lime Kiln", "Cpe_Elz": "Cape Elizabeth",
+                               "StraitofGeorgia": "Strait of Georgia", "Tekteksen": "Tekteksen"}),
     "label": ("label", {"KW": "killer whale", "BG": "background", "HW": "humpback", "UndBio": "other biological",
                         "AB": "abiotic"}),
 }

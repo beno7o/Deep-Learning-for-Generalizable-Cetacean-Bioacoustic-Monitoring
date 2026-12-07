@@ -5,7 +5,7 @@
 2. A few labelled windows from the new site: k killer whale + k other windows (k = 5, 10, 20, 50; 5 random draws)
    from the held-out deployment's validation days,
    a. added to the training data (Perch + logistic regression retrained; the new windows weigh as much in total as
-      the two training deployments), or
+      the training deployments), or
    b. used only to pick the threshold (no retraining; both models).
    Control: a logistic regression on the local windows alone, nothing from the other deployments.
 Everything is tested on the held-out deployment's other days (about 80 %), the baselines included.
@@ -149,7 +149,7 @@ def plot():
                "Perch + site norm + {k} local windows per class in training"),
               ("only the local windows, no other deployments", None,
                "Perch + site norm, only {k} local windows per class (no other sites)")]
-    fig, axes = plt.subplots(1, 3, figsize=(12, 4.2), sharey=True)
+    fig, axes = plt.subplots(1, len(NAMES), figsize=(4 * len(NAMES), 4.2), sharey=True)
     for ax, (d, site) in zip(axes, NAMES.items()):
         r = res[res.site == d]
         for color, (label, base, name) in zip(PALETTE, series):

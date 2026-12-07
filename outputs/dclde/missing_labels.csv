@@ -1,25 +1,41 @@
 site,model,distance,negatives,called_kw
-BarkleyCanyon,EfficientNet,< 1 min,5,0.7333333333333333
-BarkleyCanyon,EfficientNet,1-10 min,14,0.8333333333333334
-BarkleyCanyon,EfficientNet,10-60 min,31,0.5268817204301075
-BarkleyCanyon,EfficientNet,> 1 h,898,0.6707498144023756
-LimeKiln,EfficientNet,< 1 min,412,0.12378640776699029
-LimeKiln,EfficientNet,1-10 min,48,0.006944444444444444
-LimeKiln,EfficientNet,10-60 min,178,0.039325842696629205
-LimeKiln,EfficientNet,> 1 h,297,0.0695847362514029
-Cpe_Elz,EfficientNet,< 1 min,937,0.3102098897189612
-Cpe_Elz,EfficientNet,1-10 min,615,0.237940379403794
-Cpe_Elz,EfficientNet,10-60 min,460,0.39565217391304347
+BarkleyCanyon,EfficientNet,< 1 min,5,1.0
+BarkleyCanyon,EfficientNet,1-10 min,14,0.9047619047619048
+BarkleyCanyon,EfficientNet,10-60 min,31,0.6774193548387096
+BarkleyCanyon,EfficientNet,> 1 h,898,0.7535263548626578
+LimeKiln,EfficientNet,< 1 min,412,0.14563106796116504
+LimeKiln,EfficientNet,1-10 min,48,0.125
+LimeKiln,EfficientNet,10-60 min,178,0.18164794007490637
+LimeKiln,EfficientNet,> 1 h,297,0.5117845117845118
+Cpe_Elz,EfficientNet,< 1 min,937,0.42831732479544643
+Cpe_Elz,EfficientNet,1-10 min,615,0.3322493224932249
+Cpe_Elz,EfficientNet,10-60 min,460,0.5601449275362319
 Cpe_Elz,EfficientNet,> 1 h,0,
+StraitofGeorgia,EfficientNet,< 1 min,691,0.10419681620839363
+StraitofGeorgia,EfficientNet,1-10 min,145,0.04367816091954022
+StraitofGeorgia,EfficientNet,10-60 min,0,
+StraitofGeorgia,EfficientNet,> 1 h,413,0.17352703793381757
+Tekteksen,EfficientNet,< 1 min,2164,0.013401109057301292
+Tekteksen,EfficientNet,1-10 min,965,0.011053540587219345
+Tekteksen,EfficientNet,10-60 min,0,
+Tekteksen,EfficientNet,> 1 h,0,
 BarkleyCanyon,Perch,< 1 min,5,0.8
 BarkleyCanyon,Perch,1-10 min,14,0.8571428571428571
-BarkleyCanyon,Perch,10-60 min,31,0.5806451612903226
-BarkleyCanyon,Perch,> 1 h,898,0.6993318485523385
-LimeKiln,Perch,< 1 min,412,0.12135922330097088
-LimeKiln,Perch,1-10 min,48,0.020833333333333332
-LimeKiln,Perch,10-60 min,178,0.20224719101123595
-LimeKiln,Perch,> 1 h,297,0.24915824915824916
-Cpe_Elz,Perch,< 1 min,937,0.26360725720384204
-Cpe_Elz,Perch,1-10 min,615,0.13170731707317074
-Cpe_Elz,Perch,10-60 min,460,0.11956521739130435
+BarkleyCanyon,Perch,10-60 min,31,0.7419354838709677
+BarkleyCanyon,Perch,> 1 h,898,0.8418708240534521
+LimeKiln,Perch,< 1 min,412,0.14563106796116504
+LimeKiln,Perch,1-10 min,48,0.041666666666666664
+LimeKiln,Perch,10-60 min,178,0.09550561797752809
+LimeKiln,Perch,> 1 h,297,0.32996632996632996
+Cpe_Elz,Perch,< 1 min,937,0.40768409818569906
+Cpe_Elz,Perch,1-10 min,615,0.23414634146341465
+Cpe_Elz,Perch,10-60 min,460,0.21521739130434783
 Cpe_Elz,Perch,> 1 h,0,
+StraitofGeorgia,Perch,< 1 min,691,0.02604920405209841
+StraitofGeorgia,Perch,1-10 min,145,0.020689655172413793
+StraitofGeorgia,Perch,10-60 min,0,
+StraitofGeorgia,Perch,> 1 h,413,0.1234866828087167
+Tekteksen,Perch,< 1 min,2164,0.041589648798521256
+Tekteksen,Perch,1-10 min,965,0.027979274611398965
+Tekteksen,Perch,10-60 min,0,
+Tekteksen,Perch,> 1 h,0,

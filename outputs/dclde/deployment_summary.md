@@ -11,7 +11,7 @@
 | OrcaSound | port_townsend | 2020-09 to 2020-10 | 48 | LabCore-40 / CRT26-08 | 8 | 198 | 0 | 0 | 143 | complete | SRKW 198 | 1.24 |
 | SIO | Cpe_Elz | 2011-05 to 2012-01 | 200 | HARP | 100 | 2012 | 100 | 0 | 47 | complete (pulsed calls) | TKW 1928, SRKW 83 | 24.08 |
 | SIO | Quin_Can | 2011-02 to 2011-08 | 200 | HARP | 1400 | 626 | 0 | 0 | 10 | complete (pulsed calls) | OKW 347, TKW 279 | 22.26 |
-| SIMRES | Tekteksen | 2022-06 to 2022-10 | 64 | Ocean Sonics icListen (cabled) | 18 | 3578 | 21 | 0 | 419 | complete | SRKW 3418 | 5.85 |
+| SIMRES | Tekteksen | 2022-06 to 2022-10 | 128 | Ocean Sonics icListen (cabled) | 18 | 3578 | 21 | 0 | 419 | complete | SRKW 3418 | 5.85 |
 | DFO_CRP | WVanIsl | 2011-05 to 2012-05 | 16.384 | AURAL-M2 | 114 | 10532 | 95960 | 2488 | 5076 | detector-based | TKW 5334, NRKW 4557, OKW 258, SRKW 48 | 24.88 |
 | DFO_CRP | NorthBc | 2013-10 to 2014-02 | 16 | SM2M | 35 | 6969 | 26071 | 8315 | 3463 | detector-based | NRKW 3500, TKW 2309, OKW 945 | 8.42 |
 | DFO_WDLP | CarmanahPt | 2022-03 to 2022-06 | 192 | SoundTrap ST600 HF | 55 | 1391 | 100 | 20 | 263 | partial | SRKW 922, TKW 260, NRKW 209 | 17.56 |

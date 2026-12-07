@@ -6,6 +6,8 @@
    - first experiment (the whole held-out deployment): EfficientNet vs Perch 2.0
    - first tries (the deployment's other days, as in src/DCLDE/improve.py): per-site normalisation, 5 or 20 local
      windows per class, and the rank average of EfficientNet and Perch (no labels)
+   - more training deployments: the first version (three deployments, so two for training; its held-out predictions
+     are kept in outputs/dclde/first_version/) against now, on the same windows of the first three deployments
 2. labels, without listening: for every negative window, the time to the nearest annotated killer whale call
    (certain or not) of the same deployment, from Annotations.csv. Calls come in bouts, so unannotated killer whale
    calls should sit close to annotated ones; other sounds need not. Shown: the share of negatives called killer
@@ -37,14 +39,18 @@ DIFFS = [("test days", "EfficientNet + site norm", "EfficientNet"),
          ("test days", "Perch, only 20 local windows per class", "Perch, only 5 local windows per class"),
          ("test days", "Perch, 5 local windows per class + other deployments (alpha 1)",
           "Perch, only 5 local windows per class"),
+         ("test days", "Perch, 5 local windows per class + other deployments (alpha 1)", "Perch + site norm"),
          ("test days", "EfficientNet + Perch (rank average)", "EfficientNet"),
          ("test days", "EfficientNet + Perch (rank average)", "Perch"),
-         ("all days", "Perch", "EfficientNet")]
+         ("all days", "Perch", "EfficientNet"),
+         ("all days", "EfficientNet", "EfficientNet, first version (2 training deployments)"),
+         ("all days", "Perch", "Perch, first version (2 training deployments)")]
+FIRST = OUT / "first_version"  # held-out predictions of the first version (commit 602f633)
 
 
-def saved(name, te, file):
+def saved(name, te, file, folder=OUT):
     """[seeds, windows of the held-out deployment] from a preds_*.csv."""
-    p = pd.read_csv(OUT / file)
+    p = pd.read_csv(folder / file)
     return p[p.fold == name].pivot(index="window", columns="seed", values="prob").reindex(np.where(te)[0]).to_numpy().T
 
 
@@ -62,6 +68,9 @@ def predictions():
         P = {"EfficientNet": saved(name, te, "preds_effnet.csv"),
              "EfficientNet + site norm": saved(name, te, "preds_effnet_sitenorm.csv"),
              "Perch": saved(name, te, "preds_perch.csv")}
+        for model, file in [("EfficientNet", "preds_effnet.csv"), ("Perch", "preds_perch.csv")]:
+            if name in set(pd.read_csv(FIRST / file).fold):
+                P[f"{model}, first version (2 training deployments)"] = saved(name, te, file, FIRST)
         f, c, _ = fit_lr(En, y, tr, va)
         P["Perch + site norm"] = f(En[te])[None]
         P["Perch + site norm + Watkins dolphins and killer whales"] = fit_with_extra(
@@ -108,7 +117,10 @@ def run_ci():
             by_day = [np.where(mask & (sub.day == x).to_numpy())[0] for x in days]
             rng = np.random.default_rng(0)
             samples = [np.concatenate([by_day[i] for i in rng.integers(0, len(days), len(days))]) for _ in range(B)]
-            models = ["EfficientNet", "Perch"] if ev == "all days" else list(P)
+            if ev == "all days":
+                models = [m for m in P if m in ("EfficientNet", "Perch") or "first version" in m]
+            else:
+                models = [m for m in P if "first version" not in m]
             for m in models:
                 bs = np.array([mean_ap(yd, P[m], s) for s in samples])
                 boot[(d, ev, m)] = bs
@@ -121,6 +133,8 @@ def run_ci():
     diffs = []
     for d in preds:
         for ev, a, b in DIFFS:
+            if (d, ev, a) not in boot or (d, ev, b) not in boot:
+                continue  # the first version had only the first three deployments
             delta = boot[(d, ev, a)] - boot[(d, ev, b)]
             pa = res[(res.site == d) & (res["eval"] == ev) & (res.model == a)].pr_auc.iloc[0]
             pb = res[(res.site == d) & (res["eval"] == ev) & (res.model == b)].pr_auc.iloc[0]
@@ -145,8 +159,8 @@ def seconds(t: pd.Series) -> pd.Series:
 def kw_distance(w: pd.DataFrame) -> np.ndarray:
     """Seconds from each window to the nearest killer whale annotation (any certainty) of its deployment.
 
-    UTC is the call's start time at Barkley Canyon and Lime Kiln, but the file's start time at Cape Elizabeth (one
-    UTC per file); whichever is constant within the files is taken as the file start."""
+    UTC is the call's start time at Barkley Canyon, Lime Kiln, Strait of Georgia and Tekteksen, but the file's start
+    time at Cape Elizabeth (one UTC per file); whichever is constant within the files is taken as the file start."""
     a = load_annotations()
     a = a[a.Dataset.isin(list(NAMES))].copy()
     a["t"] = seconds(a.UTC)
@@ -219,7 +233,7 @@ def plot_labels(res: pd.DataFrame):
     import matplotlib.pyplot as plt
 
     colors = {"EfficientNet": "#257de0", "Perch": "#f47230"}  # as in results_pr_auc.png
-    fig, axes = plt.subplots(1, 3, figsize=(12, 4), sharey=True)
+    fig, axes = plt.subplots(1, len(NAMES), figsize=(4 * len(NAMES), 4), sharey=True)
     for ax, (d, site) in zip(axes, NAMES.items()):
         r = res[res.site == d]
         for k, (model, off) in enumerate([("EfficientNet", -0.2), ("Perch", 0.2)]):

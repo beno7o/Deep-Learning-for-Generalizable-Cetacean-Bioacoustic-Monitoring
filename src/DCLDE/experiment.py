@@ -2,9 +2,9 @@
 
 Windows and splits come from src/DCLDE/windows.py, so both models see exactly the same audio.
 Folds:
-* test_<deployment>: leave one deployment out. Train on the training days of the other two deployments, pick the
+* test_<deployment>: leave one deployment out. Train on the training days of the other deployments, pick the
   checkpoint / C and the threshold on their validation days, test on the whole held-out deployment.
-* by_file: the reference (cascade paper's protocol): all three deployments, 70/15/15 by sound file.
+* by_file: the reference (cascade paper's protocol): all deployments, 70/15/15 by sound file.
 Models:
 * Perch 2.0 (frozen) + logistic regression (standardised, balanced), C chosen on validation PR-AUC
 * EfficientNet-B0 with the Watkins recipe 05 (AdamW lr 1e-4, wd 1e-2, batch 16, max 15 epochs, patience 4;
@@ -17,6 +17,7 @@ results.csv (per model, split, deployment, seed), by_type.csv (share called kill
 results_pr_auc.png, top_false_positives_<model>_<deployment>.png (spectrograms to check by eye)
 effnet_sitenorm: EfficientNet with each deployment's mean log-mel spectrum subtracted first (held-out folds only;
 preds_effnet_sitenorm.csv, compared in src/DCLDE/improve.py)
+The seed-42 models of the held-out folds are kept next to waveforms.npy (effnet_<fold>_seed42.pt) for fewshot.py.
 Run: .venv\\Scripts\\python -m src.DCLDE.experiment perch|effnet|effnet_sitenorm|report
 """
 import copy
@@ -33,7 +34,8 @@ from src.DCLDE.windows import RANDOM_CSV, RANDOM_WAVEFORMS, WAVEFORMS, WINDOWS_C
 SEEDS = (42, 43, 44)
 C_GRID = (0.001, 0.01, 0.1, 1.0)
 OUT = config.DCLDE_OUT
-NAMES = {"BarkleyCanyon": "Barkley Canyon", "LimeKiln": "Lime Kiln", "Cpe_Elz": "Cape Elizabeth"}
+NAMES = {"BarkleyCanyon": "Barkley Canyon", "LimeKiln": "Lime Kiln", "Cpe_Elz": "Cape Elizabeth",
+         "StraitofGeorgia": "Strait of Georgia", "Tekteksen": "Tekteksen"}
 MODELS = {"effnet": "EfficientNet-B0", "perch": "Perch 2.0 + LR"}
 
 
@@ -202,6 +204,8 @@ def run_effnet(seeds=SEEDS, site_norm: bool = False):
             t0 = time.time()
             print(f"{name} seed {seed}: train {tr.sum()} val {va.sum()} test {te.sum()}", flush=True)
             model, epoch, ap = train_effnet(S, y, tr, va, seed, device, name, OUT / f"effnet{tag}_history.csv")
+            if not site_norm and seed == SEEDS[0] and name != "by_file":  # reused by src/DCLDE/fewshot.py
+                torch.save(model.state_dict(), WAVEFORMS.with_name(f"effnet_{name}_seed{seed}.pt"))
             pt = predict(model, S, te, device)
             pd.DataFrame({"window": w.window[te], "fold": name, "seed": seed, "prob": pt,
                           "threshold": best_threshold(y[va], predict(model, S, va, device)),
@@ -268,7 +272,7 @@ def plot(res: pd.DataFrame):
     colors = {"effnet": "#257de0", "perch": "#f47230"}  # default categorical palette, slots 1-2
     m = res.groupby(["model", "split", "deployment"]).pr_auc.agg(["mean", "std"]).reset_index()
     deps = list(NAMES)
-    fig, ax = plt.subplots(figsize=(7.5, 4.6))
+    fig, ax = plt.subplots(figsize=(1.6 * len(NAMES) + 2, 4.6))
     for k, (model, off) in enumerate([("effnet", -0.13), ("perch", 0.13)]):
         for i, d in enumerate(deps):
             ref = m[(m.model == model) & (m.split == "by file") & (m.deployment == d)]["mean"].iloc[0]

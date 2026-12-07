@@ -1,11 +1,11 @@
 """Download the audio of the chosen DCLDE subset from the public NOAA bucket (Phase 2, step 7).
 
 Which files:
-* Lime Kiln and Cape Elizabeth: every file with a kept annotation.
+* Lime Kiln, Cape Elizabeth, Strait of Georgia and Tekteksen: every file with a kept annotation.
 * Barkley Canyon: every file with a killer whale or other-biological (dolphin) annotation, plus 100
   random humpback-only files (seed 42). Barkley has 792 humpback-only files (46 GB) with about one
   humpback call each, far more than the per-deployment balance rule can use.
-The list is saved to outputs/dclde/subset_files.csv.
+The list is saved to outputs/dclde/subset_files.csv; a later run for other deployments adds to it.
 
 Every file is checked against the bucket's MD5 before it gets its final name, and files that are
 already there are skipped, so the download can be stopped and restarted.
@@ -15,6 +15,7 @@ Run: .venv\\Scripts\\python -m src.DCLDE.download
 import base64
 import hashlib
 import json
+import sys
 import time
 import urllib.parse
 import urllib.request
@@ -116,7 +117,12 @@ def download(m: pd.DataFrame, dest_dir=config.DCLDE_AUDIO_DIR, workers: int = WO
 
 
 if __name__ == "__main__":
-    manifest = choose_files()
-    manifest.to_csv(MANIFEST, index=False)
-    print(manifest.groupby("dataset").agg(files=("file", "size"), gb=("size", lambda s: round(s.sum() / 1e9, 2))))
-    download(manifest)
+    subset = sys.argv[1:] or PROPOSED_SUBSET
+    new = choose_files(subset)
+    if MANIFEST.exists():  # keep the files of earlier downloads
+        old = pd.read_csv(MANIFEST)
+        new = pd.concat([old[~old.dataset.isin(subset)], new], ignore_index=True)
+    new.to_csv(MANIFEST, index=False)
+    new = new[new.dataset.isin(subset)]
+    print(new.groupby("dataset").agg(files=("file", "size"), gb=("size", lambda s: round(s.sum() / 1e9, 2))))
+    download(new)

@@ -9,20 +9,22 @@ labelled windows come from its validation days (the "pool"). Perch 2.0 embedding
    - the n whose score from that classifier is closest to 0.5 ("uncertain"),
    - one per k-means cluster of the pool's embeddings ("diverse", needs no classifier),
    then a logistic regression on the labelled windows alone (if they are all one class: the other deployments'
-   classifier). Twice: from the pool as it is (half killer whale) and from pools where killer whale windows are
-   rare (10 %, closer to a real recording; 5 random subsamples).
+   classifier), and for random / top + random / diverse also one trained on the labelled windows together with the
+   other deployments' windows (alpha 1, as in 2.). Twice: from the pool as it is (half killer whale) and from pools
+   where killer whale windows are rare (10 %, closer to a real recording; 5 random subsamples).
 2. source: can the other deployments' data help? The same k killer whale + k other windows as improve.py
    (k = 5, 20; 5 draws), with the other deployments' windows added at a total weight of alpha x the local windows'
    (alpha = 0: local windows only; the local windows and C stay the same), and the average of the rankings of the
    local-only and the other deployments' classifier.
-3. effnet: EfficientNet-B0 trained on the other deployments (seed 42, as in experiment.py), then
+3. effnet: EfficientNet-B0 trained on the other deployments (experiment.py's seed-42 model, retrained only if it
+   was not kept), then
    - BatchNorm statistics re-estimated on the new deployment's 500 random unlabelled windows (AdaBN, no labels),
    - fine-tuned on the same k + k local windows (30 epochs; no validation, there is none with so few labels),
    - control: trained from the ImageNet weights on the local windows alone (30 epochs).
 
-Outputs (outputs/dclde/): fewshot_select.csv, fewshot_source.csv, fewshot_effnet.csv (+ _history.csv),
-fewshot_select.png
-Run: .venv\\Scripts\\python -m src.DCLDE.fewshot select|source|effnet|plot
+Outputs (outputs/dclde/): fewshot_select.csv, fewshot_source.csv, fewshot_watkins.csv,
+fewshot_effnet.csv (+ _history.csv if retrained), fewshot_select.png
+Run: .venv\\Scripts\\python -m src.DCLDE.fewshot select|source|watkins|effnet|plot
 """
 import copy
 import sys
@@ -36,12 +38,13 @@ from sklearn.metrics import average_precision_score
 
 from src.DCLDE.experiment import NAMES, OUT, best_threshold, folds
 from src.DCLDE.improve import DRAWS, draw_shots, fit_lr, load, site_normalise
-from src.DCLDE.windows import RANDOM_CSV, RANDOM_WAVEFORMS, WINDOWS_CSV
+from src.DCLDE.windows import RANDOM_CSV, RANDOM_WAVEFORMS, WAVEFORMS, WINDOWS_CSV
 
 BUDGETS = (10, 20, 40, 100)
 STRATEGIES = ("random", "top", "top + random", "uncertain", "diverse")
 RARE = 0.1
 K_SHOTS = (5, 20)
+WITH_SOURCE = ("random", "top + random", "diverse")  # in select: also trained with the other deployments' windows
 ALPHAS = (0, 0.1, 0.3, 1, 3)
 EPOCHS = 30
 
@@ -87,8 +90,8 @@ def run_select():
     w, y, En, sites = setup()
     rows = []
     for d, s in sites.items():
-        test, full = s["test"], np.where(s["pool"])[0]
-        rows.append({"site": d, "pool": "-", "budget": 0, "strategy": "no labels (other deployments)",
+        test, full, tr = s["test"], np.where(s["pool"])[0], np.where(s["tr"])[0]
+        rows.append({"site": d, "pool": "-", "budget": 0, "strategy": "no labels (other deployments)", "training": "-",
                      "pr_auc": average_precision_score(y[test], s["src"][test])})
         for pool_name in ("half killer whale", "10 % killer whale"):
             for draw in range(DRAWS):
@@ -104,13 +107,18 @@ def run_select():
                         idx = choose(strategy, pool, n, s["src"], En, rng)
                         clf = local_lr(En, y, idx, s["c"])
                         p = clf.predict_proba(En[test])[:, 1] if clf else s["src"][test]
-                        rows.append({"site": d, "pool": pool_name, "budget": n, "strategy": strategy, "draw": draw,
-                                     "kw_labelled": int(y[idx].sum()), "one_class": clf is None,
-                                     "pr_auc": average_precision_score(y[test], p)})
+                        row = {"site": d, "pool": pool_name, "budget": n, "strategy": strategy, "draw": draw,
+                               "kw_labelled": int(y[idx].sum()), "one_class": clf is None}
+                        rows.append({**row, "training": "local only", "pr_auc": average_precision_score(y[test], p)})
+                        if strategy in WITH_SOURCE:  # the labelled windows weigh as much as all the others (alpha 1)
+                            weight = np.concatenate([np.ones(len(idx)), np.full(len(tr), len(idx) / len(tr))])
+                            p = local_lr(En, y, np.concatenate([idx, tr]), s["c"], weight).predict_proba(En[test])[:, 1]
+                            rows.append({**row, "training": "+ other deployments", "one_class": False,
+                                         "pr_auc": average_precision_score(y[test], p)})
             print(d, pool_name, "done", flush=True)
     res = pd.DataFrame(rows)
     res.to_csv(OUT / "fewshot_select.csv", index=False)
-    print(res.groupby(["pool", "strategy", "budget"]).agg(pr_auc=("pr_auc", "mean"), worst_site=(
+    print(res.groupby(["training", "pool", "strategy", "budget"]).agg(pr_auc=("pr_auc", "mean"), worst_site=(
         "pr_auc", lambda v: v.groupby(res.site).mean().min()), kw=("kw_labelled", "mean"),
         one_class=("one_class", "mean")).round(3).to_string())
 
@@ -255,7 +263,12 @@ def run_effnet(seed: int = 42):
                          "pr_auc": average_precision_score(y[test], predict(model, S, test, device))})
             print(f"{d} | {label} | draw {draw}: {rows[-1]['pr_auc']:.3f}", flush=True)
 
-        base, _, _ = train_effnet(S, y, tr, va, seed, device, name, OUT / "fewshot_effnet_history.csv")
+        kept = WAVEFORMS.with_name(f"effnet_{name}_seed{seed}.pt")  # experiment.py's model
+        if kept.exists():
+            base = get_model("efficientnet", 2).to(device)
+            base.load_state_dict(torch.load(kept, map_location=device))
+        else:
+            base, _, _ = train_effnet(S, y, tr, va, seed, device, name, OUT / "fewshot_effnet_history.csv")
         add(base, "EfficientNet (other deployments)")
         add(adabn(base, Sr[torch.from_numpy((r.Dataset == d).to_numpy()).to(device)], device),
             "EfficientNet + AdaBN (no labels)")
@@ -277,19 +290,26 @@ SHOWN = {"random": "random", "top": "highest scores", "top + random": "half high
 
 
 def plot():
-    """PR-AUC against the number of labelled windows, per way of choosing them (mean over deployments and draws)."""
+    """PR-AUC against the number of labelled windows, per way of choosing them (mean over deployments and draws).
+    Solid: trained on the labelled windows alone; dashed: together with the other deployments' windows."""
     import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
 
     res = pd.read_csv(OUT / "fewshot_select.csv")
     base = res[res.budget == 0].pr_auc.mean()
-    fig, axes = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 4.6), sharey=True)
     for ax, pool in zip(axes, ("half killer whale", "10 % killer whale")):
         r = res[res.pool == pool]
         for color, strategy in zip(PALETTE, STRATEGIES):
-            m = r[r.strategy == strategy].groupby(["budget", "site"]).pr_auc.mean().groupby("budget").mean()
-            ax.plot(range(len(m)), m.to_numpy(), color=color, linewidth=2, marker="o", markersize=6,
-                    markeredgecolor="white", markeredgewidth=1, label=SHOWN[strategy])
-        ax.axhline(base, color="#666666", linewidth=1, linestyle="--", label="no labels (other deployments)")
+            for training, style in (("local only", "-"), ("+ other deployments", "--")):
+                g = r[(r.strategy == strategy) & (r.training == training)]
+                if g.empty:
+                    continue
+                m = g.groupby(["budget", "site"]).pr_auc.mean().groupby("budget").mean()
+                ax.plot(range(len(m)), m.to_numpy(), color=color, linewidth=2, linestyle=style, marker="o",
+                        markersize=5, markeredgecolor="white", markeredgewidth=1,
+                        label=SHOWN[strategy] if style == "-" else None)
+        ax.axhline(base, color="#666666", linewidth=1, linestyle=":", label="no labels (other deployments)")
         ax.set_xticks(range(len(BUDGETS)), [str(b) for b in BUDGETS])
         ax.set_xlabel("labelled windows from the new deployment", fontsize=9)
         ax.set_title(f"pool: {pool}", fontsize=10)
@@ -299,13 +319,14 @@ def plot():
             ax.spines[s].set_visible(False)
     axes[0].set_ylabel("PR-AUC on the deployment's other days")
     handles, labels = axes[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False, fontsize=9)
-    fig.suptitle("Which windows to label in a new deployment (Perch 2.0, mean of the 3 held-out deployments)",
-                 fontsize=10)
-    fig.tight_layout(rect=(0, 0.1, 1, 1))
+    handles += [Line2D([], [], color="#333333", linewidth=2), Line2D([], [], color="#333333", linewidth=2, linestyle="--")]
+    labels += ["trained on the labelled windows alone", "together with the other deployments' windows"]
+    fig.legend(handles, labels, loc="lower center", ncol=4, frameon=False, fontsize=8.5)
+    fig.suptitle(f"Which windows to label in a new deployment (Perch 2.0, mean of the {res.site.nunique()} held-out "
+                 "deployments)", fontsize=10)
+    fig.tight_layout(rect=(0, 0.13, 1, 1))
     fig.savefig(OUT / "fewshot_select.png", dpi=130, bbox_inches="tight")
     print("saved", OUT / "fewshot_select.png")
-
 
 if __name__ == "__main__":
     {"select": run_select, "source": run_source, "watkins": run_watkins, "effnet": run_effnet,

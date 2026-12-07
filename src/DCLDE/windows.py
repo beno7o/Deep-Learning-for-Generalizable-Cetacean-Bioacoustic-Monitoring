@@ -32,7 +32,7 @@ import soundfile as sf
 import soxr
 
 from src import config
-from src.DCLDE.rules import PROPOSED_SUBSET, SAMPLE_RATE, WINDOW_S, apply_rules, background_ok
+from src.DCLDE.rules import SAMPLE_RATE, SUBSET, WINDOW_S, apply_rules, background_ok
 from src.DCLDE.summary import load_annotations, load_deployments
 
 MARGIN_S = 1.0
@@ -119,7 +119,7 @@ def split_groups(w: pd.DataFrame, group: str, fracs, seed: int = config.SEED, tr
     return w[group].map(best)
 
 
-def make_table(subset=PROPOSED_SUBSET) -> pd.DataFrame:
+def make_table(subset=SUBSET) -> pd.DataFrame:
     a = apply_rules(load_annotations())
     a = a[a.Dataset.isin(subset)]
     files = pd.read_csv(config.DCLDE_OUT / "subset_files.csv")  # what src.DCLDE.download fetched
@@ -185,7 +185,7 @@ def background_sheet(w: pd.DataFrame, dataset: str = "Cpe_Elz", n: int = 24, see
     print("saved", out)
 
 
-def random_table(n: int = N_RANDOM, subset=PROPOSED_SUBSET, seed: int = config.SEED) -> pd.DataFrame:
+def random_table(n: int = N_RANDOM, subset=SUBSET, seed: int = config.SEED) -> pd.DataFrame:
     """n windows at random positions of each deployment's downloaded files (every second equally likely)."""
     files = pd.read_csv(config.DCLDE_OUT / "subset_files.csv")
     rng, rows = np.random.default_rng(seed), []

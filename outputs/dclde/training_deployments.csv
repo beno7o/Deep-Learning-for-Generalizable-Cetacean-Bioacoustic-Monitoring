@@ -1,0 +1,76 @@
+site,n_training,training,C,pr_auc
+BarkleyCanyon,1,Lime Kiln,0.001,0.4853673194180376
+BarkleyCanyon,1,Cape Elizabeth,0.01,0.551417928971306
+BarkleyCanyon,1,Strait of Georgia,0.001,0.7091447495386078
+BarkleyCanyon,1,Tekteksen,0.001,0.611694480477198
+BarkleyCanyon,2,Lime Kiln + Cape Elizabeth,0.001,0.5098003459080949
+BarkleyCanyon,2,Lime Kiln + Strait of Georgia,0.001,0.6417034700071615
+BarkleyCanyon,2,Lime Kiln + Tekteksen,0.001,0.5438229018242331
+BarkleyCanyon,2,Cape Elizabeth + Strait of Georgia,0.001,0.7119384524598359
+BarkleyCanyon,2,Cape Elizabeth + Tekteksen,0.001,0.7248954054523358
+BarkleyCanyon,2,Strait of Georgia + Tekteksen,0.001,0.6878747230244013
+BarkleyCanyon,3,Lime Kiln + Cape Elizabeth + Strait of Georgia,0.001,0.5994892573424452
+BarkleyCanyon,3,Lime Kiln + Cape Elizabeth + Tekteksen,0.001,0.5993279894926082
+BarkleyCanyon,3,Lime Kiln + Strait of Georgia + Tekteksen,0.001,0.669241437001812
+BarkleyCanyon,3,Cape Elizabeth + Strait of Georgia + Tekteksen,0.001,0.7599480574171354
+BarkleyCanyon,4,Lime Kiln + Cape Elizabeth + Strait of Georgia + Tekteksen,0.001,0.690520595883199
+LimeKiln,1,Barkley Canyon,0.001,0.8483890866485746
+LimeKiln,1,Cape Elizabeth,0.01,0.7992923488783122
+LimeKiln,1,Strait of Georgia,0.001,0.9758657876899414
+LimeKiln,1,Tekteksen,0.001,0.9640338487639092
+LimeKiln,2,Barkley Canyon + Cape Elizabeth,0.01,0.8401230473159168
+LimeKiln,2,Barkley Canyon + Strait of Georgia,0.01,0.9547887575803395
+LimeKiln,2,Barkley Canyon + Tekteksen,0.001,0.9534487294999483
+LimeKiln,2,Cape Elizabeth + Strait of Georgia,0.001,0.9646312350588184
+LimeKiln,2,Cape Elizabeth + Tekteksen,0.001,0.9632988867624254
+LimeKiln,2,Strait of Georgia + Tekteksen,0.001,0.9709612203023315
+LimeKiln,3,Barkley Canyon + Cape Elizabeth + Strait of Georgia,0.001,0.942683254388115
+LimeKiln,3,Barkley Canyon + Cape Elizabeth + Tekteksen,0.001,0.9483847938940094
+LimeKiln,3,Barkley Canyon + Strait of Georgia + Tekteksen,0.001,0.966055417413755
+LimeKiln,3,Cape Elizabeth + Strait of Georgia + Tekteksen,0.001,0.9702044987363525
+LimeKiln,4,Barkley Canyon + Cape Elizabeth + Strait of Georgia + Tekteksen,0.001,0.9592636834643595
+Cpe_Elz,1,Barkley Canyon,0.001,0.8719210218987714
+Cpe_Elz,1,Lime Kiln,0.001,0.776768078024809
+Cpe_Elz,1,Strait of Georgia,0.001,0.9018187136228509
+Cpe_Elz,1,Tekteksen,0.001,0.8169601411899379
+Cpe_Elz,2,Barkley Canyon + Lime Kiln,0.001,0.8117947706042723
+Cpe_Elz,2,Barkley Canyon + Strait of Georgia,0.01,0.8902423407949603
+Cpe_Elz,2,Barkley Canyon + Tekteksen,0.001,0.8703430863518984
+Cpe_Elz,2,Lime Kiln + Strait of Georgia,0.001,0.8751948073270924
+Cpe_Elz,2,Lime Kiln + Tekteksen,0.001,0.8137528340009933
+Cpe_Elz,2,Strait of Georgia + Tekteksen,0.001,0.8583273478199606
+Cpe_Elz,3,Barkley Canyon + Lime Kiln + Strait of Georgia,0.001,0.8802612846313402
+Cpe_Elz,3,Barkley Canyon + Lime Kiln + Tekteksen,0.001,0.843475184444976
+Cpe_Elz,3,Barkley Canyon + Strait of Georgia + Tekteksen,0.001,0.8955106016716596
+Cpe_Elz,3,Lime Kiln + Strait of Georgia + Tekteksen,0.001,0.8531833182706513
+Cpe_Elz,4,Barkley Canyon + Lime Kiln + Strait of Georgia + Tekteksen,0.001,0.8728627648354905
+StraitofGeorgia,1,Barkley Canyon,0.001,0.9013281762729806
+StraitofGeorgia,1,Lime Kiln,0.001,0.9569340732913851
+StraitofGeorgia,1,Cape Elizabeth,0.01,0.8077272367629053
+StraitofGeorgia,1,Tekteksen,0.001,0.975884316266386
+StraitofGeorgia,2,Barkley Canyon + Lime Kiln,0.001,0.9632891763059053
+StraitofGeorgia,2,Barkley Canyon + Cape Elizabeth,0.01,0.8952826021940776
+StraitofGeorgia,2,Barkley Canyon + Tekteksen,0.001,0.9786482733504948
+StraitofGeorgia,2,Lime Kiln + Cape Elizabeth,0.001,0.9541899153253405
+StraitofGeorgia,2,Lime Kiln + Tekteksen,0.001,0.969108476120053
+StraitofGeorgia,2,Cape Elizabeth + Tekteksen,0.001,0.9691689705377604
+StraitofGeorgia,3,Barkley Canyon + Lime Kiln + Cape Elizabeth,0.001,0.9643268912407124
+StraitofGeorgia,3,Barkley Canyon + Lime Kiln + Tekteksen,0.001,0.9806690911388816
+StraitofGeorgia,3,Barkley Canyon + Cape Elizabeth + Tekteksen,0.001,0.9762276733747297
+StraitofGeorgia,3,Lime Kiln + Cape Elizabeth + Tekteksen,0.001,0.9661969257634386
+StraitofGeorgia,4,Barkley Canyon + Lime Kiln + Cape Elizabeth + Tekteksen,0.001,0.9787990907770616
+Tekteksen,1,Barkley Canyon,0.001,0.788032006310347
+Tekteksen,1,Lime Kiln,0.001,0.9181593746670371
+Tekteksen,1,Cape Elizabeth,0.01,0.727873390572255
+Tekteksen,1,Strait of Georgia,0.001,0.9489046607940911
+Tekteksen,2,Barkley Canyon + Lime Kiln,0.001,0.9140248734936025
+Tekteksen,2,Barkley Canyon + Cape Elizabeth,0.01,0.7850600604554419
+Tekteksen,2,Barkley Canyon + Strait of Georgia,0.01,0.9213309137865271
+Tekteksen,2,Lime Kiln + Cape Elizabeth,0.001,0.9145109826436263
+Tekteksen,2,Lime Kiln + Strait of Georgia,0.001,0.9367471451383608
+Tekteksen,2,Cape Elizabeth + Strait of Georgia,0.001,0.9301660143191439
+Tekteksen,3,Barkley Canyon + Lime Kiln + Cape Elizabeth,0.001,0.9164329302430149
+Tekteksen,3,Barkley Canyon + Lime Kiln + Strait of Georgia,0.001,0.9309509788844833
+Tekteksen,3,Barkley Canyon + Cape Elizabeth + Strait of Georgia,0.001,0.9213206340888456
+Tekteksen,3,Lime Kiln + Cape Elizabeth + Strait of Georgia,0.001,0.9276118288035166
+Tekteksen,4,Barkley Canyon + Lime Kiln + Cape Elizabeth + Strait of Georgia,0.001,0.9282122436183294

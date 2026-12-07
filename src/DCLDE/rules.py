@@ -11,6 +11,9 @@ from src import config
 from src.DCLDE.summary import load_annotations, load_deployments
 
 PROPOSED_SUBSET = ["BarkleyCanyon", "LimeKiln", "Cpe_Elz"]  # our proposal; Mohammed picks the subset
+# added 2026-12-06 for more held-out tests: small, and their killer whale calls are fully annotated
+ADDED = ["StraitofGeorgia", "Tekteksen"]
+SUBSET = PROPOSED_SUBSET + ADDED
 SAMPLE_RATE = 32_000   # both models get the same 5 s windows at 32 kHz (Perch 2.0's native input)
 WINDOW_S = 5.0
 NEGATIVE_CLASSES = ["HW", "UndBio", "AB"]  # annotated "other events"
@@ -62,5 +65,5 @@ if __name__ == "__main__":
     c.to_csv(config.DCLDE_OUT / "after_rules.csv")
     print("dropped by reason:", a.drop_reason[a.drop_reason != ""].value_counts().to_dict())
     print("background allowed in:", background_ok(load_deployments()))
-    print("\nproposed subset after the rules:")
-    print(c.loc[PROPOSED_SUBSET].T.to_string())
+    print("\nsubset after the rules:")
+    print(c.loc[SUBSET].T.to_string())

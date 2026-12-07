@@ -1,31 +1,62 @@
 site,eval,comparison,diff,lo,hi,share_samples_above_0
-BarkleyCanyon,test days,EfficientNet + site norm - EfficientNet,0.045224583886428804,-0.0842483872314949,0.11218719437990564,0.649
-BarkleyCanyon,test days,Perch + site norm - Perch,0.07778370336204032,0.014860275772162004,0.11698741685722827,0.998
-BarkleyCanyon,test days,Perch + site norm + Watkins dolphins and killer whales - Perch + site norm,0.08702303257036836,0.03571185059031016,0.14243038206837294,1.0
-BarkleyCanyon,test days,"Perch, only 5 local windows per class - Perch + 5 local windows per class in training",0.027602907425452017,-0.009605718648494127,0.09766703082106895,0.95
-BarkleyCanyon,test days,"Perch, only 5 local windows per class - Perch + site norm",0.37485796600683197,0.14084922204521036,0.5633717021207291,0.999
+BarkleyCanyon,test days,EfficientNet + site norm - EfficientNet,0.13342192735192548,0.027228053220391863,0.20797058110657488,0.998
+BarkleyCanyon,test days,Perch + site norm - Perch,0.11002997058917474,0.02303876241712873,0.1967052565160604,0.995
+BarkleyCanyon,test days,Perch + site norm + Watkins dolphins and killer whales - Perch + site norm,0.0229704117775682,-0.005207085401592213,0.11459324850224138,0.94
+BarkleyCanyon,test days,"Perch, only 5 local windows per class - Perch + 5 local windows per class in training",0.012601908204909806,-0.09947611051982294,0.06193929712485814,0.691
+BarkleyCanyon,test days,"Perch, only 5 local windows per class - Perch + site norm",0.18715285488839883,0.05791082577827075,0.35604899991346334,0.997
 BarkleyCanyon,test days,"Perch, only 20 local windows per class - Perch, only 5 local windows per class",-0.0017052898068525835,-0.04521066720735617,0.015999960250138272,0.399
-BarkleyCanyon,test days,"Perch, 5 local windows per class + other deployments (alpha 1) - Perch, only 5 local windows per class",0.012342026418894037,-0.016879065348832465,0.08279042369053874,0.802
-BarkleyCanyon,test days,EfficientNet + Perch (rank average) - EfficientNet,-0.08001228811707595,-0.11846451206844873,-0.021863313230888838,0.001
-BarkleyCanyon,test days,EfficientNet + Perch (rank average) - Perch,0.04475305666676688,0.0020095550829425167,0.1057413819943972,0.978
-BarkleyCanyon,all days,Perch - EfficientNet,-0.13058240044493374,-0.21477002024712585,-0.04442113560180704,0.0
-Cpe_Elz,test days,EfficientNet + site norm - EfficientNet,-0.06594997524568347,-0.12718752342576758,-0.012531352954764848,0.007
-Cpe_Elz,test days,Perch + site norm - Perch,-0.007000014853755787,-0.028131363713279674,0.006728286691032228,0.212
-Cpe_Elz,test days,Perch + site norm + Watkins dolphins and killer whales - Perch + site norm,0.025570045034581046,-0.044171486621848846,0.05797711006249882,0.827
-Cpe_Elz,test days,"Perch, only 5 local windows per class - Perch + 5 local windows per class in training",0.009468927857837373,-0.07190468225796466,0.0436603946756533,0.709
-Cpe_Elz,test days,"Perch, only 5 local windows per class - Perch + site norm",0.11695323811310132,0.0553392284327165,0.1570846082659781,0.993
+BarkleyCanyon,test days,"Perch, 5 local windows per class + other deployments (alpha 1) - Perch, only 5 local windows per class",0.008313628452645494,-0.03404936474259513,0.07799069235731,0.698
+BarkleyCanyon,test days,"Perch, 5 local windows per class + other deployments (alpha 1) - Perch + site norm",0.19546648334104433,0.07465530527429613,0.35375452731809387,0.999
+BarkleyCanyon,test days,EfficientNet + Perch (rank average) - EfficientNet,0.03982080431507684,-0.009595956635747867,0.08525286152638908,0.945
+BarkleyCanyon,test days,EfficientNet + Perch (rank average) - Perch,0.014999938116582845,-0.05208782516262257,0.06007735131666535,0.632
+BarkleyCanyon,all days,Perch - EfficientNet,0.059810436048725046,-0.027481527632500675,0.18473703163402339,0.879
+BarkleyCanyon,all days,"EfficientNet - EfficientNet, first version (2 training deployments)",-0.009665649203778992,-0.12628102982788508,0.07622215401682617,0.384
+BarkleyCanyon,all days,"Perch - Perch, first version (2 training deployments)",0.1807271872898798,0.07522659513116219,0.23959133988519815,1.0
+Cpe_Elz,test days,EfficientNet + site norm - EfficientNet,0.005034228608994162,-0.028219657337664825,0.057646416782644955,0.553
+Cpe_Elz,test days,Perch + site norm - Perch,-0.0011629602148747198,-0.015145545830507468,0.007895247866148026,0.352
+Cpe_Elz,test days,Perch + site norm + Watkins dolphins and killer whales - Perch + site norm,0.01886936193567812,-0.014413607363776833,0.03825790045955806,0.912
+Cpe_Elz,test days,"Perch, only 5 local windows per class - Perch + 5 local windows per class in training",-0.007775620133404493,-0.09879515114927322,0.023906126191492984,0.436
+Cpe_Elz,test days,"Perch, only 5 local windows per class - Perch + site norm",0.03388749839884875,-0.07260710501970175,0.08137024980641956,0.877
 Cpe_Elz,test days,"Perch, only 20 local windows per class - Perch, only 5 local windows per class",0.04112916670929889,0.020346819308561852,0.08394583737675153,1.0
-Cpe_Elz,test days,"Perch, 5 local windows per class + other deployments (alpha 1) - Perch, only 5 local windows per class",0.01351933417850959,-0.0022388922290313027,0.06255402878216462,0.878
-Cpe_Elz,test days,EfficientNet + Perch (rank average) - EfficientNet,0.03902022913777203,0.0017229866339924932,0.07759047683223583,0.985
-Cpe_Elz,test days,EfficientNet + Perch (rank average) - Perch,0.04599455970589983,0.018648208072931154,0.08391822508423667,1.0
-Cpe_Elz,all days,Perch - EfficientNet,0.0031758812185360696,-0.04016256089115245,0.04887518893191742,0.503
-LimeKiln,test days,EfficientNet + site norm - EfficientNet,0.11672187597148143,0.041903619949455725,0.20648250085243589,0.999
-LimeKiln,test days,Perch + site norm - Perch,0.04096467790402836,0.012563288391377075,0.06844671182110267,0.996
-LimeKiln,test days,Perch + site norm + Watkins dolphins and killer whales - Perch + site norm,0.01309032966210899,-0.012304841734446348,0.05812166621280238,0.777
-LimeKiln,test days,"Perch, only 5 local windows per class - Perch + 5 local windows per class in training",0.06304898227859668,0.005423628708653547,0.20728194348438803,1.0
-LimeKiln,test days,"Perch, only 5 local windows per class - Perch + site norm",0.09232287276797535,0.002662974775998851,0.2968308758789958,0.99
+Cpe_Elz,test days,"Perch, 5 local windows per class + other deployments (alpha 1) - Perch, only 5 local windows per class",-0.00432746282135843,-0.02428973073836858,0.009095658447383744,0.225
+Cpe_Elz,test days,"Perch, 5 local windows per class + other deployments (alpha 1) - Perch + site norm",0.029560035577490318,-0.07090659603429339,0.07327002149481521,0.853
+Cpe_Elz,test days,EfficientNet + Perch (rank average) - EfficientNet,0.05952620502343087,0.022623114437674334,0.1061019938055459,1.0
+Cpe_Elz,test days,EfficientNet + Perch (rank average) - Perch,0.030073316216030377,0.013129941796356208,0.05157083842738998,0.995
+Cpe_Elz,all days,Perch - EfficientNet,0.019652251972616885,-0.0161172464006629,0.06178763949838461,0.842
+Cpe_Elz,all days,"EfficientNet - EfficientNet, first version (2 training deployments)",0.04459187289178512,0.004680114143562214,0.08346963540923483,0.985
+Cpe_Elz,all days,"Perch - Perch, first version (2 training deployments)",0.06106824364586594,0.03384841808564612,0.09363570369564471,1.0
+LimeKiln,test days,EfficientNet + site norm - EfficientNet,0.031313187757543104,-3.358080033294127e-05,0.1229246416391481,0.971
+LimeKiln,test days,Perch + site norm - Perch,-0.0049477554713316385,-0.020839067094638605,-0.0002779292211142811,0.023
+LimeKiln,test days,Perch + site norm + Watkins dolphins and killer whales - Perch + site norm,-0.017169967463869895,-0.09416172668741785,0.003262835781571687,0.237
+LimeKiln,test days,"Perch, only 5 local windows per class - Perch + 5 local windows per class in training",0.002745778298316126,-0.009913342455836083,0.0485295295730821,0.637
+LimeKiln,test days,"Perch, only 5 local windows per class - Perch + site norm",0.014404674508612936,-0.006207934931926062,0.08580871045071825,0.748
 LimeKiln,test days,"Perch, only 20 local windows per class - Perch, only 5 local windows per class",0.00674674533054842,0.0030332462538650434,0.01729839490638141,1.0
-LimeKiln,test days,"Perch, 5 local windows per class + other deployments (alpha 1) - Perch, only 5 local windows per class",-0.006686383428070819,-0.04265673999464275,0.006819585210033119,0.315
-LimeKiln,test days,EfficientNet + Perch (rank average) - EfficientNet,0.10737725057580128,0.06189224078236072,0.15388617532366422,1.0
-LimeKiln,test days,EfficientNet + Perch (rank average) - Perch,0.02882383936663868,-0.042298274030478894,0.13816779849513536,0.681
-LimeKiln,all days,Perch - EfficientNet,0.10658780731921969,-0.02428412814112534,0.19628272351036935,0.955
+LimeKiln,test days,"Perch, 5 local windows per class + other deployments (alpha 1) - Perch, only 5 local windows per class",0.0023745027164183696,-0.009386216490334944,0.010098268662153242,0.736
+LimeKiln,test days,"Perch, 5 local windows per class + other deployments (alpha 1) - Perch + site norm",0.016779177225031305,0.0009630692446652602,0.07562504845921861,0.996
+LimeKiln,test days,EfficientNet + Perch (rank average) - EfficientNet,0.04842848364976804,0.004078414567690092,0.15981850041262255,1.0
+LimeKiln,test days,EfficientNet + Perch (rank average) - Perch,-0.0019333457539789656,-0.02642902847999895,0.010279026229291333,0.529
+LimeKiln,all days,Perch - EfficientNet,0.0417294570104364,0.0002752868283925878,0.14131013337771878,0.977
+LimeKiln,all days,"EfficientNet - EfficientNet, first version (2 training deployments)",0.18399491674591018,0.07686765051848217,0.2724039912956565,1.0
+LimeKiln,all days,"Perch - Perch, first version (2 training deployments)",0.11913656643712689,0.030318991986780532,0.26100886797024514,1.0
+StraitofGeorgia,test days,EfficientNet + site norm - EfficientNet,-0.003341189021065727,-0.049175896159955046,0.02424437041555349,0.359
+StraitofGeorgia,test days,Perch + site norm - Perch,-0.0011216063098629103,-0.006181053738415282,0.0036715239526237666,0.275
+StraitofGeorgia,test days,Perch + site norm + Watkins dolphins and killer whales - Perch + site norm,-0.013143012333311832,-0.032581550936712236,-0.0024252963258318337,0.004
+StraitofGeorgia,test days,"Perch, only 5 local windows per class - Perch + 5 local windows per class in training",-0.08827652498495497,-0.15498988648144874,-0.04387427139198626,0.0
+StraitofGeorgia,test days,"Perch, only 5 local windows per class - Perch + site norm",-0.09190448061792611,-0.16116412753693146,-0.0458441678911199,0.0
+StraitofGeorgia,test days,"Perch, only 20 local windows per class - Perch, only 5 local windows per class",0.05696249115364893,0.023384213468166236,0.09732272097252134,1.0
+StraitofGeorgia,test days,"Perch, 5 local windows per class + other deployments (alpha 1) - Perch, only 5 local windows per class",0.06140162303742924,0.028589385102420255,0.1058305097278507,1.0
+StraitofGeorgia,test days,"Perch, 5 local windows per class + other deployments (alpha 1) - Perch + site norm",-0.030502857580496867,-0.06587580726104326,-0.013643154270863383,0.0
+StraitofGeorgia,test days,EfficientNet + Perch (rank average) - EfficientNet,0.04080638212260912,0.018412333116717784,0.08250734586506012,1.0
+StraitofGeorgia,test days,EfficientNet + Perch (rank average) - Perch,-0.008655226496965929,-0.025072957643534427,-0.0020045067101886285,0.0
+StraitofGeorgia,all days,Perch - EfficientNet,0.03719319894753892,0.01672538556638343,0.07932673146042593,1.0
+Tekteksen,test days,EfficientNet + site norm - EfficientNet,0.03342425274934202,0.011012920865801908,0.08756385475393791,1.0
+Tekteksen,test days,Perch + site norm - Perch,-0.003207974923116086,-0.011169646503323045,-5.909141688836379e-05,0.024
+Tekteksen,test days,Perch + site norm + Watkins dolphins and killer whales - Perch + site norm,-0.007841595868226414,-0.02092295244204115,0.00031379177570557107,0.035
+Tekteksen,test days,"Perch, only 5 local windows per class - Perch + 5 local windows per class in training",-0.059990537228441276,-0.13664558634011845,-0.023187690714885637,0.0
+Tekteksen,test days,"Perch, only 5 local windows per class - Perch + site norm",-0.060623652374866666,-0.13131663297344393,-0.023986766906399476,0.001
+Tekteksen,test days,"Perch, only 20 local windows per class - Perch, only 5 local windows per class",0.05171649746957252,0.022111277732000993,0.11156603473423972,1.0
+Tekteksen,test days,"Perch, 5 local windows per class + other deployments (alpha 1) - Perch, only 5 local windows per class",0.06062375351139426,0.02789451304161938,0.14687411578342058,1.0
+Tekteksen,test days,"Perch, 5 local windows per class + other deployments (alpha 1) - Perch + site norm",1.0113652759713432e-07,-0.006131860436844489,0.03604250432310692,0.552
+Tekteksen,test days,EfficientNet + Perch (rank average) - EfficientNet,0.06222914419886172,0.03050012149871006,0.11922690257117446,1.0
+Tekteksen,test days,EfficientNet + Perch (rank average) - Perch,-0.007009739931214565,-0.025093933772988592,0.001996623176953252,0.068
+Tekteksen,all days,Perch - EfficientNet,0.07543890967610467,0.038226991088753784,0.13265161955607274,1.0

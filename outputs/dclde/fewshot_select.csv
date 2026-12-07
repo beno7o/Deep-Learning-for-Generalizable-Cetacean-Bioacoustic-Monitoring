@@ -1,508 +1,1446 @@
-site,pool,budget,strategy,pr_auc,draw,kw_labelled,one_class
-BarkleyCanyon,-,0,no labels (other deployments),0.5591551187996489,,,
-BarkleyCanyon,half killer whale,10,random,0.9500118427696688,0.0,7.0,False
-BarkleyCanyon,half killer whale,10,top,0.9333674590232358,0.0,8.0,False
-BarkleyCanyon,half killer whale,10,top + random,0.9178264231945189,0.0,6.0,False
-BarkleyCanyon,half killer whale,10,uncertain,0.9104447306886704,0.0,7.0,False
-BarkleyCanyon,half killer whale,10,diverse,0.9265079115861815,0.0,4.0,False
-BarkleyCanyon,half killer whale,20,random,0.9423919980773415,0.0,13.0,False
-BarkleyCanyon,half killer whale,20,top,0.9398311499183706,0.0,15.0,False
-BarkleyCanyon,half killer whale,20,top + random,0.9550249127484192,0.0,12.0,False
-BarkleyCanyon,half killer whale,20,uncertain,0.9264635070218118,0.0,14.0,False
-BarkleyCanyon,half killer whale,20,diverse,0.9392093993248074,0.0,9.0,False
-BarkleyCanyon,half killer whale,40,random,0.9474150242191335,0.0,21.0,False
-BarkleyCanyon,half killer whale,40,top,0.9351030153764417,0.0,31.0,False
-BarkleyCanyon,half killer whale,40,top + random,0.9405197955113016,0.0,26.0,False
-BarkleyCanyon,half killer whale,40,uncertain,0.9307541097024739,0.0,28.0,False
-BarkleyCanyon,half killer whale,40,diverse,0.9470252307745155,0.0,21.0,False
-BarkleyCanyon,half killer whale,100,random,0.9534407196632849,0.0,52.0,False
-BarkleyCanyon,half killer whale,100,top,0.9295988873143879,0.0,69.0,False
-BarkleyCanyon,half killer whale,100,top + random,0.9580869876948066,0.0,56.0,False
-BarkleyCanyon,half killer whale,100,uncertain,0.9393950822370899,0.0,59.0,False
-BarkleyCanyon,half killer whale,100,diverse,0.9545428081477871,0.0,52.0,False
-BarkleyCanyon,half killer whale,10,random,0.9600960538795867,1.0,6.0,False
-BarkleyCanyon,half killer whale,10,top + random,0.9366544971993604,1.0,5.0,False
-BarkleyCanyon,half killer whale,10,diverse,0.9378914971633381,1.0,4.0,False
-BarkleyCanyon,half killer whale,20,random,0.9099050113068643,1.0,14.0,False
-BarkleyCanyon,half killer whale,20,top + random,0.9231342335076735,1.0,13.0,False
-BarkleyCanyon,half killer whale,20,diverse,0.9252602067649582,1.0,10.0,False
-BarkleyCanyon,half killer whale,40,random,0.9572442332279089,1.0,17.0,False
-BarkleyCanyon,half killer whale,40,top + random,0.9515832145404379,1.0,26.0,False
-BarkleyCanyon,half killer whale,40,diverse,0.9499598245221664,1.0,19.0,False
-BarkleyCanyon,half killer whale,100,random,0.9358589503952519,1.0,48.0,False
-BarkleyCanyon,half killer whale,100,top + random,0.9444904559400985,1.0,66.0,False
-BarkleyCanyon,half killer whale,100,diverse,0.9551900796046863,1.0,51.0,False
-BarkleyCanyon,half killer whale,10,random,0.8956042356335782,2.0,8.0,False
-BarkleyCanyon,half killer whale,10,top + random,0.9207372304066452,2.0,9.0,False
-BarkleyCanyon,half killer whale,10,diverse,0.9176666449044505,2.0,4.0,False
-BarkleyCanyon,half killer whale,20,random,0.9457559781498034,2.0,9.0,False
-BarkleyCanyon,half killer whale,20,top + random,0.9393590620723253,2.0,14.0,False
-BarkleyCanyon,half killer whale,20,diverse,0.9424523844481341,2.0,11.0,False
-BarkleyCanyon,half killer whale,40,random,0.9423611547047124,2.0,21.0,False
-BarkleyCanyon,half killer whale,40,top + random,0.9585797981864269,2.0,27.0,False
-BarkleyCanyon,half killer whale,40,diverse,0.9462978580961998,2.0,18.0,False
-BarkleyCanyon,half killer whale,100,random,0.9516417209155573,2.0,50.0,False
-BarkleyCanyon,half killer whale,100,top + random,0.9491443983247225,2.0,62.0,False
-BarkleyCanyon,half killer whale,100,diverse,0.9513877252598171,2.0,48.0,False
-BarkleyCanyon,half killer whale,10,random,0.9182773903995065,3.0,6.0,False
-BarkleyCanyon,half killer whale,10,top + random,0.917039303256246,3.0,8.0,False
-BarkleyCanyon,half killer whale,10,diverse,0.9326272375848653,3.0,3.0,False
-BarkleyCanyon,half killer whale,20,random,0.9223898715037576,3.0,10.0,False
-BarkleyCanyon,half killer whale,20,top + random,0.9486209542751064,3.0,15.0,False
-BarkleyCanyon,half killer whale,20,diverse,0.935492136810957,3.0,11.0,False
-BarkleyCanyon,half killer whale,40,random,0.9306184961189534,3.0,21.0,False
-BarkleyCanyon,half killer whale,40,top + random,0.9481265865930354,3.0,24.0,False
-BarkleyCanyon,half killer whale,40,diverse,0.9456711188751905,3.0,20.0,False
-BarkleyCanyon,half killer whale,100,random,0.953248828581303,3.0,53.0,False
-BarkleyCanyon,half killer whale,100,top + random,0.9520761811653586,3.0,60.0,False
-BarkleyCanyon,half killer whale,100,diverse,0.945987373788108,3.0,46.0,False
-BarkleyCanyon,half killer whale,10,random,0.8362780248972741,4.0,1.0,False
-BarkleyCanyon,half killer whale,10,top + random,0.9163607232167527,4.0,7.0,False
-BarkleyCanyon,half killer whale,10,diverse,0.9335329044642632,4.0,5.0,False
-BarkleyCanyon,half killer whale,20,random,0.9307958578335848,4.0,7.0,False
-BarkleyCanyon,half killer whale,20,top + random,0.9441258525052667,4.0,15.0,False
-BarkleyCanyon,half killer whale,20,diverse,0.9270190745736683,4.0,8.0,False
-BarkleyCanyon,half killer whale,40,random,0.9445677838336678,4.0,25.0,False
-BarkleyCanyon,half killer whale,40,top + random,0.9574149432907295,4.0,25.0,False
-BarkleyCanyon,half killer whale,40,diverse,0.9404526112680632,4.0,22.0,False
-BarkleyCanyon,half killer whale,100,random,0.9505460195691172,4.0,42.0,False
-BarkleyCanyon,half killer whale,100,top + random,0.9407997832877865,4.0,60.0,False
-BarkleyCanyon,half killer whale,100,diverse,0.9572967458953727,4.0,48.0,False
-BarkleyCanyon,10 % killer whale,10,random,0.9153003703739212,0.0,2.0,False
-BarkleyCanyon,10 % killer whale,10,top,0.5591551187996489,0.0,0.0,True
-BarkleyCanyon,10 % killer whale,10,top + random,0.5591551187996489,0.0,0.0,True
-BarkleyCanyon,10 % killer whale,10,uncertain,0.9313259321639722,0.0,3.0,False
-BarkleyCanyon,10 % killer whale,10,diverse,0.9160049155136111,0.0,2.0,False
-BarkleyCanyon,10 % killer whale,20,random,0.9439115902081029,0.0,1.0,False
-BarkleyCanyon,10 % killer whale,20,top,0.916987603140728,0.0,2.0,False
-BarkleyCanyon,10 % killer whale,20,top + random,0.9331221094389802,0.0,2.0,False
-BarkleyCanyon,10 % killer whale,20,uncertain,0.9417991722595902,0.0,6.0,False
-BarkleyCanyon,10 % killer whale,20,diverse,0.9225454141842031,0.0,3.0,False
-BarkleyCanyon,10 % killer whale,40,random,0.9438131242383734,0.0,6.0,False
-BarkleyCanyon,10 % killer whale,40,top,0.9220234262627356,0.0,5.0,False
-BarkleyCanyon,10 % killer whale,40,top + random,0.9323079299507254,0.0,4.0,False
-BarkleyCanyon,10 % killer whale,40,uncertain,0.9407378856070179,0.0,6.0,False
-BarkleyCanyon,10 % killer whale,40,diverse,0.9261356073987358,0.0,5.0,False
-BarkleyCanyon,10 % killer whale,100,random,0.9322880711779599,0.0,11.0,False
-BarkleyCanyon,10 % killer whale,100,top,0.9349119087753488,0.0,16.0,False
-BarkleyCanyon,10 % killer whale,100,top + random,0.9352875327302259,0.0,14.0,False
-BarkleyCanyon,10 % killer whale,100,uncertain,0.9413378452922527,0.0,16.0,False
-BarkleyCanyon,10 % killer whale,100,diverse,0.9366745127948776,0.0,14.0,False
-BarkleyCanyon,10 % killer whale,10,random,0.924843775853163,1.0,2.0,False
-BarkleyCanyon,10 % killer whale,10,top,0.9326649648747048,1.0,3.0,False
-BarkleyCanyon,10 % killer whale,10,top + random,0.8733449368653303,1.0,1.0,False
-BarkleyCanyon,10 % killer whale,10,uncertain,0.9161461094210139,1.0,2.0,False
-BarkleyCanyon,10 % killer whale,10,diverse,0.936142027395402,1.0,2.0,False
-BarkleyCanyon,10 % killer whale,20,random,0.9505974009334061,1.0,2.0,False
-BarkleyCanyon,10 % killer whale,20,top,0.930804566481716,1.0,5.0,False
-BarkleyCanyon,10 % killer whale,20,top + random,0.9378091590566041,1.0,5.0,False
-BarkleyCanyon,10 % killer whale,20,uncertain,0.923746065303021,1.0,3.0,False
-BarkleyCanyon,10 % killer whale,20,diverse,0.9322561738544726,1.0,3.0,False
-BarkleyCanyon,10 % killer whale,40,random,0.939109364694477,1.0,3.0,False
-BarkleyCanyon,10 % killer whale,40,top,0.9279021782665919,1.0,11.0,False
-BarkleyCanyon,10 % killer whale,40,top + random,0.9383281704616764,1.0,6.0,False
-BarkleyCanyon,10 % killer whale,40,uncertain,0.9262302111950524,1.0,5.0,False
-BarkleyCanyon,10 % killer whale,40,diverse,0.9444517772014074,1.0,5.0,False
-BarkleyCanyon,10 % killer whale,100,random,0.9293050504514518,1.0,8.0,False
-BarkleyCanyon,10 % killer whale,100,top,0.9431206875717941,1.0,20.0,False
-BarkleyCanyon,10 % killer whale,100,top + random,0.947413022531572,1.0,13.0,False
-BarkleyCanyon,10 % killer whale,100,uncertain,0.9324358283082199,1.0,10.0,False
-BarkleyCanyon,10 % killer whale,100,diverse,0.9450689197846198,1.0,14.0,False
-BarkleyCanyon,10 % killer whale,10,random,0.5591551187996489,2.0,0.0,True
-BarkleyCanyon,10 % killer whale,10,top,0.9207997117880055,2.0,2.0,False
-BarkleyCanyon,10 % killer whale,10,top + random,0.5591551187996489,2.0,0.0,True
-BarkleyCanyon,10 % killer whale,10,uncertain,0.936513611029088,2.0,3.0,False
-BarkleyCanyon,10 % killer whale,10,diverse,0.9254401057942563,2.0,2.0,False
-BarkleyCanyon,10 % killer whale,20,random,0.9240766356330848,2.0,2.0,False
-BarkleyCanyon,10 % killer whale,20,top,0.9309444056326628,2.0,5.0,False
-BarkleyCanyon,10 % killer whale,20,top + random,0.9413227931389256,2.0,5.0,False
-BarkleyCanyon,10 % killer whale,20,uncertain,0.9327951006538069,2.0,3.0,False
-BarkleyCanyon,10 % killer whale,20,diverse,0.9372607555430281,2.0,2.0,False
-BarkleyCanyon,10 % killer whale,40,random,0.9331661529450053,2.0,4.0,False
-BarkleyCanyon,10 % killer whale,40,top,0.9226064445414027,2.0,8.0,False
-BarkleyCanyon,10 % killer whale,40,top + random,0.9460658807127749,2.0,9.0,False
-BarkleyCanyon,10 % killer whale,40,uncertain,0.9367187321519075,2.0,5.0,False
-BarkleyCanyon,10 % killer whale,40,diverse,0.9287867904065509,2.0,6.0,False
-BarkleyCanyon,10 % killer whale,100,random,0.9335757758809787,2.0,6.0,False
-BarkleyCanyon,10 % killer whale,100,top,0.9439949229678126,2.0,17.0,False
-BarkleyCanyon,10 % killer whale,100,top + random,0.9415996996266552,2.0,14.0,False
-BarkleyCanyon,10 % killer whale,100,uncertain,0.9332230212599806,2.0,9.0,False
-BarkleyCanyon,10 % killer whale,100,diverse,0.9427144783675491,2.0,13.0,False
-BarkleyCanyon,10 % killer whale,10,random,0.9399435138285017,3.0,3.0,False
-BarkleyCanyon,10 % killer whale,10,top,0.9103255511538855,3.0,3.0,False
-BarkleyCanyon,10 % killer whale,10,top + random,0.8139867367810998,3.0,1.0,False
-BarkleyCanyon,10 % killer whale,10,uncertain,0.9214492479902494,3.0,1.0,False
-BarkleyCanyon,10 % killer whale,10,diverse,0.9233610644722506,3.0,2.0,False
-BarkleyCanyon,10 % killer whale,20,random,0.9131904511996279,3.0,1.0,False
-BarkleyCanyon,10 % killer whale,20,top,0.9109175143792578,3.0,4.0,False
-BarkleyCanyon,10 % killer whale,20,top + random,0.9251028320700775,3.0,5.0,False
-BarkleyCanyon,10 % killer whale,20,uncertain,0.9273654503078737,3.0,2.0,False
-BarkleyCanyon,10 % killer whale,20,diverse,0.9240231442610697,3.0,2.0,False
-BarkleyCanyon,10 % killer whale,40,random,0.9172735258322244,3.0,3.0,False
-BarkleyCanyon,10 % killer whale,40,top,0.9171371588419126,3.0,8.0,False
-BarkleyCanyon,10 % killer whale,40,top + random,0.9349975501310305,3.0,7.0,False
-BarkleyCanyon,10 % killer whale,40,uncertain,0.9388014520967323,3.0,6.0,False
-BarkleyCanyon,10 % killer whale,40,diverse,0.937205982482513,3.0,6.0,False
-BarkleyCanyon,10 % killer whale,100,random,0.9260852038939004,3.0,8.0,False
-BarkleyCanyon,10 % killer whale,100,top,0.9426365331851096,3.0,17.0,False
-BarkleyCanyon,10 % killer whale,100,top + random,0.9363501424411769,3.0,14.0,False
-BarkleyCanyon,10 % killer whale,100,uncertain,0.9277278586291902,3.0,12.0,False
-BarkleyCanyon,10 % killer whale,100,diverse,0.9344229085344922,3.0,14.0,False
-BarkleyCanyon,10 % killer whale,10,random,0.9318178069943748,4.0,1.0,False
-BarkleyCanyon,10 % killer whale,10,top,0.9236410731767228,4.0,4.0,False
-BarkleyCanyon,10 % killer whale,10,top + random,0.9216084306547895,4.0,2.0,False
-BarkleyCanyon,10 % killer whale,10,uncertain,0.8983027801518544,4.0,1.0,False
-BarkleyCanyon,10 % killer whale,10,diverse,0.9360919518173287,4.0,2.0,False
-BarkleyCanyon,10 % killer whale,20,random,0.9090251058864927,4.0,1.0,False
-BarkleyCanyon,10 % killer whale,20,top,0.931591976921073,4.0,6.0,False
-BarkleyCanyon,10 % killer whale,20,top + random,0.9461459415424984,4.0,4.0,False
-BarkleyCanyon,10 % killer whale,20,uncertain,0.9150579726946035,4.0,2.0,False
-BarkleyCanyon,10 % killer whale,20,diverse,0.9351688318903911,4.0,3.0,False
-BarkleyCanyon,10 % killer whale,40,random,0.9371659367490595,4.0,7.0,False
-BarkleyCanyon,10 % killer whale,40,top,0.9250413454130146,4.0,8.0,False
-BarkleyCanyon,10 % killer whale,40,top + random,0.9481853914563635,4.0,7.0,False
-BarkleyCanyon,10 % killer whale,40,uncertain,0.9354717557251573,4.0,6.0,False
-BarkleyCanyon,10 % killer whale,40,diverse,0.9278982771078352,4.0,5.0,False
-BarkleyCanyon,10 % killer whale,100,random,0.9291744321444579,4.0,9.0,False
-BarkleyCanyon,10 % killer whale,100,top,0.9397176961997559,4.0,19.0,False
-BarkleyCanyon,10 % killer whale,100,top + random,0.936862896963174,4.0,12.0,False
-BarkleyCanyon,10 % killer whale,100,uncertain,0.9363212354809255,4.0,12.0,False
-BarkleyCanyon,10 % killer whale,100,diverse,0.943242725294461,4.0,13.0,False
-Cpe_Elz,-,0,no labels (other deployments),0.780073232947414,,,
-Cpe_Elz,half killer whale,10,random,0.9291627302445676,0.0,7.0,False
-Cpe_Elz,half killer whale,10,top,0.780073232947414,0.0,10.0,True
-Cpe_Elz,half killer whale,10,top + random,0.8027824867574965,0.0,7.0,False
-Cpe_Elz,half killer whale,10,uncertain,0.6917424017907707,0.0,7.0,False
-Cpe_Elz,half killer whale,10,diverse,0.9247965581494539,0.0,4.0,False
-Cpe_Elz,half killer whale,20,random,0.9025585224684554,0.0,9.0,False
-Cpe_Elz,half killer whale,20,top,0.7670391538943849,0.0,18.0,False
-Cpe_Elz,half killer whale,20,top + random,0.7774155631785455,0.0,15.0,False
-Cpe_Elz,half killer whale,20,uncertain,0.8019742172147866,0.0,13.0,False
-Cpe_Elz,half killer whale,20,diverse,0.936611842736776,0.0,11.0,False
-Cpe_Elz,half killer whale,40,random,0.9293616887458076,0.0,24.0,False
-Cpe_Elz,half killer whale,40,top,0.7920770496306438,0.0,36.0,False
-Cpe_Elz,half killer whale,40,top + random,0.8909095568142341,0.0,26.0,False
-Cpe_Elz,half killer whale,40,uncertain,0.8887928047505605,0.0,29.0,False
-Cpe_Elz,half killer whale,40,diverse,0.9518566063938748,0.0,20.0,False
-Cpe_Elz,half killer whale,100,random,0.9278273834568447,0.0,56.0,False
-Cpe_Elz,half killer whale,100,top,0.9035200878497888,0.0,92.0,False
-Cpe_Elz,half killer whale,100,top + random,0.9234476346838846,0.0,70.0,False
-Cpe_Elz,half killer whale,100,uncertain,0.9430308097422091,0.0,68.0,False
-Cpe_Elz,half killer whale,100,diverse,0.9381195900897255,0.0,64.0,False
-Cpe_Elz,half killer whale,10,random,0.862919881250964,1.0,5.0,False
-Cpe_Elz,half killer whale,10,top + random,0.7284207298717089,1.0,7.0,False
-Cpe_Elz,half killer whale,10,diverse,0.9259260134483079,1.0,4.0,False
-Cpe_Elz,half killer whale,20,random,0.9477524537048857,1.0,12.0,False
-Cpe_Elz,half killer whale,20,top + random,0.842120463684792,1.0,15.0,False
-Cpe_Elz,half killer whale,20,diverse,0.9335316079257651,1.0,9.0,False
-Cpe_Elz,half killer whale,40,random,0.955424073943016,1.0,25.0,False
-Cpe_Elz,half killer whale,40,top + random,0.8877933087981462,1.0,29.0,False
-Cpe_Elz,half killer whale,40,diverse,0.9515070364845613,1.0,24.0,False
-Cpe_Elz,half killer whale,100,random,0.9395415626455725,1.0,42.0,False
-Cpe_Elz,half killer whale,100,top + random,0.9169203642829598,1.0,70.0,False
-Cpe_Elz,half killer whale,100,diverse,0.9569609666979393,1.0,62.0,False
-Cpe_Elz,half killer whale,10,random,0.9030602862182906,2.0,5.0,False
-Cpe_Elz,half killer whale,10,top + random,0.7042472418685759,2.0,8.0,False
-Cpe_Elz,half killer whale,10,diverse,0.9109637328883567,2.0,4.0,False
-Cpe_Elz,half killer whale,20,random,0.9197756096116639,2.0,9.0,False
-Cpe_Elz,half killer whale,20,top + random,0.8824560574608883,2.0,13.0,False
-Cpe_Elz,half killer whale,20,diverse,0.9399455508617446,2.0,11.0,False
-Cpe_Elz,half killer whale,40,random,0.9326705965895397,2.0,18.0,False
-Cpe_Elz,half killer whale,40,top + random,0.8564011272870102,2.0,33.0,False
-Cpe_Elz,half killer whale,40,diverse,0.942390535664814,2.0,25.0,False
-Cpe_Elz,half killer whale,100,random,0.9091686299344907,2.0,57.0,False
-Cpe_Elz,half killer whale,100,top + random,0.9231546759617928,2.0,65.0,False
-Cpe_Elz,half killer whale,100,diverse,0.9516252104271279,2.0,63.0,False
-Cpe_Elz,half killer whale,10,random,0.9307048619330828,3.0,4.0,False
-Cpe_Elz,half killer whale,10,top + random,0.8370063583848101,3.0,9.0,False
-Cpe_Elz,half killer whale,10,diverse,0.9318597460906092,3.0,4.0,False
-Cpe_Elz,half killer whale,20,random,0.9511536776486142,3.0,11.0,False
-Cpe_Elz,half killer whale,20,top + random,0.8508429435781012,3.0,15.0,False
-Cpe_Elz,half killer whale,20,diverse,0.9372426213275803,3.0,11.0,False
-Cpe_Elz,half killer whale,40,random,0.9213312236939492,3.0,19.0,False
-Cpe_Elz,half killer whale,40,top + random,0.8794630620871122,3.0,25.0,False
-Cpe_Elz,half killer whale,40,diverse,0.9494647114287155,3.0,21.0,False
-Cpe_Elz,half killer whale,100,random,0.9297956296916883,3.0,46.0,False
-Cpe_Elz,half killer whale,100,top + random,0.9001479436393679,3.0,75.0,False
-Cpe_Elz,half killer whale,100,diverse,0.9443127504191892,3.0,58.0,False
-Cpe_Elz,half killer whale,10,random,0.8022985344778395,4.0,7.0,False
-Cpe_Elz,half killer whale,10,top + random,0.8474693397296905,4.0,7.0,False
-Cpe_Elz,half killer whale,10,diverse,0.9303302103310328,4.0,4.0,False
-Cpe_Elz,half killer whale,20,random,0.927206786393699,4.0,6.0,False
-Cpe_Elz,half killer whale,20,top + random,0.8833370392912051,4.0,16.0,False
-Cpe_Elz,half killer whale,20,diverse,0.9348587411289992,4.0,11.0,False
-Cpe_Elz,half killer whale,40,random,0.9343648234542601,4.0,17.0,False
-Cpe_Elz,half killer whale,40,top + random,0.9093312708331882,4.0,29.0,False
-Cpe_Elz,half killer whale,40,diverse,0.9428612086691851,4.0,25.0,False
-Cpe_Elz,half killer whale,100,random,0.9201407853885079,4.0,52.0,False
-Cpe_Elz,half killer whale,100,top + random,0.9259859973423912,4.0,70.0,False
-Cpe_Elz,half killer whale,100,diverse,0.9347263842925321,4.0,64.0,False
-Cpe_Elz,10 % killer whale,10,random,0.8237616158303807,0.0,2.0,False
-Cpe_Elz,10 % killer whale,10,top,0.8970466404748793,0.0,5.0,False
-Cpe_Elz,10 % killer whale,10,top + random,0.9026753172291493,0.0,3.0,False
-Cpe_Elz,10 % killer whale,10,uncertain,0.826211010271525,0.0,1.0,False
-Cpe_Elz,10 % killer whale,10,diverse,0.8762931657526688,0.0,1.0,False
-Cpe_Elz,10 % killer whale,20,random,0.918377012398473,0.0,4.0,False
-Cpe_Elz,10 % killer whale,20,top,0.9009822931021948,0.0,8.0,False
-Cpe_Elz,10 % killer whale,20,top + random,0.9302810747121633,0.0,5.0,False
-Cpe_Elz,10 % killer whale,20,uncertain,0.9077529131193878,0.0,5.0,False
-Cpe_Elz,10 % killer whale,20,diverse,0.9300429642233955,0.0,3.0,False
-Cpe_Elz,10 % killer whale,40,random,0.9395614924780146,0.0,4.0,False
-Cpe_Elz,10 % killer whale,40,top,0.8904273593371976,0.0,16.0,False
-Cpe_Elz,10 % killer whale,40,top + random,0.9380244667866181,0.0,10.0,False
-Cpe_Elz,10 % killer whale,40,uncertain,0.9442824850133943,0.0,10.0,False
-Cpe_Elz,10 % killer whale,40,diverse,0.9441186107054035,0.0,6.0,False
-Cpe_Elz,10 % killer whale,100,random,0.9318813629916417,0.0,9.0,False
-Cpe_Elz,10 % killer whale,100,top,0.9196740848868462,0.0,42.0,False
-Cpe_Elz,10 % killer whale,100,top + random,0.9225131359062331,0.0,24.0,False
-Cpe_Elz,10 % killer whale,100,uncertain,0.9566536387016348,0.0,23.0,False
-Cpe_Elz,10 % killer whale,100,diverse,0.9361414080292956,0.0,24.0,False
-Cpe_Elz,10 % killer whale,10,random,0.9283187441717667,1.0,2.0,False
-Cpe_Elz,10 % killer whale,10,top,0.8911440821695001,1.0,4.0,False
-Cpe_Elz,10 % killer whale,10,top + random,0.8877254412250013,1.0,2.0,False
-Cpe_Elz,10 % killer whale,10,uncertain,0.8602421855569155,1.0,2.0,False
-Cpe_Elz,10 % killer whale,10,diverse,0.9226243455312175,1.0,1.0,False
-Cpe_Elz,10 % killer whale,20,random,0.9221321397240101,1.0,2.0,False
-Cpe_Elz,10 % killer whale,20,top,0.8826981530582605,1.0,9.0,False
-Cpe_Elz,10 % killer whale,20,top + random,0.9270453943028503,1.0,5.0,False
-Cpe_Elz,10 % killer whale,20,uncertain,0.9138650381532607,1.0,5.0,False
-Cpe_Elz,10 % killer whale,20,diverse,0.9301343450418484,1.0,3.0,False
-Cpe_Elz,10 % killer whale,40,random,0.9282788985138706,1.0,3.0,False
-Cpe_Elz,10 % killer whale,40,top,0.8598270911924231,1.0,17.0,False
-Cpe_Elz,10 % killer whale,40,top + random,0.9258068179722708,1.0,11.0,False
-Cpe_Elz,10 % killer whale,40,uncertain,0.942196332301742,1.0,9.0,False
-Cpe_Elz,10 % killer whale,40,diverse,0.920241248762544,1.0,10.0,False
-Cpe_Elz,10 % killer whale,100,random,0.9067114256665666,1.0,9.0,False
-Cpe_Elz,10 % killer whale,100,top,0.9197126817892746,1.0,41.0,False
-Cpe_Elz,10 % killer whale,100,top + random,0.9207891932208476,1.0,28.0,False
-Cpe_Elz,10 % killer whale,100,uncertain,0.9394313316602322,1.0,16.0,False
-Cpe_Elz,10 % killer whale,100,diverse,0.9290998405463546,1.0,27.0,False
-Cpe_Elz,10 % killer whale,10,random,0.9057730292717907,2.0,2.0,False
-Cpe_Elz,10 % killer whale,10,top,0.8740329141052444,2.0,5.0,False
-Cpe_Elz,10 % killer whale,10,top + random,0.7727779065469598,2.0,3.0,False
-Cpe_Elz,10 % killer whale,10,uncertain,0.418442807193739,2.0,1.0,False
-Cpe_Elz,10 % killer whale,10,diverse,0.780073232947414,2.0,0.0,True
-Cpe_Elz,10 % killer whale,20,random,0.8138735363378373,2.0,1.0,False
-Cpe_Elz,10 % killer whale,20,top,0.8954831760729612,2.0,12.0,False
-Cpe_Elz,10 % killer whale,20,top + random,0.9118908607771707,2.0,5.0,False
-Cpe_Elz,10 % killer whale,20,uncertain,0.7799942757668581,2.0,4.0,False
-Cpe_Elz,10 % killer whale,20,diverse,0.9319009869201613,2.0,3.0,False
-Cpe_Elz,10 % killer whale,40,random,0.9258828946025351,2.0,2.0,False
-Cpe_Elz,10 % killer whale,40,top,0.8936168741287592,2.0,18.0,False
-Cpe_Elz,10 % killer whale,40,top + random,0.9181583099919324,2.0,12.0,False
-Cpe_Elz,10 % killer whale,40,uncertain,0.9254009766484688,2.0,9.0,False
-Cpe_Elz,10 % killer whale,40,diverse,0.9198364196907348,2.0,9.0,False
-Cpe_Elz,10 % killer whale,100,random,0.9324039706967946,2.0,4.0,False
-Cpe_Elz,10 % killer whale,100,top,0.9236382281326931,2.0,39.0,False
-Cpe_Elz,10 % killer whale,100,top + random,0.9326858047613708,2.0,28.0,False
-Cpe_Elz,10 % killer whale,100,uncertain,0.9383674921851971,2.0,19.0,False
-Cpe_Elz,10 % killer whale,100,diverse,0.9319967003014412,2.0,27.0,False
-Cpe_Elz,10 % killer whale,10,random,0.8367938685389873,3.0,2.0,False
-Cpe_Elz,10 % killer whale,10,top,0.8492809695439709,3.0,5.0,False
-Cpe_Elz,10 % killer whale,10,top + random,0.8862031250082678,3.0,4.0,False
-Cpe_Elz,10 % killer whale,10,uncertain,0.7057585691891135,3.0,2.0,False
-Cpe_Elz,10 % killer whale,10,diverse,0.780073232947414,3.0,0.0,True
-Cpe_Elz,10 % killer whale,20,random,0.780073232947414,3.0,0.0,True
-Cpe_Elz,10 % killer whale,20,top,0.9097673876502808,3.0,11.0,False
-Cpe_Elz,10 % killer whale,20,top + random,0.8933800348399873,3.0,7.0,False
-Cpe_Elz,10 % killer whale,20,uncertain,0.8291050413682372,3.0,6.0,False
-Cpe_Elz,10 % killer whale,20,diverse,0.9217456275997863,3.0,2.0,False
-Cpe_Elz,10 % killer whale,40,random,0.9476175025737441,3.0,2.0,False
-Cpe_Elz,10 % killer whale,40,top,0.9047259655440176,3.0,18.0,False
-Cpe_Elz,10 % killer whale,40,top + random,0.9314139312326163,3.0,11.0,False
-Cpe_Elz,10 % killer whale,40,uncertain,0.9154918696507244,3.0,13.0,False
-Cpe_Elz,10 % killer whale,40,diverse,0.9453952745489034,3.0,10.0,False
-Cpe_Elz,10 % killer whale,100,random,0.9100223804149288,3.0,10.0,False
-Cpe_Elz,10 % killer whale,100,top,0.9034539315223598,3.0,38.0,False
-Cpe_Elz,10 % killer whale,100,top + random,0.9228721764660892,3.0,25.0,False
-Cpe_Elz,10 % killer whale,100,uncertain,0.919278202658132,3.0,20.0,False
-Cpe_Elz,10 % killer whale,100,diverse,0.9118461403151699,3.0,28.0,False
-Cpe_Elz,10 % killer whale,10,random,0.780073232947414,4.0,0.0,True
-Cpe_Elz,10 % killer whale,10,top,0.8842526800506196,4.0,5.0,False
-Cpe_Elz,10 % killer whale,10,top + random,0.7779931960458435,4.0,1.0,False
-Cpe_Elz,10 % killer whale,10,uncertain,0.8353885245409652,4.0,1.0,False
-Cpe_Elz,10 % killer whale,10,diverse,0.9018395353081441,4.0,1.0,False
-Cpe_Elz,10 % killer whale,20,random,0.9263135888119386,4.0,1.0,False
-Cpe_Elz,10 % killer whale,20,top,0.9155099924836544,4.0,12.0,False
-Cpe_Elz,10 % killer whale,20,top + random,0.8743466028603304,4.0,6.0,False
-Cpe_Elz,10 % killer whale,20,uncertain,0.8452573234501058,4.0,4.0,False
-Cpe_Elz,10 % killer whale,20,diverse,0.9275544942883773,4.0,5.0,False
-Cpe_Elz,10 % killer whale,40,random,0.9278212724956176,4.0,3.0,False
-Cpe_Elz,10 % killer whale,40,top,0.9087436043118906,4.0,20.0,False
-Cpe_Elz,10 % killer whale,40,top + random,0.9366923946955066,4.0,13.0,False
-Cpe_Elz,10 % killer whale,40,uncertain,0.9253797041068927,4.0,10.0,False
-Cpe_Elz,10 % killer whale,40,diverse,0.9376445307509522,4.0,10.0,False
-Cpe_Elz,10 % killer whale,100,random,0.916208699727275,4.0,7.0,False
-Cpe_Elz,10 % killer whale,100,top,0.922958374566073,4.0,37.0,False
-Cpe_Elz,10 % killer whale,100,top + random,0.9344634355234344,4.0,26.0,False
-Cpe_Elz,10 % killer whale,100,uncertain,0.9272494793975963,4.0,19.0,False
-Cpe_Elz,10 % killer whale,100,diverse,0.9291735464114608,4.0,26.0,False
-LimeKiln,-,0,no labels (other deployments),0.8714764560264994,,,
-LimeKiln,half killer whale,10,random,0.9508244197859838,0.0,3.0,False
-LimeKiln,half killer whale,10,top,0.8714764560264994,0.0,10.0,True
-LimeKiln,half killer whale,10,top + random,0.9627721890564358,0.0,8.0,False
-LimeKiln,half killer whale,10,uncertain,0.8714764560264994,0.0,10.0,True
-LimeKiln,half killer whale,10,diverse,0.9676930674321023,0.0,7.0,False
-LimeKiln,half killer whale,20,random,0.9665449527553852,0.0,8.0,False
-LimeKiln,half killer whale,20,top,0.8714764560264994,0.0,20.0,True
-LimeKiln,half killer whale,20,top + random,0.94979367516889,0.0,14.0,False
-LimeKiln,half killer whale,20,uncertain,0.8714764560264994,0.0,20.0,True
-LimeKiln,half killer whale,20,diverse,0.9745232854294493,0.0,14.0,False
-LimeKiln,half killer whale,40,random,0.9687379667034706,0.0,22.0,False
-LimeKiln,half killer whale,40,top,0.8714764560264994,0.0,40.0,True
-LimeKiln,half killer whale,40,top + random,0.9725825567995219,0.0,28.0,False
-LimeKiln,half killer whale,40,uncertain,0.8714764560264994,0.0,40.0,True
-LimeKiln,half killer whale,40,diverse,0.9721377968883939,0.0,32.0,False
-LimeKiln,half killer whale,100,random,0.9642050383077516,0.0,47.0,False
-LimeKiln,half killer whale,100,top,0.9687754009345949,0.0,97.0,False
-LimeKiln,half killer whale,100,top + random,0.9719429344989177,0.0,72.0,False
-LimeKiln,half killer whale,100,uncertain,0.9714713053728895,0.0,94.0,False
-LimeKiln,half killer whale,100,diverse,0.9699619013558888,0.0,76.0,False
-LimeKiln,half killer whale,10,random,0.9450001707013138,1.0,2.0,False
-LimeKiln,half killer whale,10,top + random,0.9316167833464315,1.0,6.0,False
-LimeKiln,half killer whale,10,diverse,0.9641846604529265,1.0,6.0,False
-LimeKiln,half killer whale,20,random,0.9674239334710363,1.0,7.0,False
-LimeKiln,half killer whale,20,top + random,0.9701142244825206,1.0,13.0,False
-LimeKiln,half killer whale,20,diverse,0.9701852263970117,1.0,13.0,False
-LimeKiln,half killer whale,40,random,0.970910717080795,1.0,21.0,False
-LimeKiln,half killer whale,40,top + random,0.956097853091068,1.0,31.0,False
-LimeKiln,half killer whale,40,diverse,0.9722446057148995,1.0,30.0,False
-LimeKiln,half killer whale,100,random,0.9663013027032608,1.0,53.0,False
-LimeKiln,half killer whale,100,top + random,0.9674072860066585,1.0,67.0,False
-LimeKiln,half killer whale,100,diverse,0.9717354465641893,1.0,76.0,False
-LimeKiln,half killer whale,10,random,0.9611968535245121,2.0,5.0,False
-LimeKiln,half killer whale,10,top + random,0.9628689361168616,2.0,8.0,False
-LimeKiln,half killer whale,10,diverse,0.9712111629780418,2.0,6.0,False
-LimeKiln,half killer whale,20,random,0.9607384897429473,2.0,9.0,False
-LimeKiln,half killer whale,20,top + random,0.9583913258113995,2.0,11.0,False
-LimeKiln,half killer whale,20,diverse,0.9707084407601997,2.0,15.0,False
-LimeKiln,half killer whale,40,random,0.9684776729167496,2.0,18.0,False
-LimeKiln,half killer whale,40,top + random,0.9649285654601378,2.0,32.0,False
-LimeKiln,half killer whale,40,diverse,0.9707309661144484,2.0,28.0,False
-LimeKiln,half killer whale,100,random,0.9713024485009365,2.0,55.0,False
-LimeKiln,half killer whale,100,top + random,0.9610347816681234,2.0,70.0,False
-LimeKiln,half killer whale,100,diverse,0.9705368927364367,2.0,76.0,False
-LimeKiln,half killer whale,10,random,0.9598741329452474,3.0,3.0,False
-LimeKiln,half killer whale,10,top + random,0.9317510281477686,3.0,7.0,False
-LimeKiln,half killer whale,10,diverse,0.9707550560850798,3.0,6.0,False
-LimeKiln,half killer whale,20,random,0.9579616704740342,3.0,8.0,False
-LimeKiln,half killer whale,20,top + random,0.9712503631879741,3.0,14.0,False
-LimeKiln,half killer whale,20,diverse,0.9683718438294554,3.0,13.0,False
-LimeKiln,half killer whale,40,random,0.9663782189958426,3.0,19.0,False
-LimeKiln,half killer whale,40,top + random,0.9696430065413396,3.0,26.0,False
-LimeKiln,half killer whale,40,diverse,0.9720587051667187,3.0,32.0,False
-LimeKiln,half killer whale,100,random,0.97180432688295,3.0,46.0,False
-LimeKiln,half killer whale,100,top + random,0.9650260014580169,3.0,75.0,False
-LimeKiln,half killer whale,100,diverse,0.9697238463075997,3.0,76.0,False
-LimeKiln,half killer whale,10,random,0.9649264326243292,4.0,3.0,False
-LimeKiln,half killer whale,10,top + random,0.9653810846399907,4.0,7.0,False
-LimeKiln,half killer whale,10,diverse,0.9703077489824332,4.0,5.0,False
-LimeKiln,half killer whale,20,random,0.9601291246036214,4.0,9.0,False
-LimeKiln,half killer whale,20,top + random,0.9602421975085328,4.0,15.0,False
-LimeKiln,half killer whale,20,diverse,0.972097322805571,4.0,14.0,False
-LimeKiln,half killer whale,40,random,0.967953819450039,4.0,13.0,False
-LimeKiln,half killer whale,40,top + random,0.9684547424764918,4.0,28.0,False
-LimeKiln,half killer whale,40,diverse,0.9725148289762036,4.0,30.0,False
-LimeKiln,half killer whale,100,random,0.9709401765993528,4.0,46.0,False
-LimeKiln,half killer whale,100,top + random,0.9682141576488578,4.0,69.0,False
-LimeKiln,half killer whale,100,diverse,0.9687974106621089,4.0,74.0,False
-LimeKiln,10 % killer whale,10,random,0.9728884423902058,0.0,2.0,False
-LimeKiln,10 % killer whale,10,top,0.8714764560264994,0.0,10.0,True
-LimeKiln,10 % killer whale,10,top + random,0.9379550096786609,0.0,5.0,False
-LimeKiln,10 % killer whale,10,uncertain,0.9617442870558632,0.0,8.0,False
-LimeKiln,10 % killer whale,10,diverse,0.9512174611666553,0.0,2.0,False
-LimeKiln,10 % killer whale,20,random,0.9602487460324873,0.0,1.0,False
-LimeKiln,10 % killer whale,20,top,0.963313168975684,0.0,13.0,False
-LimeKiln,10 % killer whale,20,top + random,0.9664883706640487,0.0,10.0,False
-LimeKiln,10 % killer whale,20,uncertain,0.9659369095318928,0.0,11.0,False
-LimeKiln,10 % killer whale,20,diverse,0.9641577847032254,0.0,5.0,False
-LimeKiln,10 % killer whale,40,random,0.9610443052463937,0.0,4.0,False
-LimeKiln,10 % killer whale,40,top,0.9679293847202921,0.0,17.0,False
-LimeKiln,10 % killer whale,40,top + random,0.9708066335778878,0.0,14.0,False
-LimeKiln,10 % killer whale,40,uncertain,0.9679293847202921,0.0,17.0,False
-LimeKiln,10 % killer whale,40,diverse,0.967883461396958,0.0,16.0,False
-LimeKiln,10 % killer whale,100,random,0.96668203516943,0.0,8.0,False
-LimeKiln,10 % killer whale,100,top,0.9682201364533414,0.0,20.0,False
-LimeKiln,10 % killer whale,100,top + random,0.9692126943304367,0.0,19.0,False
-LimeKiln,10 % killer whale,100,uncertain,0.9682201364533414,0.0,20.0,False
-LimeKiln,10 % killer whale,100,diverse,0.9634297554333041,0.0,21.0,False
-LimeKiln,10 % killer whale,10,random,0.8714764560264994,1.0,0.0,True
-LimeKiln,10 % killer whale,10,top,0.9116443490712347,1.0,9.0,False
-LimeKiln,10 % killer whale,10,top + random,0.9544742489352201,1.0,6.0,False
-LimeKiln,10 % killer whale,10,uncertain,0.9615535030684287,1.0,6.0,False
-LimeKiln,10 % killer whale,10,diverse,0.9763432668372334,1.0,1.0,False
-LimeKiln,10 % killer whale,20,random,0.9686788020976588,1.0,2.0,False
-LimeKiln,10 % killer whale,20,top,0.9560372975718355,1.0,11.0,False
-LimeKiln,10 % killer whale,20,top + random,0.9639251997557461,1.0,9.0,False
-LimeKiln,10 % killer whale,20,uncertain,0.958754898769149,1.0,11.0,False
-LimeKiln,10 % killer whale,20,diverse,0.9696120072187696,1.0,6.0,False
-LimeKiln,10 % killer whale,40,random,0.9688602239922824,1.0,8.0,False
-LimeKiln,10 % killer whale,40,top,0.9610825245294259,1.0,17.0,False
-LimeKiln,10 % killer whale,40,top + random,0.9669336188429425,1.0,12.0,False
-LimeKiln,10 % killer whale,40,uncertain,0.9610824854626498,1.0,17.0,False
-LimeKiln,10 % killer whale,40,diverse,0.9699686268672271,1.0,9.0,False
-LimeKiln,10 % killer whale,100,random,0.9679564102198706,1.0,11.0,False
-LimeKiln,10 % killer whale,100,top,0.9611195446169346,1.0,20.0,False
-LimeKiln,10 % killer whale,100,top + random,0.9645321416301016,1.0,19.0,False
-LimeKiln,10 % killer whale,100,uncertain,0.9611195828758539,1.0,20.0,False
-LimeKiln,10 % killer whale,100,diverse,0.9629918086601301,1.0,21.0,False
-LimeKiln,10 % killer whale,10,random,0.9650322249452176,2.0,3.0,False
-LimeKiln,10 % killer whale,10,top,0.8714764560264994,2.0,10.0,True
-LimeKiln,10 % killer whale,10,top + random,0.9449356636330692,2.0,5.0,False
-LimeKiln,10 % killer whale,10,uncertain,0.9665211909425465,2.0,7.0,False
-LimeKiln,10 % killer whale,10,diverse,0.8714764560264994,2.0,0.0,True
-LimeKiln,10 % killer whale,20,random,0.9445156445861408,2.0,3.0,False
-LimeKiln,10 % killer whale,20,top,0.9707898235095469,2.0,14.0,False
-LimeKiln,10 % killer whale,20,top + random,0.9713413563357374,2.0,11.0,False
-LimeKiln,10 % killer whale,20,uncertain,0.9674889427508888,2.0,12.0,False
-LimeKiln,10 % killer whale,20,diverse,0.966503154338165,2.0,5.0,False
-LimeKiln,10 % killer whale,40,random,0.958186701148385,2.0,3.0,False
-LimeKiln,10 % killer whale,40,top,0.9685081800594092,2.0,21.0,False
-LimeKiln,10 % killer whale,40,top + random,0.9737994160071739,2.0,15.0,False
-LimeKiln,10 % killer whale,40,uncertain,0.9685081800594092,2.0,21.0,False
-LimeKiln,10 % killer whale,40,diverse,0.9724515805908736,2.0,14.0,False
-LimeKiln,10 % killer whale,100,random,0.9718386292939162,2.0,10.0,False
-LimeKiln,10 % killer whale,100,top,0.9714931594893782,2.0,21.0,False
-LimeKiln,10 % killer whale,100,top + random,0.9718710614061733,2.0,21.0,False
-LimeKiln,10 % killer whale,100,uncertain,0.9714931594893782,2.0,21.0,False
-LimeKiln,10 % killer whale,100,diverse,0.9697437938714142,2.0,21.0,False
-LimeKiln,10 % killer whale,10,random,0.8714764560264994,3.0,0.0,True
-LimeKiln,10 % killer whale,10,top,0.8714764560264994,3.0,10.0,True
-LimeKiln,10 % killer whale,10,top + random,0.9074515080991554,3.0,6.0,False
-LimeKiln,10 % killer whale,10,uncertain,0.965860040477817,3.0,7.0,False
-LimeKiln,10 % killer whale,10,diverse,0.8844596685641328,3.0,1.0,False
-LimeKiln,10 % killer whale,20,random,0.9753690552266949,3.0,3.0,False
-LimeKiln,10 % killer whale,20,top,0.9704613932756447,3.0,14.0,False
-LimeKiln,10 % killer whale,20,top + random,0.9672299002915027,3.0,11.0,False
-LimeKiln,10 % killer whale,20,uncertain,0.9642419800931408,3.0,11.0,False
-LimeKiln,10 % killer whale,20,diverse,0.9649921391031882,3.0,6.0,False
-LimeKiln,10 % killer whale,40,random,0.9500839409811943,3.0,5.0,False
-LimeKiln,10 % killer whale,40,top,0.9666099349400754,3.0,17.0,False
-LimeKiln,10 % killer whale,40,top + random,0.966922330091265,3.0,17.0,False
-LimeKiln,10 % killer whale,40,uncertain,0.9666099349400754,3.0,17.0,False
-LimeKiln,10 % killer whale,40,diverse,0.9719593639175386,3.0,15.0,False
-LimeKiln,10 % killer whale,100,random,0.9628499678785948,3.0,14.0,False
-LimeKiln,10 % killer whale,100,top,0.9645952087224754,3.0,20.0,False
-LimeKiln,10 % killer whale,100,top + random,0.9676423836324443,3.0,19.0,False
-LimeKiln,10 % killer whale,100,uncertain,0.964595209081336,3.0,20.0,False
-LimeKiln,10 % killer whale,100,diverse,0.9640425455148184,3.0,20.0,False
-LimeKiln,10 % killer whale,10,random,0.9740658415535052,4.0,2.0,False
-LimeKiln,10 % killer whale,10,top,0.8714764560264994,4.0,10.0,True
-LimeKiln,10 % killer whale,10,top + random,0.9570390296475524,4.0,5.0,False
-LimeKiln,10 % killer whale,10,uncertain,0.8714764560264994,4.0,10.0,True
-LimeKiln,10 % killer whale,10,diverse,0.9371234731784714,4.0,2.0,False
-LimeKiln,10 % killer whale,20,random,0.9725487242042272,4.0,3.0,False
-LimeKiln,10 % killer whale,20,top,0.9642612210910243,4.0,13.0,False
-LimeKiln,10 % killer whale,20,top + random,0.9694503228750437,4.0,10.0,False
-LimeKiln,10 % killer whale,20,uncertain,0.9636888055966519,4.0,12.0,False
-LimeKiln,10 % killer whale,20,diverse,0.9734276607961837,4.0,8.0,False
-LimeKiln,10 % killer whale,40,random,0.9726546128627978,4.0,6.0,False
-LimeKiln,10 % killer whale,40,top,0.9714107900026795,4.0,17.0,False
-LimeKiln,10 % killer whale,40,top + random,0.9667189331383914,4.0,14.0,False
-LimeKiln,10 % killer whale,40,uncertain,0.9714011436485824,4.0,17.0,False
-LimeKiln,10 % killer whale,40,diverse,0.9709838176618096,4.0,14.0,False
-LimeKiln,10 % killer whale,100,random,0.9730350503093255,4.0,10.0,False
-LimeKiln,10 % killer whale,100,top,0.9734142125709075,4.0,21.0,False
-LimeKiln,10 % killer whale,100,top + random,0.9712686096157963,4.0,19.0,False
-LimeKiln,10 % killer whale,100,uncertain,0.9734141486690886,4.0,21.0,False
-LimeKiln,10 % killer whale,100,diverse,0.970639982691367,4.0,21.0,False
+site,pool,budget,strategy,training,pr_auc,draw,kw_labelled,one_class
+BarkleyCanyon,-,0,no labels (other deployments),-,0.746860229918082,,,
+BarkleyCanyon,half killer whale,10,random,local only,0.9500118427696688,0.0,7.0,False
+BarkleyCanyon,half killer whale,10,random,+ other deployments,0.9456164260165455,0.0,7.0,False
+BarkleyCanyon,half killer whale,10,top,local only,0.746860229918082,0.0,10.0,True
+BarkleyCanyon,half killer whale,10,top + random,local only,0.9216766363308455,0.0,8.0,False
+BarkleyCanyon,half killer whale,10,top + random,+ other deployments,0.8786287117167503,0.0,8.0,False
+BarkleyCanyon,half killer whale,10,uncertain,local only,0.8626911633806862,0.0,1.0,False
+BarkleyCanyon,half killer whale,10,diverse,local only,0.9265079115861815,0.0,4.0,False
+BarkleyCanyon,half killer whale,10,diverse,+ other deployments,0.9377848676012572,0.0,4.0,False
+BarkleyCanyon,half killer whale,20,random,local only,0.9423919980773415,0.0,13.0,False
+BarkleyCanyon,half killer whale,20,random,+ other deployments,0.9334958851449717,0.0,13.0,False
+BarkleyCanyon,half killer whale,20,top,local only,0.746860229918082,0.0,20.0,True
+BarkleyCanyon,half killer whale,20,top + random,local only,0.9062186853528935,0.0,15.0,False
+BarkleyCanyon,half killer whale,20,top + random,+ other deployments,0.8799393664394684,0.0,15.0,False
+BarkleyCanyon,half killer whale,20,uncertain,local only,0.8744136828788603,0.0,3.0,False
+BarkleyCanyon,half killer whale,20,diverse,local only,0.9392093993248074,0.0,9.0,False
+BarkleyCanyon,half killer whale,20,diverse,+ other deployments,0.9447135918760216,0.0,9.0,False
+BarkleyCanyon,half killer whale,40,random,local only,0.9474150242191335,0.0,21.0,False
+BarkleyCanyon,half killer whale,40,random,+ other deployments,0.9672026932216968,0.0,21.0,False
+BarkleyCanyon,half killer whale,40,top,local only,0.746860229918082,0.0,40.0,True
+BarkleyCanyon,half killer whale,40,top + random,local only,0.9156707543124037,0.0,28.0,False
+BarkleyCanyon,half killer whale,40,top + random,+ other deployments,0.9018292552652631,0.0,28.0,False
+BarkleyCanyon,half killer whale,40,uncertain,local only,0.8645666364198066,0.0,6.0,False
+BarkleyCanyon,half killer whale,40,diverse,local only,0.9470252307745155,0.0,21.0,False
+BarkleyCanyon,half killer whale,40,diverse,+ other deployments,0.9559216193013091,0.0,21.0,False
+BarkleyCanyon,half killer whale,100,random,local only,0.9534407196632849,0.0,52.0,False
+BarkleyCanyon,half killer whale,100,random,+ other deployments,0.958073683276345,0.0,52.0,False
+BarkleyCanyon,half killer whale,100,top,local only,0.8882707656118721,0.0,96.0,False
+BarkleyCanyon,half killer whale,100,top + random,local only,0.9319414597001245,0.0,73.0,False
+BarkleyCanyon,half killer whale,100,top + random,+ other deployments,0.9481305966974309,0.0,73.0,False
+BarkleyCanyon,half killer whale,100,uncertain,local only,0.9150029455385819,0.0,19.0,False
+BarkleyCanyon,half killer whale,100,diverse,local only,0.9545428081477871,0.0,52.0,False
+BarkleyCanyon,half killer whale,100,diverse,+ other deployments,0.9643981062977622,0.0,52.0,False
+BarkleyCanyon,half killer whale,10,random,local only,0.9600960538795867,1.0,6.0,False
+BarkleyCanyon,half killer whale,10,random,+ other deployments,0.9483177915714099,1.0,6.0,False
+BarkleyCanyon,half killer whale,10,top + random,local only,0.8965919699907637,1.0,6.0,False
+BarkleyCanyon,half killer whale,10,top + random,+ other deployments,0.8826953913417035,1.0,6.0,False
+BarkleyCanyon,half killer whale,10,diverse,local only,0.9378914971633381,1.0,4.0,False
+BarkleyCanyon,half killer whale,10,diverse,+ other deployments,0.9479868983861485,1.0,4.0,False
+BarkleyCanyon,half killer whale,20,random,local only,0.9099050113068643,1.0,14.0,False
+BarkleyCanyon,half killer whale,20,random,+ other deployments,0.8859854216530425,1.0,14.0,False
+BarkleyCanyon,half killer whale,20,top + random,local only,0.9377197238177519,1.0,14.0,False
+BarkleyCanyon,half killer whale,20,top + random,+ other deployments,0.9173260704051659,1.0,14.0,False
+BarkleyCanyon,half killer whale,20,diverse,local only,0.9252602067649582,1.0,10.0,False
+BarkleyCanyon,half killer whale,20,diverse,+ other deployments,0.9321524222021211,1.0,10.0,False
+BarkleyCanyon,half killer whale,40,random,local only,0.9572442332279089,1.0,17.0,False
+BarkleyCanyon,half killer whale,40,random,+ other deployments,0.9640620920540764,1.0,17.0,False
+BarkleyCanyon,half killer whale,40,top + random,local only,0.9377029512156698,1.0,31.0,False
+BarkleyCanyon,half killer whale,40,top + random,+ other deployments,0.9190081988514689,1.0,31.0,False
+BarkleyCanyon,half killer whale,40,diverse,local only,0.9499598245221664,1.0,19.0,False
+BarkleyCanyon,half killer whale,40,diverse,+ other deployments,0.9594416534736996,1.0,19.0,False
+BarkleyCanyon,half killer whale,100,random,local only,0.9358589503952519,1.0,48.0,False
+BarkleyCanyon,half killer whale,100,random,+ other deployments,0.9556931261804016,1.0,48.0,False
+BarkleyCanyon,half killer whale,100,top + random,local only,0.9369429855366751,1.0,73.0,False
+BarkleyCanyon,half killer whale,100,top + random,+ other deployments,0.9361237170678839,1.0,73.0,False
+BarkleyCanyon,half killer whale,100,diverse,local only,0.9551900796046863,1.0,51.0,False
+BarkleyCanyon,half killer whale,100,diverse,+ other deployments,0.9650475149697303,1.0,51.0,False
+BarkleyCanyon,half killer whale,10,random,local only,0.8956042356335782,2.0,8.0,False
+BarkleyCanyon,half killer whale,10,random,+ other deployments,0.9130409110731131,2.0,8.0,False
+BarkleyCanyon,half killer whale,10,top + random,local only,0.9402576145199777,2.0,7.0,False
+BarkleyCanyon,half killer whale,10,top + random,+ other deployments,0.9243084134323993,2.0,7.0,False
+BarkleyCanyon,half killer whale,10,diverse,local only,0.9176666449044505,2.0,4.0,False
+BarkleyCanyon,half killer whale,10,diverse,+ other deployments,0.9291025419738059,2.0,4.0,False
+BarkleyCanyon,half killer whale,20,random,local only,0.9457559781498034,2.0,9.0,False
+BarkleyCanyon,half killer whale,20,random,+ other deployments,0.9516893122929966,2.0,9.0,False
+BarkleyCanyon,half killer whale,20,top + random,local only,0.9154405934184517,2.0,15.0,False
+BarkleyCanyon,half killer whale,20,top + random,+ other deployments,0.8988233345342269,2.0,15.0,False
+BarkleyCanyon,half killer whale,20,diverse,local only,0.9424523844481341,2.0,11.0,False
+BarkleyCanyon,half killer whale,20,diverse,+ other deployments,0.936087997118937,2.0,11.0,False
+BarkleyCanyon,half killer whale,40,random,local only,0.9423611547047124,2.0,21.0,False
+BarkleyCanyon,half killer whale,40,random,+ other deployments,0.9566066616655071,2.0,21.0,False
+BarkleyCanyon,half killer whale,40,top + random,local only,0.9436464263265505,2.0,34.0,False
+BarkleyCanyon,half killer whale,40,top + random,+ other deployments,0.9197634263488416,2.0,34.0,False
+BarkleyCanyon,half killer whale,40,diverse,local only,0.9462978580961998,2.0,18.0,False
+BarkleyCanyon,half killer whale,40,diverse,+ other deployments,0.9510133237734816,2.0,18.0,False
+BarkleyCanyon,half killer whale,100,random,local only,0.9516417209155573,2.0,50.0,False
+BarkleyCanyon,half killer whale,100,random,+ other deployments,0.9631326209446927,2.0,50.0,False
+BarkleyCanyon,half killer whale,100,top + random,local only,0.9283121301702772,2.0,72.0,False
+BarkleyCanyon,half killer whale,100,top + random,+ other deployments,0.9477920395130213,2.0,72.0,False
+BarkleyCanyon,half killer whale,100,diverse,local only,0.9513877252598171,2.0,48.0,False
+BarkleyCanyon,half killer whale,100,diverse,+ other deployments,0.9642676076876444,2.0,48.0,False
+BarkleyCanyon,half killer whale,10,random,local only,0.9182773903995065,3.0,6.0,False
+BarkleyCanyon,half killer whale,10,random,+ other deployments,0.9207481330490275,3.0,6.0,False
+BarkleyCanyon,half killer whale,10,top + random,local only,0.9125893552532242,3.0,7.0,False
+BarkleyCanyon,half killer whale,10,top + random,+ other deployments,0.9041979079447251,3.0,7.0,False
+BarkleyCanyon,half killer whale,10,diverse,local only,0.9326272375848653,3.0,3.0,False
+BarkleyCanyon,half killer whale,10,diverse,+ other deployments,0.9494761517859053,3.0,3.0,False
+BarkleyCanyon,half killer whale,20,random,local only,0.9223898715037576,3.0,10.0,False
+BarkleyCanyon,half killer whale,20,random,+ other deployments,0.9618984016380018,3.0,10.0,False
+BarkleyCanyon,half killer whale,20,top + random,local only,0.9622152621276442,3.0,13.0,False
+BarkleyCanyon,half killer whale,20,top + random,+ other deployments,0.9546519877415688,3.0,13.0,False
+BarkleyCanyon,half killer whale,20,diverse,local only,0.935492136810957,3.0,11.0,False
+BarkleyCanyon,half killer whale,20,diverse,+ other deployments,0.9365256382107321,3.0,11.0,False
+BarkleyCanyon,half killer whale,40,random,local only,0.9306184961189534,3.0,21.0,False
+BarkleyCanyon,half killer whale,40,random,+ other deployments,0.940072245973858,3.0,21.0,False
+BarkleyCanyon,half killer whale,40,top + random,local only,0.9241981785882144,3.0,27.0,False
+BarkleyCanyon,half killer whale,40,top + random,+ other deployments,0.9283947538568896,3.0,27.0,False
+BarkleyCanyon,half killer whale,40,diverse,local only,0.9456711188751905,3.0,20.0,False
+BarkleyCanyon,half killer whale,40,diverse,+ other deployments,0.9539736986347769,3.0,20.0,False
+BarkleyCanyon,half killer whale,100,random,local only,0.953248828581303,3.0,53.0,False
+BarkleyCanyon,half killer whale,100,random,+ other deployments,0.9668898169474658,3.0,53.0,False
+BarkleyCanyon,half killer whale,100,top + random,local only,0.9420470903982269,3.0,72.0,False
+BarkleyCanyon,half killer whale,100,top + random,+ other deployments,0.9495703262448293,3.0,72.0,False
+BarkleyCanyon,half killer whale,100,diverse,local only,0.945987373788108,3.0,46.0,False
+BarkleyCanyon,half killer whale,100,diverse,+ other deployments,0.9602400858319774,3.0,46.0,False
+BarkleyCanyon,half killer whale,10,random,local only,0.8362780248972741,4.0,1.0,False
+BarkleyCanyon,half killer whale,10,random,+ other deployments,0.9533720263586388,4.0,1.0,False
+BarkleyCanyon,half killer whale,10,top + random,local only,0.9534903512477482,4.0,8.0,False
+BarkleyCanyon,half killer whale,10,top + random,+ other deployments,0.9136380086883057,4.0,8.0,False
+BarkleyCanyon,half killer whale,10,diverse,local only,0.9335329044642632,4.0,5.0,False
+BarkleyCanyon,half killer whale,10,diverse,+ other deployments,0.9396812847509961,4.0,5.0,False
+BarkleyCanyon,half killer whale,20,random,local only,0.9307958578335848,4.0,7.0,False
+BarkleyCanyon,half killer whale,20,random,+ other deployments,0.9483259778432703,4.0,7.0,False
+BarkleyCanyon,half killer whale,20,top + random,local only,0.933681485166959,4.0,17.0,False
+BarkleyCanyon,half killer whale,20,top + random,+ other deployments,0.8976505160859819,4.0,17.0,False
+BarkleyCanyon,half killer whale,20,diverse,local only,0.9270190745736683,4.0,8.0,False
+BarkleyCanyon,half killer whale,20,diverse,+ other deployments,0.9480545290992866,4.0,8.0,False
+BarkleyCanyon,half killer whale,40,random,local only,0.9445677838336678,4.0,25.0,False
+BarkleyCanyon,half killer whale,40,random,+ other deployments,0.943419373591087,4.0,25.0,False
+BarkleyCanyon,half killer whale,40,top + random,local only,0.9517943511601876,4.0,28.0,False
+BarkleyCanyon,half killer whale,40,top + random,+ other deployments,0.944926833355054,4.0,28.0,False
+BarkleyCanyon,half killer whale,40,diverse,local only,0.9404526112680632,4.0,22.0,False
+BarkleyCanyon,half killer whale,40,diverse,+ other deployments,0.9513964997511024,4.0,22.0,False
+BarkleyCanyon,half killer whale,100,random,local only,0.9505460195691172,4.0,42.0,False
+BarkleyCanyon,half killer whale,100,random,+ other deployments,0.9683529577979262,4.0,42.0,False
+BarkleyCanyon,half killer whale,100,top + random,local only,0.9459357217207691,4.0,71.0,False
+BarkleyCanyon,half killer whale,100,top + random,+ other deployments,0.9480774958537815,4.0,71.0,False
+BarkleyCanyon,half killer whale,100,diverse,local only,0.9572967458953727,4.0,48.0,False
+BarkleyCanyon,half killer whale,100,diverse,+ other deployments,0.968445435768305,4.0,48.0,False
+BarkleyCanyon,10 % killer whale,10,random,local only,0.9153003703739212,0.0,2.0,False
+BarkleyCanyon,10 % killer whale,10,random,+ other deployments,0.9285366174507199,0.0,2.0,False
+BarkleyCanyon,10 % killer whale,10,top,local only,0.8717539378917862,0.0,6.0,False
+BarkleyCanyon,10 % killer whale,10,top + random,local only,0.8910668431062695,0.0,5.0,False
+BarkleyCanyon,10 % killer whale,10,top + random,+ other deployments,0.8821695316160927,0.0,5.0,False
+BarkleyCanyon,10 % killer whale,10,uncertain,local only,0.746860229918082,0.0,0.0,True
+BarkleyCanyon,10 % killer whale,10,diverse,local only,0.9160049155136111,0.0,2.0,False
+BarkleyCanyon,10 % killer whale,10,diverse,+ other deployments,0.9395504574443482,0.0,2.0,False
+BarkleyCanyon,10 % killer whale,20,random,local only,0.9439115902081029,0.0,1.0,False
+BarkleyCanyon,10 % killer whale,20,random,+ other deployments,0.9532620955954416,0.0,1.0,False
+BarkleyCanyon,10 % killer whale,20,top,local only,0.903139330818777,0.0,11.0,False
+BarkleyCanyon,10 % killer whale,20,top + random,local only,0.9195895767966745,0.0,6.0,False
+BarkleyCanyon,10 % killer whale,20,top + random,+ other deployments,0.9517603817490903,0.0,6.0,False
+BarkleyCanyon,10 % killer whale,20,uncertain,local only,0.746860229918082,0.0,0.0,True
+BarkleyCanyon,10 % killer whale,20,diverse,local only,0.9225454141842031,0.0,3.0,False
+BarkleyCanyon,10 % killer whale,20,diverse,+ other deployments,0.9626759402016472,0.0,3.0,False
+BarkleyCanyon,10 % killer whale,40,random,local only,0.9438131242383734,0.0,6.0,False
+BarkleyCanyon,10 % killer whale,40,random,+ other deployments,0.9708628341353686,0.0,6.0,False
+BarkleyCanyon,10 % killer whale,40,top,local only,0.8935829553484005,0.0,16.0,False
+BarkleyCanyon,10 % killer whale,40,top + random,local only,0.9332875025115303,0.0,12.0,False
+BarkleyCanyon,10 % killer whale,40,top + random,+ other deployments,0.9588644336870417,0.0,12.0,False
+BarkleyCanyon,10 % killer whale,40,uncertain,local only,0.9387773602252548,0.0,1.0,False
+BarkleyCanyon,10 % killer whale,40,diverse,local only,0.9261356073987358,0.0,5.0,False
+BarkleyCanyon,10 % killer whale,40,diverse,+ other deployments,0.9679144645999294,0.0,5.0,False
+BarkleyCanyon,10 % killer whale,100,random,local only,0.9322880711779599,0.0,11.0,False
+BarkleyCanyon,10 % killer whale,100,random,+ other deployments,0.9739206399110911,0.0,11.0,False
+BarkleyCanyon,10 % killer whale,100,top,local only,0.932241723594553,0.0,21.0,False
+BarkleyCanyon,10 % killer whale,100,top + random,local only,0.9370304594208442,0.0,20.0,False
+BarkleyCanyon,10 % killer whale,100,top + random,+ other deployments,0.9721813154983181,0.0,20.0,False
+BarkleyCanyon,10 % killer whale,100,uncertain,local only,0.9391473782337159,0.0,4.0,False
+BarkleyCanyon,10 % killer whale,100,diverse,local only,0.9366745127948776,0.0,14.0,False
+BarkleyCanyon,10 % killer whale,100,diverse,+ other deployments,0.9740205099823774,0.0,14.0,False
+BarkleyCanyon,10 % killer whale,10,random,local only,0.924843775853163,1.0,2.0,False
+BarkleyCanyon,10 % killer whale,10,random,+ other deployments,0.9467642300518755,1.0,2.0,False
+BarkleyCanyon,10 % killer whale,10,top,local only,0.746860229918082,1.0,10.0,True
+BarkleyCanyon,10 % killer whale,10,top + random,local only,0.9529394462679999,1.0,5.0,False
+BarkleyCanyon,10 % killer whale,10,top + random,+ other deployments,0.953424431075917,1.0,5.0,False
+BarkleyCanyon,10 % killer whale,10,uncertain,local only,0.746860229918082,1.0,0.0,True
+BarkleyCanyon,10 % killer whale,10,diverse,local only,0.936142027395402,1.0,2.0,False
+BarkleyCanyon,10 % killer whale,10,diverse,+ other deployments,0.9506948072439616,1.0,2.0,False
+BarkleyCanyon,10 % killer whale,20,random,local only,0.9505974009334061,1.0,2.0,False
+BarkleyCanyon,10 % killer whale,20,random,+ other deployments,0.9617335349670585,1.0,2.0,False
+BarkleyCanyon,10 % killer whale,20,top,local only,0.9141667789716201,1.0,14.0,False
+BarkleyCanyon,10 % killer whale,20,top + random,local only,0.9356299211927809,1.0,11.0,False
+BarkleyCanyon,10 % killer whale,20,top + random,+ other deployments,0.9392283831301321,1.0,11.0,False
+BarkleyCanyon,10 % killer whale,20,uncertain,local only,0.746860229918082,1.0,0.0,True
+BarkleyCanyon,10 % killer whale,20,diverse,local only,0.9322561738544726,1.0,3.0,False
+BarkleyCanyon,10 % killer whale,20,diverse,+ other deployments,0.960630234364355,1.0,3.0,False
+BarkleyCanyon,10 % killer whale,40,random,local only,0.939109364694477,1.0,3.0,False
+BarkleyCanyon,10 % killer whale,40,random,+ other deployments,0.9665773929249986,1.0,3.0,False
+BarkleyCanyon,10 % killer whale,40,top,local only,0.9247817774499332,1.0,17.0,False
+BarkleyCanyon,10 % killer whale,40,top + random,local only,0.9406579706463892,1.0,14.0,False
+BarkleyCanyon,10 % killer whale,40,top + random,+ other deployments,0.9556381077055347,1.0,14.0,False
+BarkleyCanyon,10 % killer whale,40,uncertain,local only,0.746860229918082,1.0,0.0,True
+BarkleyCanyon,10 % killer whale,40,diverse,local only,0.9444517772014074,1.0,5.0,False
+BarkleyCanyon,10 % killer whale,40,diverse,+ other deployments,0.9734542003408684,1.0,5.0,False
+BarkleyCanyon,10 % killer whale,100,random,local only,0.9293050504514518,1.0,8.0,False
+BarkleyCanyon,10 % killer whale,100,random,+ other deployments,0.9726014953592901,1.0,8.0,False
+BarkleyCanyon,10 % killer whale,100,top,local only,0.9451846117970262,1.0,21.0,False
+BarkleyCanyon,10 % killer whale,100,top + random,local only,0.9451023673623085,1.0,19.0,False
+BarkleyCanyon,10 % killer whale,100,top + random,+ other deployments,0.968548543586707,1.0,19.0,False
+BarkleyCanyon,10 % killer whale,100,uncertain,local only,0.9141901643719551,1.0,1.0,False
+BarkleyCanyon,10 % killer whale,100,diverse,local only,0.9450689197846198,1.0,14.0,False
+BarkleyCanyon,10 % killer whale,100,diverse,+ other deployments,0.9736797676524598,1.0,14.0,False
+BarkleyCanyon,10 % killer whale,10,random,local only,0.746860229918082,2.0,0.0,True
+BarkleyCanyon,10 % killer whale,10,random,+ other deployments,0.9406711220508016,2.0,0.0,False
+BarkleyCanyon,10 % killer whale,10,top,local only,0.8698942888868089,2.0,7.0,False
+BarkleyCanyon,10 % killer whale,10,top + random,local only,0.933856181972353,2.0,5.0,False
+BarkleyCanyon,10 % killer whale,10,top + random,+ other deployments,0.9238665482037896,2.0,5.0,False
+BarkleyCanyon,10 % killer whale,10,uncertain,local only,0.8626911633806862,2.0,1.0,False
+BarkleyCanyon,10 % killer whale,10,diverse,local only,0.9254401057942563,2.0,2.0,False
+BarkleyCanyon,10 % killer whale,10,diverse,+ other deployments,0.9570177474118144,2.0,2.0,False
+BarkleyCanyon,10 % killer whale,20,random,local only,0.9240766356330848,2.0,2.0,False
+BarkleyCanyon,10 % killer whale,20,random,+ other deployments,0.9327453998821257,2.0,2.0,False
+BarkleyCanyon,10 % killer whale,20,top,local only,0.9154022126937525,2.0,13.0,False
+BarkleyCanyon,10 % killer whale,20,top + random,local only,0.9150137498749134,2.0,7.0,False
+BarkleyCanyon,10 % killer whale,20,top + random,+ other deployments,0.93815105510116,2.0,7.0,False
+BarkleyCanyon,10 % killer whale,20,uncertain,local only,0.8382948649038724,2.0,2.0,False
+BarkleyCanyon,10 % killer whale,20,diverse,local only,0.9372607555430281,2.0,2.0,False
+BarkleyCanyon,10 % killer whale,20,diverse,+ other deployments,0.9660238224350326,2.0,2.0,False
+BarkleyCanyon,10 % killer whale,40,random,local only,0.9331661529450053,2.0,4.0,False
+BarkleyCanyon,10 % killer whale,40,random,+ other deployments,0.9633018817237392,2.0,4.0,False
+BarkleyCanyon,10 % killer whale,40,top,local only,0.9263671309118787,2.0,16.0,False
+BarkleyCanyon,10 % killer whale,40,top + random,local only,0.9278035426330804,2.0,13.0,False
+BarkleyCanyon,10 % killer whale,40,top + random,+ other deployments,0.9482666001236288,2.0,13.0,False
+BarkleyCanyon,10 % killer whale,40,uncertain,local only,0.8654682211218427,2.0,3.0,False
+BarkleyCanyon,10 % killer whale,40,diverse,local only,0.9287867904065509,2.0,6.0,False
+BarkleyCanyon,10 % killer whale,40,diverse,+ other deployments,0.9685695782778634,2.0,6.0,False
+BarkleyCanyon,10 % killer whale,100,random,local only,0.9335757758809787,2.0,6.0,False
+BarkleyCanyon,10 % killer whale,100,random,+ other deployments,0.9768508890305778,2.0,6.0,False
+BarkleyCanyon,10 % killer whale,100,top,local only,0.9436774462230924,2.0,19.0,False
+BarkleyCanyon,10 % killer whale,100,top + random,local only,0.938648541662276,2.0,17.0,False
+BarkleyCanyon,10 % killer whale,100,top + random,+ other deployments,0.9715542120699715,2.0,17.0,False
+BarkleyCanyon,10 % killer whale,100,uncertain,local only,0.8612140220849268,2.0,3.0,False
+BarkleyCanyon,10 % killer whale,100,diverse,local only,0.9427144783675491,2.0,13.0,False
+BarkleyCanyon,10 % killer whale,100,diverse,+ other deployments,0.9730559065454942,2.0,13.0,False
+BarkleyCanyon,10 % killer whale,10,random,local only,0.9399435138285017,3.0,3.0,False
+BarkleyCanyon,10 % killer whale,10,random,+ other deployments,0.9610064815785645,3.0,3.0,False
+BarkleyCanyon,10 % killer whale,10,top,local only,0.8454660863284855,3.0,7.0,False
+BarkleyCanyon,10 % killer whale,10,top + random,local only,0.9523019971060347,3.0,6.0,False
+BarkleyCanyon,10 % killer whale,10,top + random,+ other deployments,0.949523666271536,3.0,6.0,False
+BarkleyCanyon,10 % killer whale,10,uncertain,local only,0.746860229918082,3.0,0.0,True
+BarkleyCanyon,10 % killer whale,10,diverse,local only,0.9233610644722506,3.0,2.0,False
+BarkleyCanyon,10 % killer whale,10,diverse,+ other deployments,0.9453242859648483,3.0,2.0,False
+BarkleyCanyon,10 % killer whale,20,random,local only,0.9131904511996279,3.0,1.0,False
+BarkleyCanyon,10 % killer whale,20,random,+ other deployments,0.9489336795237611,3.0,1.0,False
+BarkleyCanyon,10 % killer whale,20,top,local only,0.9154620769909463,3.0,12.0,False
+BarkleyCanyon,10 % killer whale,20,top + random,local only,0.9014327937656322,3.0,8.0,False
+BarkleyCanyon,10 % killer whale,20,top + random,+ other deployments,0.9245449290742087,3.0,8.0,False
+BarkleyCanyon,10 % killer whale,20,uncertain,local only,0.746860229918082,3.0,0.0,True
+BarkleyCanyon,10 % killer whale,20,diverse,local only,0.9240231442610697,3.0,2.0,False
+BarkleyCanyon,10 % killer whale,20,diverse,+ other deployments,0.9555260097735215,3.0,2.0,False
+BarkleyCanyon,10 % killer whale,40,random,local only,0.9172735258322244,3.0,3.0,False
+BarkleyCanyon,10 % killer whale,40,random,+ other deployments,0.9612351369545178,3.0,3.0,False
+BarkleyCanyon,10 % killer whale,40,top,local only,0.9119089076029929,3.0,17.0,False
+BarkleyCanyon,10 % killer whale,40,top + random,local only,0.9262046327368085,3.0,15.0,False
+BarkleyCanyon,10 % killer whale,40,top + random,+ other deployments,0.9489688410809294,3.0,15.0,False
+BarkleyCanyon,10 % killer whale,40,uncertain,local only,0.746860229918082,3.0,0.0,True
+BarkleyCanyon,10 % killer whale,40,diverse,local only,0.937205982482513,3.0,6.0,False
+BarkleyCanyon,10 % killer whale,40,diverse,+ other deployments,0.9727491717713738,3.0,6.0,False
+BarkleyCanyon,10 % killer whale,100,random,local only,0.9260852038939004,3.0,8.0,False
+BarkleyCanyon,10 % killer whale,100,random,+ other deployments,0.9725978685451142,3.0,8.0,False
+BarkleyCanyon,10 % killer whale,100,top,local only,0.9394812571648148,3.0,20.0,False
+BarkleyCanyon,10 % killer whale,100,top + random,local only,0.9371545556150296,3.0,20.0,False
+BarkleyCanyon,10 % killer whale,100,top + random,+ other deployments,0.9700584000341137,3.0,20.0,False
+BarkleyCanyon,10 % killer whale,100,uncertain,local only,0.9296641851705896,3.0,1.0,False
+BarkleyCanyon,10 % killer whale,100,diverse,local only,0.9344229085344922,3.0,14.0,False
+BarkleyCanyon,10 % killer whale,100,diverse,+ other deployments,0.9725086479197194,3.0,14.0,False
+BarkleyCanyon,10 % killer whale,10,random,local only,0.9318178069943748,4.0,1.0,False
+BarkleyCanyon,10 % killer whale,10,random,+ other deployments,0.9412050553139919,4.0,1.0,False
+BarkleyCanyon,10 % killer whale,10,top,local only,0.746860229918082,4.0,10.0,True
+BarkleyCanyon,10 % killer whale,10,top + random,local only,0.9379705355132304,4.0,7.0,False
+BarkleyCanyon,10 % killer whale,10,top + random,+ other deployments,0.9242320651166436,4.0,7.0,False
+BarkleyCanyon,10 % killer whale,10,uncertain,local only,0.746860229918082,4.0,0.0,True
+BarkleyCanyon,10 % killer whale,10,diverse,local only,0.9360919518173287,4.0,2.0,False
+BarkleyCanyon,10 % killer whale,10,diverse,+ other deployments,0.9534498066987194,4.0,2.0,False
+BarkleyCanyon,10 % killer whale,20,random,local only,0.9090251058864927,4.0,1.0,False
+BarkleyCanyon,10 % killer whale,20,random,+ other deployments,0.9433100608207312,4.0,1.0,False
+BarkleyCanyon,10 % killer whale,20,top,local only,0.9083938028907852,4.0,13.0,False
+BarkleyCanyon,10 % killer whale,20,top + random,local only,0.9250961650469951,4.0,10.0,False
+BarkleyCanyon,10 % killer whale,20,top + random,+ other deployments,0.9380622812578062,4.0,10.0,False
+BarkleyCanyon,10 % killer whale,20,uncertain,local only,0.746860229918082,4.0,0.0,True
+BarkleyCanyon,10 % killer whale,20,diverse,local only,0.9351688318903911,4.0,3.0,False
+BarkleyCanyon,10 % killer whale,20,diverse,+ other deployments,0.9598743514048241,4.0,3.0,False
+BarkleyCanyon,10 % killer whale,40,random,local only,0.9371659367490595,4.0,7.0,False
+BarkleyCanyon,10 % killer whale,40,random,+ other deployments,0.9681296006541225,4.0,7.0,False
+BarkleyCanyon,10 % killer whale,40,top,local only,0.9170327034037379,4.0,18.0,False
+BarkleyCanyon,10 % killer whale,40,top + random,local only,0.9288137018750295,4.0,14.0,False
+BarkleyCanyon,10 % killer whale,40,top + random,+ other deployments,0.9515204749494075,4.0,14.0,False
+BarkleyCanyon,10 % killer whale,40,uncertain,local only,0.746860229918082,4.0,0.0,True
+BarkleyCanyon,10 % killer whale,40,diverse,local only,0.9278982771078352,4.0,5.0,False
+BarkleyCanyon,10 % killer whale,40,diverse,+ other deployments,0.9666547878149656,4.0,5.0,False
+BarkleyCanyon,10 % killer whale,100,random,local only,0.9291744321444579,4.0,9.0,False
+BarkleyCanyon,10 % killer whale,100,random,+ other deployments,0.9682721933369016,4.0,9.0,False
+BarkleyCanyon,10 % killer whale,100,top,local only,0.9414525427087722,4.0,20.0,False
+BarkleyCanyon,10 % killer whale,100,top + random,local only,0.9380599407082066,4.0,19.0,False
+BarkleyCanyon,10 % killer whale,100,top + random,+ other deployments,0.9726784183102357,4.0,19.0,False
+BarkleyCanyon,10 % killer whale,100,uncertain,local only,0.9296641851705896,4.0,1.0,False
+BarkleyCanyon,10 % killer whale,100,diverse,local only,0.943242725294461,4.0,13.0,False
+BarkleyCanyon,10 % killer whale,100,diverse,+ other deployments,0.9777669815859015,4.0,13.0,False
+Cpe_Elz,-,0,no labels (other deployments),-,0.8631389726616666,,,
+Cpe_Elz,half killer whale,10,random,local only,0.9291627302445676,0.0,7.0,False
+Cpe_Elz,half killer whale,10,random,+ other deployments,0.9279570740358625,0.0,7.0,False
+Cpe_Elz,half killer whale,10,top,local only,0.8853733931851198,0.0,9.0,False
+Cpe_Elz,half killer whale,10,top + random,local only,0.9157312546312755,0.0,6.0,False
+Cpe_Elz,half killer whale,10,top + random,+ other deployments,0.9030475920698318,0.0,6.0,False
+Cpe_Elz,half killer whale,10,uncertain,local only,0.7696282248964598,0.0,6.0,False
+Cpe_Elz,half killer whale,10,diverse,local only,0.9247965581494539,0.0,4.0,False
+Cpe_Elz,half killer whale,10,diverse,+ other deployments,0.9229871992040918,0.0,4.0,False
+Cpe_Elz,half killer whale,20,random,local only,0.9025585224684554,0.0,9.0,False
+Cpe_Elz,half killer whale,20,random,+ other deployments,0.886530638303945,0.0,9.0,False
+Cpe_Elz,half killer whale,20,top,local only,0.8689063393780565,0.0,18.0,False
+Cpe_Elz,half killer whale,20,top + random,local only,0.8997815948223813,0.0,14.0,False
+Cpe_Elz,half killer whale,20,top + random,+ other deployments,0.8921662904049164,0.0,14.0,False
+Cpe_Elz,half killer whale,20,uncertain,local only,0.7684614022053762,0.0,10.0,False
+Cpe_Elz,half killer whale,20,diverse,local only,0.936611842736776,0.0,11.0,False
+Cpe_Elz,half killer whale,20,diverse,+ other deployments,0.9331727894247219,0.0,11.0,False
+Cpe_Elz,half killer whale,40,random,local only,0.9293616887458076,0.0,24.0,False
+Cpe_Elz,half killer whale,40,random,+ other deployments,0.922884555810846,0.0,24.0,False
+Cpe_Elz,half killer whale,40,top,local only,0.8929029160906732,0.0,37.0,False
+Cpe_Elz,half killer whale,40,top + random,local only,0.9306242082345817,0.0,24.0,False
+Cpe_Elz,half killer whale,40,top + random,+ other deployments,0.9164747429089659,0.0,24.0,False
+Cpe_Elz,half killer whale,40,uncertain,local only,0.8392736243781598,0.0,17.0,False
+Cpe_Elz,half killer whale,40,diverse,local only,0.9518566063938748,0.0,20.0,False
+Cpe_Elz,half killer whale,40,diverse,+ other deployments,0.9464434558011063,0.0,20.0,False
+Cpe_Elz,half killer whale,100,random,local only,0.9278273834568447,0.0,56.0,False
+Cpe_Elz,half killer whale,100,random,+ other deployments,0.9264898556278289,0.0,56.0,False
+Cpe_Elz,half killer whale,100,top,local only,0.8226988686393234,0.0,93.0,False
+Cpe_Elz,half killer whale,100,top + random,local only,0.9035610642415525,0.0,71.0,False
+Cpe_Elz,half killer whale,100,top + random,+ other deployments,0.8898009000782621,0.0,71.0,False
+Cpe_Elz,half killer whale,100,uncertain,local only,0.9213025140100322,0.0,43.0,False
+Cpe_Elz,half killer whale,100,diverse,local only,0.9381195900897255,0.0,64.0,False
+Cpe_Elz,half killer whale,100,diverse,+ other deployments,0.9334392503652393,0.0,64.0,False
+Cpe_Elz,half killer whale,10,random,local only,0.862919881250964,1.0,5.0,False
+Cpe_Elz,half killer whale,10,random,+ other deployments,0.8609869830248127,1.0,5.0,False
+Cpe_Elz,half killer whale,10,top + random,local only,0.9131400994140393,1.0,6.0,False
+Cpe_Elz,half killer whale,10,top + random,+ other deployments,0.8989633961062417,1.0,6.0,False
+Cpe_Elz,half killer whale,10,diverse,local only,0.9259260134483079,1.0,4.0,False
+Cpe_Elz,half killer whale,10,diverse,+ other deployments,0.9277519768249262,1.0,4.0,False
+Cpe_Elz,half killer whale,20,random,local only,0.9477524537048857,1.0,12.0,False
+Cpe_Elz,half killer whale,20,random,+ other deployments,0.938559307790686,1.0,12.0,False
+Cpe_Elz,half killer whale,20,top + random,local only,0.9186872870371684,1.0,14.0,False
+Cpe_Elz,half killer whale,20,top + random,+ other deployments,0.91394100993132,1.0,14.0,False
+Cpe_Elz,half killer whale,20,diverse,local only,0.9335316079257651,1.0,9.0,False
+Cpe_Elz,half killer whale,20,diverse,+ other deployments,0.9387762986295636,1.0,9.0,False
+Cpe_Elz,half killer whale,40,random,local only,0.955424073943016,1.0,25.0,False
+Cpe_Elz,half killer whale,40,random,+ other deployments,0.9487611216852914,1.0,25.0,False
+Cpe_Elz,half killer whale,40,top + random,local only,0.926181747867048,1.0,29.0,False
+Cpe_Elz,half killer whale,40,top + random,+ other deployments,0.9191622289717725,1.0,29.0,False
+Cpe_Elz,half killer whale,40,diverse,local only,0.9515070364845613,1.0,24.0,False
+Cpe_Elz,half killer whale,40,diverse,+ other deployments,0.9449119348824745,1.0,24.0,False
+Cpe_Elz,half killer whale,100,random,local only,0.9395415626455725,1.0,42.0,False
+Cpe_Elz,half killer whale,100,random,+ other deployments,0.9302662628567845,1.0,42.0,False
+Cpe_Elz,half killer whale,100,top + random,local only,0.9428636408490223,1.0,66.0,False
+Cpe_Elz,half killer whale,100,top + random,+ other deployments,0.9306256175411729,1.0,66.0,False
+Cpe_Elz,half killer whale,100,diverse,local only,0.9569609666979393,1.0,62.0,False
+Cpe_Elz,half killer whale,100,diverse,+ other deployments,0.9513042185110127,1.0,62.0,False
+Cpe_Elz,half killer whale,10,random,local only,0.9030602862182906,2.0,5.0,False
+Cpe_Elz,half killer whale,10,random,+ other deployments,0.9006840396767644,2.0,5.0,False
+Cpe_Elz,half killer whale,10,top + random,local only,0.8602446376707528,2.0,8.0,False
+Cpe_Elz,half killer whale,10,top + random,+ other deployments,0.8741668599955066,2.0,8.0,False
+Cpe_Elz,half killer whale,10,diverse,local only,0.9109637328883567,2.0,4.0,False
+Cpe_Elz,half killer whale,10,diverse,+ other deployments,0.9094227464343889,2.0,4.0,False
+Cpe_Elz,half killer whale,20,random,local only,0.9197756096116639,2.0,9.0,False
+Cpe_Elz,half killer whale,20,random,+ other deployments,0.9123798877518656,2.0,9.0,False
+Cpe_Elz,half killer whale,20,top + random,local only,0.9257696437802835,2.0,12.0,False
+Cpe_Elz,half killer whale,20,top + random,+ other deployments,0.912768907337089,2.0,12.0,False
+Cpe_Elz,half killer whale,20,diverse,local only,0.9399455508617446,2.0,11.0,False
+Cpe_Elz,half killer whale,20,diverse,+ other deployments,0.9362610441719099,2.0,11.0,False
+Cpe_Elz,half killer whale,40,random,local only,0.9326705965895397,2.0,18.0,False
+Cpe_Elz,half killer whale,40,random,+ other deployments,0.9237423651029307,2.0,18.0,False
+Cpe_Elz,half killer whale,40,top + random,local only,0.8840362692403816,2.0,31.0,False
+Cpe_Elz,half killer whale,40,top + random,+ other deployments,0.8878105281748951,2.0,31.0,False
+Cpe_Elz,half killer whale,40,diverse,local only,0.942390535664814,2.0,25.0,False
+Cpe_Elz,half killer whale,40,diverse,+ other deployments,0.94086862016498,2.0,25.0,False
+Cpe_Elz,half killer whale,100,random,local only,0.9091686299344907,2.0,57.0,False
+Cpe_Elz,half killer whale,100,random,+ other deployments,0.9008483973302891,2.0,57.0,False
+Cpe_Elz,half killer whale,100,top + random,local only,0.9195590792910632,2.0,69.0,False
+Cpe_Elz,half killer whale,100,top + random,+ other deployments,0.9080616846364507,2.0,69.0,False
+Cpe_Elz,half killer whale,100,diverse,local only,0.9516252104271279,2.0,63.0,False
+Cpe_Elz,half killer whale,100,diverse,+ other deployments,0.9460688995598612,2.0,63.0,False
+Cpe_Elz,half killer whale,10,random,local only,0.9307048619330828,3.0,4.0,False
+Cpe_Elz,half killer whale,10,random,+ other deployments,0.9196331976190641,3.0,4.0,False
+Cpe_Elz,half killer whale,10,top + random,local only,0.8427277946284002,3.0,7.0,False
+Cpe_Elz,half killer whale,10,top + random,+ other deployments,0.8710253840412026,3.0,7.0,False
+Cpe_Elz,half killer whale,10,diverse,local only,0.9318597460906092,3.0,4.0,False
+Cpe_Elz,half killer whale,10,diverse,+ other deployments,0.9308042444634813,3.0,4.0,False
+Cpe_Elz,half killer whale,20,random,local only,0.9511536776486142,3.0,11.0,False
+Cpe_Elz,half killer whale,20,random,+ other deployments,0.9407890348469211,3.0,11.0,False
+Cpe_Elz,half killer whale,20,top + random,local only,0.8934403739074708,3.0,14.0,False
+Cpe_Elz,half killer whale,20,top + random,+ other deployments,0.8958394021529633,3.0,14.0,False
+Cpe_Elz,half killer whale,20,diverse,local only,0.9372426213275803,3.0,11.0,False
+Cpe_Elz,half killer whale,20,diverse,+ other deployments,0.9355341420289928,3.0,11.0,False
+Cpe_Elz,half killer whale,40,random,local only,0.9213312236939492,3.0,19.0,False
+Cpe_Elz,half killer whale,40,random,+ other deployments,0.9144473739220763,3.0,19.0,False
+Cpe_Elz,half killer whale,40,top + random,local only,0.9190214861035892,3.0,26.0,False
+Cpe_Elz,half killer whale,40,top + random,+ other deployments,0.9042527578688557,3.0,26.0,False
+Cpe_Elz,half killer whale,40,diverse,local only,0.9494647114287155,3.0,21.0,False
+Cpe_Elz,half killer whale,40,diverse,+ other deployments,0.944205906994186,3.0,21.0,False
+Cpe_Elz,half killer whale,100,random,local only,0.9297956296916883,3.0,46.0,False
+Cpe_Elz,half killer whale,100,random,+ other deployments,0.9222651563293445,3.0,46.0,False
+Cpe_Elz,half killer whale,100,top + random,local only,0.9379597176675535,3.0,73.0,False
+Cpe_Elz,half killer whale,100,top + random,+ other deployments,0.9318786345477859,3.0,73.0,False
+Cpe_Elz,half killer whale,100,diverse,local only,0.9443127504191892,3.0,58.0,False
+Cpe_Elz,half killer whale,100,diverse,+ other deployments,0.9386046945176931,3.0,58.0,False
+Cpe_Elz,half killer whale,10,random,local only,0.8022985344778395,4.0,7.0,False
+Cpe_Elz,half killer whale,10,random,+ other deployments,0.8448610830492886,4.0,7.0,False
+Cpe_Elz,half killer whale,10,top + random,local only,0.8906732055892599,4.0,8.0,False
+Cpe_Elz,half killer whale,10,top + random,+ other deployments,0.9011511175384083,4.0,8.0,False
+Cpe_Elz,half killer whale,10,diverse,local only,0.9303302103310328,4.0,4.0,False
+Cpe_Elz,half killer whale,10,diverse,+ other deployments,0.9310188677810713,4.0,4.0,False
+Cpe_Elz,half killer whale,20,random,local only,0.927206786393699,4.0,6.0,False
+Cpe_Elz,half killer whale,20,random,+ other deployments,0.9047243168065555,4.0,6.0,False
+Cpe_Elz,half killer whale,20,top + random,local only,0.9161646328412326,4.0,14.0,False
+Cpe_Elz,half killer whale,20,top + random,+ other deployments,0.9080360032338619,4.0,14.0,False
+Cpe_Elz,half killer whale,20,diverse,local only,0.9348587411289992,4.0,11.0,False
+Cpe_Elz,half killer whale,20,diverse,+ other deployments,0.9363289103949628,4.0,11.0,False
+Cpe_Elz,half killer whale,40,random,local only,0.9343648234542601,4.0,17.0,False
+Cpe_Elz,half killer whale,40,random,+ other deployments,0.9225760797601615,4.0,17.0,False
+Cpe_Elz,half killer whale,40,top + random,local only,0.9091706336912433,4.0,30.0,False
+Cpe_Elz,half killer whale,40,top + random,+ other deployments,0.9062387446673316,4.0,30.0,False
+Cpe_Elz,half killer whale,40,diverse,local only,0.9428612086691851,4.0,25.0,False
+Cpe_Elz,half killer whale,40,diverse,+ other deployments,0.9350080623869196,4.0,25.0,False
+Cpe_Elz,half killer whale,100,random,local only,0.9201407853885079,4.0,52.0,False
+Cpe_Elz,half killer whale,100,random,+ other deployments,0.9063986244240028,4.0,52.0,False
+Cpe_Elz,half killer whale,100,top + random,local only,0.9436754602388925,4.0,67.0,False
+Cpe_Elz,half killer whale,100,top + random,+ other deployments,0.9289490643803271,4.0,67.0,False
+Cpe_Elz,half killer whale,100,diverse,local only,0.9347263842925321,4.0,64.0,False
+Cpe_Elz,half killer whale,100,diverse,+ other deployments,0.9287564304367666,4.0,64.0,False
+Cpe_Elz,10 % killer whale,10,random,local only,0.8237616158303807,0.0,2.0,False
+Cpe_Elz,10 % killer whale,10,random,+ other deployments,0.7966308513542762,0.0,2.0,False
+Cpe_Elz,10 % killer whale,10,top,local only,0.8820030640765342,0.0,6.0,False
+Cpe_Elz,10 % killer whale,10,top + random,local only,0.9231582011392903,0.0,4.0,False
+Cpe_Elz,10 % killer whale,10,top + random,+ other deployments,0.8913688351984236,0.0,4.0,False
+Cpe_Elz,10 % killer whale,10,uncertain,local only,0.8631389726616666,0.0,0.0,True
+Cpe_Elz,10 % killer whale,10,diverse,local only,0.8762931657526688,0.0,1.0,False
+Cpe_Elz,10 % killer whale,10,diverse,+ other deployments,0.8047279990413216,0.0,1.0,False
+Cpe_Elz,10 % killer whale,20,random,local only,0.918377012398473,0.0,4.0,False
+Cpe_Elz,10 % killer whale,20,random,+ other deployments,0.9044093285068261,0.0,4.0,False
+Cpe_Elz,10 % killer whale,20,top,local only,0.8872452804935123,0.0,10.0,False
+Cpe_Elz,10 % killer whale,20,top + random,local only,0.9338057295197064,0.0,6.0,False
+Cpe_Elz,10 % killer whale,20,top + random,+ other deployments,0.8821270337394067,0.0,6.0,False
+Cpe_Elz,10 % killer whale,20,uncertain,local only,0.900935250459437,0.0,2.0,False
+Cpe_Elz,10 % killer whale,20,diverse,local only,0.9300429642233955,0.0,3.0,False
+Cpe_Elz,10 % killer whale,20,diverse,+ other deployments,0.9019305836644538,0.0,3.0,False
+Cpe_Elz,10 % killer whale,40,random,local only,0.9395614924780146,0.0,4.0,False
+Cpe_Elz,10 % killer whale,40,random,+ other deployments,0.9070441740664197,0.0,4.0,False
+Cpe_Elz,10 % killer whale,40,top,local only,0.8546465359232913,0.0,17.0,False
+Cpe_Elz,10 % killer whale,40,top + random,local only,0.9237632945636656,0.0,11.0,False
+Cpe_Elz,10 % killer whale,40,top + random,+ other deployments,0.8785059998127883,0.0,11.0,False
+Cpe_Elz,10 % killer whale,40,uncertain,local only,0.9034020965078453,0.0,2.0,False
+Cpe_Elz,10 % killer whale,40,diverse,local only,0.9441186107054035,0.0,6.0,False
+Cpe_Elz,10 % killer whale,40,diverse,+ other deployments,0.8881896269308995,0.0,6.0,False
+Cpe_Elz,10 % killer whale,100,random,local only,0.9318813629916417,0.0,9.0,False
+Cpe_Elz,10 % killer whale,100,random,+ other deployments,0.8657798590435415,0.0,9.0,False
+Cpe_Elz,10 % killer whale,100,top,local only,0.9200822190641429,0.0,42.0,False
+Cpe_Elz,10 % killer whale,100,top + random,local only,0.9326357192255691,0.0,28.0,False
+Cpe_Elz,10 % killer whale,100,top + random,+ other deployments,0.8840211721094777,0.0,28.0,False
+Cpe_Elz,10 % killer whale,100,uncertain,local only,0.9159892168686661,0.0,5.0,False
+Cpe_Elz,10 % killer whale,100,diverse,local only,0.9361414080292956,0.0,24.0,False
+Cpe_Elz,10 % killer whale,100,diverse,+ other deployments,0.8867045673137375,0.0,24.0,False
+Cpe_Elz,10 % killer whale,10,random,local only,0.9283187441717667,1.0,2.0,False
+Cpe_Elz,10 % killer whale,10,random,+ other deployments,0.9006808726972039,1.0,2.0,False
+Cpe_Elz,10 % killer whale,10,top,local only,0.8092876567070528,1.0,5.0,False
+Cpe_Elz,10 % killer whale,10,top + random,local only,0.9272769877984118,1.0,2.0,False
+Cpe_Elz,10 % killer whale,10,top + random,+ other deployments,0.8901254181319845,1.0,2.0,False
+Cpe_Elz,10 % killer whale,10,uncertain,local only,0.43400279018385945,1.0,1.0,False
+Cpe_Elz,10 % killer whale,10,diverse,local only,0.9226243455312175,1.0,1.0,False
+Cpe_Elz,10 % killer whale,10,diverse,+ other deployments,0.8707098223021645,1.0,1.0,False
+Cpe_Elz,10 % killer whale,20,random,local only,0.9221321397240101,1.0,2.0,False
+Cpe_Elz,10 % killer whale,20,random,+ other deployments,0.9060320150393221,1.0,2.0,False
+Cpe_Elz,10 % killer whale,20,top,local only,0.8294600914542538,1.0,10.0,False
+Cpe_Elz,10 % killer whale,20,top + random,local only,0.8635748031954062,1.0,6.0,False
+Cpe_Elz,10 % killer whale,20,top + random,+ other deployments,0.7918092858821035,1.0,6.0,False
+Cpe_Elz,10 % killer whale,20,uncertain,local only,0.5586768368928963,1.0,2.0,False
+Cpe_Elz,10 % killer whale,20,diverse,local only,0.9301343450418484,1.0,3.0,False
+Cpe_Elz,10 % killer whale,20,diverse,+ other deployments,0.8655799106769612,1.0,3.0,False
+Cpe_Elz,10 % killer whale,40,random,local only,0.9282788985138706,1.0,3.0,False
+Cpe_Elz,10 % killer whale,40,random,+ other deployments,0.8805641946274109,1.0,3.0,False
+Cpe_Elz,10 % killer whale,40,top,local only,0.8513740506044407,1.0,18.0,False
+Cpe_Elz,10 % killer whale,40,top + random,local only,0.8876838687771337,1.0,11.0,False
+Cpe_Elz,10 % killer whale,40,top + random,+ other deployments,0.8102670860477216,1.0,11.0,False
+Cpe_Elz,10 % killer whale,40,uncertain,local only,0.8047652002171871,1.0,3.0,False
+Cpe_Elz,10 % killer whale,40,diverse,local only,0.920241248762544,1.0,10.0,False
+Cpe_Elz,10 % killer whale,40,diverse,+ other deployments,0.8785350388109936,1.0,10.0,False
+Cpe_Elz,10 % killer whale,100,random,local only,0.9067114256665666,1.0,9.0,False
+Cpe_Elz,10 % killer whale,100,random,+ other deployments,0.8372060595959219,1.0,9.0,False
+Cpe_Elz,10 % killer whale,100,top,local only,0.9099970837950778,1.0,41.0,False
+Cpe_Elz,10 % killer whale,100,top + random,local only,0.9169145605826221,1.0,26.0,False
+Cpe_Elz,10 % killer whale,100,top + random,+ other deployments,0.852832943273399,1.0,26.0,False
+Cpe_Elz,10 % killer whale,100,uncertain,local only,0.9189281863836861,1.0,6.0,False
+Cpe_Elz,10 % killer whale,100,diverse,local only,0.9290998405463546,1.0,27.0,False
+Cpe_Elz,10 % killer whale,100,diverse,+ other deployments,0.8855657393500271,1.0,27.0,False
+Cpe_Elz,10 % killer whale,10,random,local only,0.9057730292717907,2.0,2.0,False
+Cpe_Elz,10 % killer whale,10,random,+ other deployments,0.8790769424555972,2.0,2.0,False
+Cpe_Elz,10 % killer whale,10,top,local only,0.8254323089843116,2.0,6.0,False
+Cpe_Elz,10 % killer whale,10,top + random,local only,0.9163213623983745,2.0,3.0,False
+Cpe_Elz,10 % killer whale,10,top + random,+ other deployments,0.8922463724932685,2.0,3.0,False
+Cpe_Elz,10 % killer whale,10,uncertain,local only,0.8531511503281237,2.0,1.0,False
+Cpe_Elz,10 % killer whale,10,diverse,local only,0.8631389726616666,2.0,0.0,True
+Cpe_Elz,10 % killer whale,10,diverse,+ other deployments,0.6845571787741641,2.0,0.0,False
+Cpe_Elz,10 % killer whale,20,random,local only,0.8138735363378373,2.0,1.0,False
+Cpe_Elz,10 % killer whale,20,random,+ other deployments,0.8554670245529787,2.0,1.0,False
+Cpe_Elz,10 % killer whale,20,top,local only,0.7457240922076684,2.0,14.0,False
+Cpe_Elz,10 % killer whale,20,top + random,local only,0.9141687858046192,2.0,9.0,False
+Cpe_Elz,10 % killer whale,20,top + random,+ other deployments,0.8831488420744316,2.0,9.0,False
+Cpe_Elz,10 % killer whale,20,uncertain,local only,0.8955469204087253,2.0,1.0,False
+Cpe_Elz,10 % killer whale,20,diverse,local only,0.9319009869201613,2.0,3.0,False
+Cpe_Elz,10 % killer whale,20,diverse,+ other deployments,0.8776662735045231,2.0,3.0,False
+Cpe_Elz,10 % killer whale,40,random,local only,0.9258828946025351,2.0,2.0,False
+Cpe_Elz,10 % killer whale,40,random,+ other deployments,0.7711069699973367,2.0,2.0,False
+Cpe_Elz,10 % killer whale,40,top,local only,0.8869967235220126,2.0,19.0,False
+Cpe_Elz,10 % killer whale,40,top + random,local only,0.8979514927613768,2.0,16.0,False
+Cpe_Elz,10 % killer whale,40,top + random,+ other deployments,0.8364752025037472,2.0,16.0,False
+Cpe_Elz,10 % killer whale,40,uncertain,local only,0.9320487640211561,2.0,3.0,False
+Cpe_Elz,10 % killer whale,40,diverse,local only,0.9198364196907348,2.0,9.0,False
+Cpe_Elz,10 % killer whale,40,diverse,+ other deployments,0.8785754685145521,2.0,9.0,False
+Cpe_Elz,10 % killer whale,100,random,local only,0.9324039706967946,2.0,4.0,False
+Cpe_Elz,10 % killer whale,100,random,+ other deployments,0.8457713388571224,2.0,4.0,False
+Cpe_Elz,10 % killer whale,100,top,local only,0.921693515844395,2.0,41.0,False
+Cpe_Elz,10 % killer whale,100,top + random,local only,0.9348721987509601,2.0,24.0,False
+Cpe_Elz,10 % killer whale,100,top + random,+ other deployments,0.8732067759677533,2.0,24.0,False
+Cpe_Elz,10 % killer whale,100,uncertain,local only,0.9364733734785308,2.0,9.0,False
+Cpe_Elz,10 % killer whale,100,diverse,local only,0.9319967003014412,2.0,27.0,False
+Cpe_Elz,10 % killer whale,100,diverse,+ other deployments,0.8918063666412454,2.0,27.0,False
+Cpe_Elz,10 % killer whale,10,random,local only,0.8367938685389873,3.0,2.0,False
+Cpe_Elz,10 % killer whale,10,random,+ other deployments,0.8816703399665116,3.0,2.0,False
+Cpe_Elz,10 % killer whale,10,top,local only,0.8523783363660868,3.0,6.0,False
+Cpe_Elz,10 % killer whale,10,top + random,local only,0.9336090195546666,3.0,4.0,False
+Cpe_Elz,10 % killer whale,10,top + random,+ other deployments,0.915963967504933,3.0,4.0,False
+Cpe_Elz,10 % killer whale,10,uncertain,local only,0.828871907455271,3.0,2.0,False
+Cpe_Elz,10 % killer whale,10,diverse,local only,0.8631389726616666,3.0,0.0,True
+Cpe_Elz,10 % killer whale,10,diverse,+ other deployments,0.7717248193499116,3.0,0.0,False
+Cpe_Elz,10 % killer whale,20,random,local only,0.8631389726616666,3.0,0.0,True
+Cpe_Elz,10 % killer whale,20,random,+ other deployments,0.8454421644702561,3.0,0.0,False
+Cpe_Elz,10 % killer whale,20,top,local only,0.8537051541998109,3.0,11.0,False
+Cpe_Elz,10 % killer whale,20,top + random,local only,0.9166161545925811,3.0,6.0,False
+Cpe_Elz,10 % killer whale,20,top + random,+ other deployments,0.846648100974689,3.0,6.0,False
+Cpe_Elz,10 % killer whale,20,uncertain,local only,0.8399059423641748,3.0,3.0,False
+Cpe_Elz,10 % killer whale,20,diverse,local only,0.9217456275997863,3.0,2.0,False
+Cpe_Elz,10 % killer whale,20,diverse,+ other deployments,0.9057238403134646,3.0,2.0,False
+Cpe_Elz,10 % killer whale,40,random,local only,0.9476175025737441,3.0,2.0,False
+Cpe_Elz,10 % killer whale,40,random,+ other deployments,0.8440568643914411,3.0,2.0,False
+Cpe_Elz,10 % killer whale,40,top,local only,0.8969611814523236,3.0,18.0,False
+Cpe_Elz,10 % killer whale,40,top + random,local only,0.9133849372708138,3.0,12.0,False
+Cpe_Elz,10 % killer whale,40,top + random,+ other deployments,0.8534802507004764,3.0,12.0,False
+Cpe_Elz,10 % killer whale,40,uncertain,local only,0.8504809858120981,3.0,3.0,False
+Cpe_Elz,10 % killer whale,40,diverse,local only,0.9453952745489034,3.0,10.0,False
+Cpe_Elz,10 % killer whale,40,diverse,+ other deployments,0.9181739153228046,3.0,10.0,False
+Cpe_Elz,10 % killer whale,100,random,local only,0.9100223804149288,3.0,10.0,False
+Cpe_Elz,10 % killer whale,100,random,+ other deployments,0.8766457335829256,3.0,10.0,False
+Cpe_Elz,10 % killer whale,100,top,local only,0.8863717026428464,3.0,41.0,False
+Cpe_Elz,10 % killer whale,100,top + random,local only,0.9207096873264421,3.0,26.0,False
+Cpe_Elz,10 % killer whale,100,top + random,+ other deployments,0.8650160114506831,3.0,26.0,False
+Cpe_Elz,10 % killer whale,100,uncertain,local only,0.9234082055472841,3.0,10.0,False
+Cpe_Elz,10 % killer whale,100,diverse,local only,0.9118461403151699,3.0,28.0,False
+Cpe_Elz,10 % killer whale,100,diverse,+ other deployments,0.8595485467151118,3.0,28.0,False
+Cpe_Elz,10 % killer whale,10,random,local only,0.8631389726616666,4.0,0.0,True
+Cpe_Elz,10 % killer whale,10,random,+ other deployments,0.8243340129121686,4.0,0.0,False
+Cpe_Elz,10 % killer whale,10,top,local only,0.9007859455744825,4.0,7.0,False
+Cpe_Elz,10 % killer whale,10,top + random,local only,0.9301241762563638,4.0,3.0,False
+Cpe_Elz,10 % killer whale,10,top + random,+ other deployments,0.8990256177105633,4.0,3.0,False
+Cpe_Elz,10 % killer whale,10,uncertain,local only,0.8631389726616666,4.0,0.0,True
+Cpe_Elz,10 % killer whale,10,diverse,local only,0.9018395353081441,4.0,1.0,False
+Cpe_Elz,10 % killer whale,10,diverse,+ other deployments,0.8965675752375812,4.0,1.0,False
+Cpe_Elz,10 % killer whale,20,random,local only,0.9263135888119386,4.0,1.0,False
+Cpe_Elz,10 % killer whale,20,random,+ other deployments,0.8855884473641618,4.0,1.0,False
+Cpe_Elz,10 % killer whale,20,top,local only,0.8053215493168042,4.0,14.0,False
+Cpe_Elz,10 % killer whale,20,top + random,local only,0.9387836747764737,4.0,7.0,False
+Cpe_Elz,10 % killer whale,20,top + random,+ other deployments,0.9197444603088701,4.0,7.0,False
+Cpe_Elz,10 % killer whale,20,uncertain,local only,0.580162100767077,4.0,2.0,False
+Cpe_Elz,10 % killer whale,20,diverse,local only,0.9275544942883773,4.0,5.0,False
+Cpe_Elz,10 % killer whale,20,diverse,+ other deployments,0.8993420991678468,4.0,5.0,False
+Cpe_Elz,10 % killer whale,40,random,local only,0.9278212724956176,4.0,3.0,False
+Cpe_Elz,10 % killer whale,40,random,+ other deployments,0.85996025429457,4.0,3.0,False
+Cpe_Elz,10 % killer whale,40,top,local only,0.9162255893160723,4.0,20.0,False
+Cpe_Elz,10 % killer whale,40,top + random,local only,0.9359754418408923,4.0,15.0,False
+Cpe_Elz,10 % killer whale,40,top + random,+ other deployments,0.9013376399668397,4.0,15.0,False
+Cpe_Elz,10 % killer whale,40,uncertain,local only,0.8956125487543143,4.0,4.0,False
+Cpe_Elz,10 % killer whale,40,diverse,local only,0.9376445307509522,4.0,10.0,False
+Cpe_Elz,10 % killer whale,40,diverse,+ other deployments,0.9202117691194931,4.0,10.0,False
+Cpe_Elz,10 % killer whale,100,random,local only,0.916208699727275,4.0,7.0,False
+Cpe_Elz,10 % killer whale,100,random,+ other deployments,0.8552691653331632,4.0,7.0,False
+Cpe_Elz,10 % killer whale,100,top,local only,0.9100578445246564,4.0,40.0,False
+Cpe_Elz,10 % killer whale,100,top + random,local only,0.9427273542552725,4.0,27.0,False
+Cpe_Elz,10 % killer whale,100,top + random,+ other deployments,0.8870143590309354,4.0,27.0,False
+Cpe_Elz,10 % killer whale,100,uncertain,local only,0.9169593573079245,4.0,10.0,False
+Cpe_Elz,10 % killer whale,100,diverse,local only,0.9291735464114608,4.0,26.0,False
+Cpe_Elz,10 % killer whale,100,diverse,+ other deployments,0.8830695179211108,4.0,26.0,False
+LimeKiln,-,0,no labels (other deployments),-,0.9493946542858618,,,
+LimeKiln,half killer whale,10,random,local only,0.9508244197859838,0.0,3.0,False
+LimeKiln,half killer whale,10,random,+ other deployments,0.9670673191083723,0.0,3.0,False
+LimeKiln,half killer whale,10,top,local only,0.9493946542858618,0.0,10.0,True
+LimeKiln,half killer whale,10,top + random,local only,0.952770105299956,0.0,7.0,False
+LimeKiln,half killer whale,10,top + random,+ other deployments,0.9631161136220944,0.0,7.0,False
+LimeKiln,half killer whale,10,uncertain,local only,0.9493946542858618,0.0,10.0,True
+LimeKiln,half killer whale,10,diverse,local only,0.9676931008739706,0.0,7.0,False
+LimeKiln,half killer whale,10,diverse,+ other deployments,0.9698151917629891,0.0,7.0,False
+LimeKiln,half killer whale,20,random,local only,0.9665449527553852,0.0,8.0,False
+LimeKiln,half killer whale,20,random,+ other deployments,0.9670182872728523,0.0,8.0,False
+LimeKiln,half killer whale,20,top,local only,0.9493946542858618,0.0,20.0,True
+LimeKiln,half killer whale,20,top + random,local only,0.9721449788337619,0.0,14.0,False
+LimeKiln,half killer whale,20,top + random,+ other deployments,0.9686111388757099,0.0,14.0,False
+LimeKiln,half killer whale,20,uncertain,local only,0.9493946542858618,0.0,20.0,True
+LimeKiln,half killer whale,20,diverse,local only,0.9745232854294493,0.0,14.0,False
+LimeKiln,half killer whale,20,diverse,+ other deployments,0.9710773067308602,0.0,14.0,False
+LimeKiln,half killer whale,40,random,local only,0.9687380002826258,0.0,22.0,False
+LimeKiln,half killer whale,40,random,+ other deployments,0.967299042060484,0.0,22.0,False
+LimeKiln,half killer whale,40,top,local only,0.9493946542858618,0.0,40.0,True
+LimeKiln,half killer whale,40,top + random,local only,0.971205692916178,0.0,28.0,False
+LimeKiln,half killer whale,40,top + random,+ other deployments,0.967167300275442,0.0,28.0,False
+LimeKiln,half killer whale,40,uncertain,local only,0.858003388235008,0.0,38.0,False
+LimeKiln,half killer whale,40,diverse,local only,0.9721378285835637,0.0,32.0,False
+LimeKiln,half killer whale,40,diverse,+ other deployments,0.9678653847565319,0.0,32.0,False
+LimeKiln,half killer whale,100,random,local only,0.9642050383077516,0.0,47.0,False
+LimeKiln,half killer whale,100,random,+ other deployments,0.962014702869099,0.0,47.0,False
+LimeKiln,half killer whale,100,top,local only,0.9493946542858618,0.0,100.0,True
+LimeKiln,half killer whale,100,top + random,local only,0.9734202439390389,0.0,69.0,False
+LimeKiln,half killer whale,100,top + random,+ other deployments,0.9686191239574728,0.0,69.0,False
+LimeKiln,half killer whale,100,uncertain,local only,0.9606982338312781,0.0,84.0,False
+LimeKiln,half killer whale,100,diverse,local only,0.9699619013558888,0.0,76.0,False
+LimeKiln,half killer whale,100,diverse,+ other deployments,0.9675908021929891,0.0,76.0,False
+LimeKiln,half killer whale,10,random,local only,0.945000267049008,1.0,2.0,False
+LimeKiln,half killer whale,10,random,+ other deployments,0.957929020119973,1.0,2.0,False
+LimeKiln,half killer whale,10,top + random,local only,0.9631385588677598,1.0,6.0,False
+LimeKiln,half killer whale,10,top + random,+ other deployments,0.965117670087614,1.0,6.0,False
+LimeKiln,half killer whale,10,diverse,local only,0.9641846896657518,1.0,6.0,False
+LimeKiln,half killer whale,10,diverse,+ other deployments,0.9634976645267941,1.0,6.0,False
+LimeKiln,half killer whale,20,random,local only,0.9674239334710363,1.0,7.0,False
+LimeKiln,half killer whale,20,random,+ other deployments,0.9658798556943459,1.0,7.0,False
+LimeKiln,half killer whale,20,top + random,local only,0.9639903704020599,1.0,14.0,False
+LimeKiln,half killer whale,20,top + random,+ other deployments,0.9661686739090358,1.0,14.0,False
+LimeKiln,half killer whale,20,diverse,local only,0.9701852263970117,1.0,13.0,False
+LimeKiln,half killer whale,20,diverse,+ other deployments,0.9659238018869648,1.0,13.0,False
+LimeKiln,half killer whale,40,random,local only,0.9709107538480086,1.0,21.0,False
+LimeKiln,half killer whale,40,random,+ other deployments,0.9680916872782708,1.0,21.0,False
+LimeKiln,half killer whale,40,top + random,local only,0.9750695720736872,1.0,31.0,False
+LimeKiln,half killer whale,40,top + random,+ other deployments,0.9700043081376715,1.0,31.0,False
+LimeKiln,half killer whale,40,diverse,local only,0.9722446432476862,1.0,30.0,False
+LimeKiln,half killer whale,40,diverse,+ other deployments,0.9686306470835622,1.0,30.0,False
+LimeKiln,half killer whale,100,random,local only,0.966301340596505,1.0,53.0,False
+LimeKiln,half killer whale,100,random,+ other deployments,0.9651488341374668,1.0,53.0,False
+LimeKiln,half killer whale,100,top + random,local only,0.9693135777810827,1.0,69.0,False
+LimeKiln,half killer whale,100,top + random,+ other deployments,0.9681087011195055,1.0,69.0,False
+LimeKiln,half killer whale,100,diverse,local only,0.9717354826803831,1.0,76.0,False
+LimeKiln,half killer whale,100,diverse,+ other deployments,0.9677440750908334,1.0,76.0,False
+LimeKiln,half killer whale,10,random,local only,0.9611968535245121,2.0,5.0,False
+LimeKiln,half killer whale,10,random,+ other deployments,0.9671484017372878,2.0,5.0,False
+LimeKiln,half killer whale,10,top + random,local only,0.9699481651154054,2.0,8.0,False
+LimeKiln,half killer whale,10,top + random,+ other deployments,0.9689906037546754,2.0,8.0,False
+LimeKiln,half killer whale,10,diverse,local only,0.9712111629780418,2.0,6.0,False
+LimeKiln,half killer whale,10,diverse,+ other deployments,0.9673641828243195,2.0,6.0,False
+LimeKiln,half killer whale,20,random,local only,0.960738512265307,2.0,9.0,False
+LimeKiln,half killer whale,20,random,+ other deployments,0.9594974224681937,2.0,9.0,False
+LimeKiln,half killer whale,20,top + random,local only,0.9264313117469407,2.0,13.0,False
+LimeKiln,half killer whale,20,top + random,+ other deployments,0.9550970767685256,2.0,13.0,False
+LimeKiln,half killer whale,20,diverse,local only,0.9707084739746209,2.0,15.0,False
+LimeKiln,half killer whale,20,diverse,+ other deployments,0.9671886386930465,2.0,15.0,False
+LimeKiln,half killer whale,40,random,local only,0.9684776729167496,2.0,18.0,False
+LimeKiln,half killer whale,40,random,+ other deployments,0.9639574265267441,2.0,18.0,False
+LimeKiln,half killer whale,40,top + random,local only,0.9703633563413226,2.0,33.0,False
+LimeKiln,half killer whale,40,top + random,+ other deployments,0.9656849451151475,2.0,33.0,False
+LimeKiln,half killer whale,40,diverse,local only,0.9707309661144484,2.0,28.0,False
+LimeKiln,half killer whale,40,diverse,+ other deployments,0.9679455753643114,2.0,28.0,False
+LimeKiln,half killer whale,100,random,local only,0.9713024485009365,2.0,55.0,False
+LimeKiln,half killer whale,100,random,+ other deployments,0.966345769531593,2.0,55.0,False
+LimeKiln,half killer whale,100,top + random,local only,0.9733921913888461,2.0,72.0,False
+LimeKiln,half killer whale,100,top + random,+ other deployments,0.9685512931373148,2.0,72.0,False
+LimeKiln,half killer whale,100,diverse,local only,0.9705369352616738,2.0,76.0,False
+LimeKiln,half killer whale,100,diverse,+ other deployments,0.9664484889737424,2.0,76.0,False
+LimeKiln,half killer whale,10,random,local only,0.9598741764522778,3.0,3.0,False
+LimeKiln,half killer whale,10,random,+ other deployments,0.9624897558800916,3.0,3.0,False
+LimeKiln,half killer whale,10,top + random,local only,0.9415732662084275,3.0,8.0,False
+LimeKiln,half killer whale,10,top + random,+ other deployments,0.9603278631890538,3.0,8.0,False
+LimeKiln,half killer whale,10,diverse,local only,0.9707550850066852,3.0,6.0,False
+LimeKiln,half killer whale,10,diverse,+ other deployments,0.9673870811045021,3.0,6.0,False
+LimeKiln,half killer whale,20,random,local only,0.9579616704740342,3.0,8.0,False
+LimeKiln,half killer whale,20,random,+ other deployments,0.9614214392975267,3.0,8.0,False
+LimeKiln,half killer whale,20,top + random,local only,0.9695720763463818,3.0,14.0,False
+LimeKiln,half killer whale,20,top + random,+ other deployments,0.9692305761527574,3.0,14.0,False
+LimeKiln,half killer whale,20,diverse,local only,0.9683718799706482,3.0,13.0,False
+LimeKiln,half killer whale,20,diverse,+ other deployments,0.9669197297338494,3.0,13.0,False
+LimeKiln,half killer whale,40,random,local only,0.9663782189958426,3.0,19.0,False
+LimeKiln,half killer whale,40,random,+ other deployments,0.96375303119264,3.0,19.0,False
+LimeKiln,half killer whale,40,top + random,local only,0.9725614771226146,3.0,27.0,False
+LimeKiln,half killer whale,40,top + random,+ other deployments,0.9676175216529188,3.0,27.0,False
+LimeKiln,half killer whale,40,diverse,local only,0.9720587051667187,3.0,32.0,False
+LimeKiln,half killer whale,40,diverse,+ other deployments,0.9687143867268186,3.0,32.0,False
+LimeKiln,half killer whale,100,random,local only,0.9718043699067894,3.0,46.0,False
+LimeKiln,half killer whale,100,random,+ other deployments,0.9689418346710403,3.0,46.0,False
+LimeKiln,half killer whale,100,top + random,local only,0.9711648198347727,3.0,72.0,False
+LimeKiln,half killer whale,100,top + random,+ other deployments,0.9692169247298854,3.0,72.0,False
+LimeKiln,half killer whale,100,diverse,local only,0.9697238463075997,3.0,76.0,False
+LimeKiln,half killer whale,100,diverse,+ other deployments,0.9680939848367185,3.0,76.0,False
+LimeKiln,half killer whale,10,random,local only,0.9649264326243292,4.0,3.0,False
+LimeKiln,half killer whale,10,random,+ other deployments,0.964717717939771,4.0,3.0,False
+LimeKiln,half killer whale,10,top + random,local only,0.958806878399586,4.0,8.0,False
+LimeKiln,half killer whale,10,top + random,+ other deployments,0.9596847974980021,4.0,8.0,False
+LimeKiln,half killer whale,10,diverse,local only,0.9703077489824332,4.0,5.0,False
+LimeKiln,half killer whale,10,diverse,+ other deployments,0.9683316219230851,4.0,5.0,False
+LimeKiln,half killer whale,20,random,local only,0.9601291246036214,4.0,9.0,False
+LimeKiln,half killer whale,20,random,+ other deployments,0.9661926342331021,4.0,9.0,False
+LimeKiln,half killer whale,20,top + random,local only,0.9731344852882295,4.0,15.0,False
+LimeKiln,half killer whale,20,top + random,+ other deployments,0.9690418790036639,4.0,15.0,False
+LimeKiln,half killer whale,20,diverse,local only,0.972097322805571,4.0,14.0,False
+LimeKiln,half killer whale,20,diverse,+ other deployments,0.9695732329036625,4.0,14.0,False
+LimeKiln,half killer whale,40,random,local only,0.967953819450039,4.0,13.0,False
+LimeKiln,half killer whale,40,random,+ other deployments,0.9645783716770101,4.0,13.0,False
+LimeKiln,half killer whale,40,top + random,local only,0.96572970729439,4.0,28.0,False
+LimeKiln,half killer whale,40,top + random,+ other deployments,0.9650170146523587,4.0,28.0,False
+LimeKiln,half killer whale,40,diverse,local only,0.9725148289762036,4.0,30.0,False
+LimeKiln,half killer whale,40,diverse,+ other deployments,0.9681709636378562,4.0,30.0,False
+LimeKiln,half killer whale,100,random,local only,0.9709401765993528,4.0,46.0,False
+LimeKiln,half killer whale,100,random,+ other deployments,0.9667567282832001,4.0,46.0,False
+LimeKiln,half killer whale,100,top + random,local only,0.9710167186137352,4.0,69.0,False
+LimeKiln,half killer whale,100,top + random,+ other deployments,0.9675272619800395,4.0,69.0,False
+LimeKiln,half killer whale,100,diverse,local only,0.9687974106621089,4.0,74.0,False
+LimeKiln,half killer whale,100,diverse,+ other deployments,0.9665341764644269,4.0,74.0,False
+LimeKiln,10 % killer whale,10,random,local only,0.9728884423902058,0.0,2.0,False
+LimeKiln,10 % killer whale,10,random,+ other deployments,0.9657893844026837,0.0,2.0,False
+LimeKiln,10 % killer whale,10,top,local only,0.9493946542858618,0.0,10.0,True
+LimeKiln,10 % killer whale,10,top + random,local only,0.961256036667122,0.0,5.0,False
+LimeKiln,10 % killer whale,10,top + random,+ other deployments,0.9641965540481754,0.0,5.0,False
+LimeKiln,10 % killer whale,10,uncertain,local only,0.9203993285552514,0.0,7.0,False
+LimeKiln,10 % killer whale,10,diverse,local only,0.9512174611666553,0.0,2.0,False
+LimeKiln,10 % killer whale,10,diverse,+ other deployments,0.9607295216770084,0.0,2.0,False
+LimeKiln,10 % killer whale,20,random,local only,0.9602487460324873,0.0,1.0,False
+LimeKiln,10 % killer whale,20,random,+ other deployments,0.9621799166413031,0.0,1.0,False
+LimeKiln,10 % killer whale,20,top,local only,0.9053913655418234,0.0,17.0,False
+LimeKiln,10 % killer whale,20,top + random,local only,0.9563964760575115,0.0,10.0,False
+LimeKiln,10 % killer whale,20,top + random,+ other deployments,0.9601978970750038,0.0,10.0,False
+LimeKiln,10 % killer whale,20,uncertain,local only,0.9460227437403336,0.0,7.0,False
+LimeKiln,10 % killer whale,20,diverse,local only,0.9641577847032254,0.0,5.0,False
+LimeKiln,10 % killer whale,20,diverse,+ other deployments,0.9631732189648046,0.0,5.0,False
+LimeKiln,10 % killer whale,40,random,local only,0.9610443052463937,0.0,4.0,False
+LimeKiln,10 % killer whale,40,random,+ other deployments,0.9592222491137534,0.0,4.0,False
+LimeKiln,10 % killer whale,40,top,local only,0.9670218925238443,0.0,20.0,False
+LimeKiln,10 % killer whale,40,top + random,local only,0.9675271634934608,0.0,17.0,False
+LimeKiln,10 % killer whale,40,top + random,+ other deployments,0.9654927594870749,0.0,17.0,False
+LimeKiln,10 % killer whale,40,uncertain,local only,0.9555648623729177,0.0,12.0,False
+LimeKiln,10 % killer whale,40,diverse,local only,0.967883461396958,0.0,16.0,False
+LimeKiln,10 % killer whale,40,diverse,+ other deployments,0.9659503776323867,0.0,16.0,False
+LimeKiln,10 % killer whale,100,random,local only,0.9666820763478576,0.0,8.0,False
+LimeKiln,10 % killer whale,100,random,+ other deployments,0.9601644311732289,0.0,8.0,False
+LimeKiln,10 % killer whale,100,top,local only,0.9613803761942528,0.0,21.0,False
+LimeKiln,10 % killer whale,100,top + random,local only,0.9665942750922104,0.0,21.0,False
+LimeKiln,10 % killer whale,100,top + random,+ other deployments,0.9624837965291252,0.0,21.0,False
+LimeKiln,10 % killer whale,100,uncertain,local only,0.9586802450262049,0.0,16.0,False
+LimeKiln,10 % killer whale,100,diverse,local only,0.9634297554333041,0.0,21.0,False
+LimeKiln,10 % killer whale,100,diverse,+ other deployments,0.9603785567672056,0.0,21.0,False
+LimeKiln,10 % killer whale,10,random,local only,0.9493946542858618,1.0,0.0,True
+LimeKiln,10 % killer whale,10,random,+ other deployments,0.9561122812513135,1.0,0.0,False
+LimeKiln,10 % killer whale,10,top,local only,0.9493946542858618,1.0,10.0,True
+LimeKiln,10 % killer whale,10,top + random,local only,0.956831669068487,1.0,5.0,False
+LimeKiln,10 % killer whale,10,top + random,+ other deployments,0.961936922883661,1.0,5.0,False
+LimeKiln,10 % killer whale,10,uncertain,local only,0.9466726925665125,1.0,5.0,False
+LimeKiln,10 % killer whale,10,diverse,local only,0.9763432668372334,1.0,1.0,False
+LimeKiln,10 % killer whale,10,diverse,+ other deployments,0.9672745541769652,1.0,1.0,False
+LimeKiln,10 % killer whale,20,random,local only,0.9686788020976588,1.0,2.0,False
+LimeKiln,10 % killer whale,20,random,+ other deployments,0.9620790752143247,1.0,2.0,False
+LimeKiln,10 % killer whale,20,top,local only,0.8737355729188213,1.0,17.0,False
+LimeKiln,10 % killer whale,20,top + random,local only,0.9714748780412097,1.0,11.0,False
+LimeKiln,10 % killer whale,20,top + random,+ other deployments,0.9682148790797129,1.0,11.0,False
+LimeKiln,10 % killer whale,20,uncertain,local only,0.9460075500919755,1.0,7.0,False
+LimeKiln,10 % killer whale,20,diverse,local only,0.9696120072187696,1.0,6.0,False
+LimeKiln,10 % killer whale,20,diverse,+ other deployments,0.9659405674909312,1.0,6.0,False
+LimeKiln,10 % killer whale,40,random,local only,0.9688602239922824,1.0,8.0,False
+LimeKiln,10 % killer whale,40,random,+ other deployments,0.965406427796201,1.0,8.0,False
+LimeKiln,10 % killer whale,40,top,local only,0.9558514498601827,1.0,20.0,False
+LimeKiln,10 % killer whale,40,top + random,local only,0.9647041042762615,1.0,17.0,False
+LimeKiln,10 % killer whale,40,top + random,+ other deployments,0.9633644980789242,1.0,17.0,False
+LimeKiln,10 % killer whale,40,uncertain,local only,0.9554447311188135,1.0,13.0,False
+LimeKiln,10 % killer whale,40,diverse,local only,0.9699686268672271,1.0,9.0,False
+LimeKiln,10 % killer whale,40,diverse,+ other deployments,0.9654035670923599,1.0,9.0,False
+LimeKiln,10 % killer whale,100,random,local only,0.9679564102198706,1.0,11.0,False
+LimeKiln,10 % killer whale,100,random,+ other deployments,0.9613803320913469,1.0,11.0,False
+LimeKiln,10 % killer whale,100,top,local only,0.9573627557858901,1.0,21.0,False
+LimeKiln,10 % killer whale,100,top + random,local only,0.9647204062842194,1.0,21.0,False
+LimeKiln,10 % killer whale,100,top + random,+ other deployments,0.9616796790874258,1.0,21.0,False
+LimeKiln,10 % killer whale,100,uncertain,local only,0.9553336581766593,1.0,18.0,False
+LimeKiln,10 % killer whale,100,diverse,local only,0.9629918395640606,1.0,21.0,False
+LimeKiln,10 % killer whale,100,diverse,+ other deployments,0.9606866299590934,1.0,21.0,False
+LimeKiln,10 % killer whale,10,random,local only,0.9650322249452176,2.0,3.0,False
+LimeKiln,10 % killer whale,10,random,+ other deployments,0.96395625837992,2.0,3.0,False
+LimeKiln,10 % killer whale,10,top,local only,0.9493946542858618,2.0,10.0,True
+LimeKiln,10 % killer whale,10,top + random,local only,0.9636982376493112,2.0,5.0,False
+LimeKiln,10 % killer whale,10,top + random,+ other deployments,0.9641947337657327,2.0,5.0,False
+LimeKiln,10 % killer whale,10,uncertain,local only,0.940364472595745,2.0,6.0,False
+LimeKiln,10 % killer whale,10,diverse,local only,0.9493946542858618,2.0,0.0,True
+LimeKiln,10 % killer whale,10,diverse,+ other deployments,0.9596661976263141,2.0,0.0,False
+LimeKiln,10 % killer whale,20,random,local only,0.9445157508445031,2.0,3.0,False
+LimeKiln,10 % killer whale,20,random,+ other deployments,0.9596139425983443,2.0,3.0,False
+LimeKiln,10 % killer whale,20,top,local only,0.9245197698964852,2.0,18.0,False
+LimeKiln,10 % killer whale,20,top + random,local only,0.9546786570337985,2.0,10.0,False
+LimeKiln,10 % killer whale,20,top + random,+ other deployments,0.9584726863619739,2.0,10.0,False
+LimeKiln,10 % killer whale,20,uncertain,local only,0.9612274970821386,2.0,7.0,False
+LimeKiln,10 % killer whale,20,diverse,local only,0.966503154338165,2.0,5.0,False
+LimeKiln,10 % killer whale,20,diverse,+ other deployments,0.9630784658795737,2.0,5.0,False
+LimeKiln,10 % killer whale,40,random,local only,0.9581867283792916,2.0,3.0,False
+LimeKiln,10 % killer whale,40,random,+ other deployments,0.9582926327624186,2.0,3.0,False
+LimeKiln,10 % killer whale,40,top,local only,0.968556650381212,2.0,21.0,False
+LimeKiln,10 % killer whale,40,top + random,local only,0.9718380704249524,2.0,18.0,False
+LimeKiln,10 % killer whale,40,top + random,+ other deployments,0.9684979814427596,2.0,18.0,False
+LimeKiln,10 % killer whale,40,uncertain,local only,0.9658119836299293,2.0,12.0,False
+LimeKiln,10 % killer whale,40,diverse,local only,0.9724515805908736,2.0,14.0,False
+LimeKiln,10 % killer whale,40,diverse,+ other deployments,0.9671419186793873,2.0,14.0,False
+LimeKiln,10 % killer whale,100,random,local only,0.9718386292939162,2.0,10.0,False
+LimeKiln,10 % killer whale,100,random,+ other deployments,0.9615602150089095,2.0,10.0,False
+LimeKiln,10 % killer whale,100,top,local only,0.9652330285041001,2.0,21.0,False
+LimeKiln,10 % killer whale,100,top + random,local only,0.969491066253299,2.0,21.0,False
+LimeKiln,10 % killer whale,100,top + random,+ other deployments,0.9645109048594965,2.0,21.0,False
+LimeKiln,10 % killer whale,100,uncertain,local only,0.9653282372024969,2.0,16.0,False
+LimeKiln,10 % killer whale,100,diverse,local only,0.9697437938714142,2.0,21.0,False
+LimeKiln,10 % killer whale,100,diverse,+ other deployments,0.9640441871752499,2.0,21.0,False
+LimeKiln,10 % killer whale,10,random,local only,0.9493946542858618,3.0,0.0,True
+LimeKiln,10 % killer whale,10,random,+ other deployments,0.9570086023779676,3.0,0.0,False
+LimeKiln,10 % killer whale,10,top,local only,0.9493946542858618,3.0,10.0,True
+LimeKiln,10 % killer whale,10,top + random,local only,0.9546358529538675,3.0,5.0,False
+LimeKiln,10 % killer whale,10,top + random,+ other deployments,0.9602675739734033,3.0,5.0,False
+LimeKiln,10 % killer whale,10,uncertain,local only,0.8866151607150102,3.0,2.0,False
+LimeKiln,10 % killer whale,10,diverse,local only,0.8844596685641328,3.0,1.0,False
+LimeKiln,10 % killer whale,10,diverse,+ other deployments,0.9527197932735797,3.0,1.0,False
+LimeKiln,10 % killer whale,20,random,local only,0.975369071098042,3.0,3.0,False
+LimeKiln,10 % killer whale,20,random,+ other deployments,0.9653325870656042,3.0,3.0,False
+LimeKiln,10 % killer whale,20,top,local only,0.9130971443141932,3.0,17.0,False
+LimeKiln,10 % killer whale,20,top + random,local only,0.9620725358606058,3.0,10.0,False
+LimeKiln,10 % killer whale,20,top + random,+ other deployments,0.962808901735468,3.0,10.0,False
+LimeKiln,10 % killer whale,20,uncertain,local only,0.9594293897486597,3.0,7.0,False
+LimeKiln,10 % killer whale,20,diverse,local only,0.9649921391031882,3.0,6.0,False
+LimeKiln,10 % killer whale,20,diverse,+ other deployments,0.9623588422113248,3.0,6.0,False
+LimeKiln,10 % killer whale,40,random,local only,0.9500839704413232,3.0,5.0,False
+LimeKiln,10 % killer whale,40,random,+ other deployments,0.958347472745773,3.0,5.0,False
+LimeKiln,10 % killer whale,40,top,local only,0.9665096762911728,3.0,20.0,False
+LimeKiln,10 % killer whale,40,top + random,local only,0.9658448613664363,3.0,18.0,False
+LimeKiln,10 % killer whale,40,top + random,+ other deployments,0.9631292833081126,3.0,18.0,False
+LimeKiln,10 % killer whale,40,uncertain,local only,0.9611107366252896,3.0,13.0,False
+LimeKiln,10 % killer whale,40,diverse,local only,0.9719593639175386,3.0,15.0,False
+LimeKiln,10 % killer whale,40,diverse,+ other deployments,0.9670406779281111,3.0,15.0,False
+LimeKiln,10 % killer whale,100,random,local only,0.9628499972146811,3.0,14.0,False
+LimeKiln,10 % killer whale,100,random,+ other deployments,0.9578828387982187,3.0,14.0,False
+LimeKiln,10 % killer whale,100,top,local only,0.9590865590246265,3.0,21.0,False
+LimeKiln,10 % killer whale,100,top + random,local only,0.9637543272849646,3.0,21.0,False
+LimeKiln,10 % killer whale,100,top + random,+ other deployments,0.9603171345338788,3.0,21.0,False
+LimeKiln,10 % killer whale,100,uncertain,local only,0.9578114182248739,3.0,18.0,False
+LimeKiln,10 % killer whale,100,diverse,local only,0.9640425661252336,3.0,20.0,False
+LimeKiln,10 % killer whale,100,diverse,+ other deployments,0.9598092110624318,3.0,20.0,False
+LimeKiln,10 % killer whale,10,random,local only,0.9740658415535052,4.0,2.0,False
+LimeKiln,10 % killer whale,10,random,+ other deployments,0.9675508410804826,4.0,2.0,False
+LimeKiln,10 % killer whale,10,top,local only,0.9493946542858618,4.0,10.0,True
+LimeKiln,10 % killer whale,10,top + random,local only,0.9748343442378712,4.0,5.0,False
+LimeKiln,10 % killer whale,10,top + random,+ other deployments,0.9710641986867228,4.0,5.0,False
+LimeKiln,10 % killer whale,10,uncertain,local only,0.954038536264231,4.0,6.0,False
+LimeKiln,10 % killer whale,10,diverse,local only,0.9371236220399629,4.0,2.0,False
+LimeKiln,10 % killer whale,10,diverse,+ other deployments,0.9525508609897685,4.0,2.0,False
+LimeKiln,10 % killer whale,20,random,local only,0.9725487242042272,4.0,3.0,False
+LimeKiln,10 % killer whale,20,random,+ other deployments,0.9667723597314086,4.0,3.0,False
+LimeKiln,10 % killer whale,20,top,local only,0.9257012824828337,4.0,17.0,False
+LimeKiln,10 % killer whale,20,top + random,local only,0.9647983318700848,4.0,11.0,False
+LimeKiln,10 % killer whale,20,top + random,+ other deployments,0.9652051365071042,4.0,11.0,False
+LimeKiln,10 % killer whale,20,uncertain,local only,0.9628494359839946,4.0,9.0,False
+LimeKiln,10 % killer whale,20,diverse,local only,0.9734276607961837,4.0,8.0,False
+LimeKiln,10 % killer whale,20,diverse,+ other deployments,0.9696592357130464,4.0,8.0,False
+LimeKiln,10 % killer whale,40,random,local only,0.9726546128627978,4.0,6.0,False
+LimeKiln,10 % killer whale,40,random,+ other deployments,0.9677395526469742,4.0,6.0,False
+LimeKiln,10 % killer whale,40,top,local only,0.9713412817374819,4.0,21.0,False
+LimeKiln,10 % killer whale,40,top + random,local only,0.9712211291683125,4.0,18.0,False
+LimeKiln,10 % killer whale,40,top + random,+ other deployments,0.9688348615782602,4.0,18.0,False
+LimeKiln,10 % killer whale,40,uncertain,local only,0.9689187235164305,4.0,14.0,False
+LimeKiln,10 % killer whale,40,diverse,local only,0.970983855337502,4.0,14.0,False
+LimeKiln,10 % killer whale,40,diverse,+ other deployments,0.967396992808027,4.0,14.0,False
+LimeKiln,10 % killer whale,100,random,local only,0.9730350503093255,4.0,10.0,False
+LimeKiln,10 % killer whale,100,random,+ other deployments,0.9633577818944484,4.0,10.0,False
+LimeKiln,10 % killer whale,100,top,local only,0.9684155855526335,4.0,21.0,False
+LimeKiln,10 % killer whale,100,top + random,local only,0.97183094471198,4.0,21.0,False
+LimeKiln,10 % killer whale,100,top + random,+ other deployments,0.9663495571488557,4.0,21.0,False
+LimeKiln,10 % killer whale,100,uncertain,local only,0.9683822335854592,4.0,17.0,False
+LimeKiln,10 % killer whale,100,diverse,local only,0.970639982691367,4.0,21.0,False
+LimeKiln,10 % killer whale,100,diverse,+ other deployments,0.9654110400377809,4.0,21.0,False
+StraitofGeorgia,-,0,no labels (other deployments),-,0.9759841687489432,,,
+StraitofGeorgia,half killer whale,10,random,local only,0.839095381528072,0.0,7.0,False
+StraitofGeorgia,half killer whale,10,random,+ other deployments,0.9199603871494286,0.0,7.0,False
+StraitofGeorgia,half killer whale,10,top,local only,0.9759841687489432,0.0,10.0,True
+StraitofGeorgia,half killer whale,10,top + random,local only,0.9278095612312074,0.0,7.0,False
+StraitofGeorgia,half killer whale,10,top + random,+ other deployments,0.9573813235970904,0.0,7.0,False
+StraitofGeorgia,half killer whale,10,uncertain,local only,0.5880338966114991,0.0,9.0,False
+StraitofGeorgia,half killer whale,10,diverse,local only,0.9435013473102669,0.0,7.0,False
+StraitofGeorgia,half killer whale,10,diverse,+ other deployments,0.9597367937655827,0.0,7.0,False
+StraitofGeorgia,half killer whale,20,random,local only,0.9334240651125072,0.0,14.0,False
+StraitofGeorgia,half killer whale,20,random,+ other deployments,0.9622992947550013,0.0,14.0,False
+StraitofGeorgia,half killer whale,20,top,local only,0.9759841687489432,0.0,20.0,True
+StraitofGeorgia,half killer whale,20,top + random,local only,0.9349639672909194,0.0,14.0,False
+StraitofGeorgia,half killer whale,20,top + random,+ other deployments,0.9618987540397602,0.0,14.0,False
+StraitofGeorgia,half killer whale,20,uncertain,local only,0.6249901377133428,0.0,18.0,False
+StraitofGeorgia,half killer whale,20,diverse,local only,0.9041779038613178,0.0,14.0,False
+StraitofGeorgia,half killer whale,20,diverse,+ other deployments,0.9493094318225179,0.0,14.0,False
+StraitofGeorgia,half killer whale,40,random,local only,0.9236272213428149,0.0,20.0,False
+StraitofGeorgia,half killer whale,40,random,+ other deployments,0.9594466075481878,0.0,20.0,False
+StraitofGeorgia,half killer whale,40,top,local only,0.9759841687489432,0.0,40.0,True
+StraitofGeorgia,half killer whale,40,top + random,local only,0.9518692797680735,0.0,28.0,False
+StraitofGeorgia,half killer whale,40,top + random,+ other deployments,0.9657946607984047,0.0,28.0,False
+StraitofGeorgia,half killer whale,40,uncertain,local only,0.6188699983438435,0.0,36.0,False
+StraitofGeorgia,half killer whale,40,diverse,local only,0.9417027535859376,0.0,25.0,False
+StraitofGeorgia,half killer whale,40,diverse,+ other deployments,0.9607437873690303,0.0,25.0,False
+StraitofGeorgia,half killer whale,100,random,local only,0.9090286415486788,0.0,52.0,False
+StraitofGeorgia,half killer whale,100,random,+ other deployments,0.9554927381057469,0.0,52.0,False
+StraitofGeorgia,half killer whale,100,top,local only,0.9759841687489432,0.0,100.0,True
+StraitofGeorgia,half killer whale,100,top + random,local only,0.9417989714098297,0.0,70.0,False
+StraitofGeorgia,half killer whale,100,top + random,+ other deployments,0.9665098157570406,0.0,70.0,False
+StraitofGeorgia,half killer whale,100,uncertain,local only,0.7346716321156195,0.0,87.0,False
+StraitofGeorgia,half killer whale,100,diverse,local only,0.9492923282976032,0.0,72.0,False
+StraitofGeorgia,half killer whale,100,diverse,+ other deployments,0.9622161284726636,0.0,72.0,False
+StraitofGeorgia,half killer whale,10,random,local only,0.9513505302105305,1.0,4.0,False
+StraitofGeorgia,half killer whale,10,random,+ other deployments,0.964610592878098,1.0,4.0,False
+StraitofGeorgia,half killer whale,10,top + random,local only,0.943113510770859,1.0,6.0,False
+StraitofGeorgia,half killer whale,10,top + random,+ other deployments,0.9620411549481533,1.0,6.0,False
+StraitofGeorgia,half killer whale,10,diverse,local only,0.8848546464030755,1.0,5.0,False
+StraitofGeorgia,half killer whale,10,diverse,+ other deployments,0.9476009657548217,1.0,5.0,False
+StraitofGeorgia,half killer whale,20,random,local only,0.9372703425026727,1.0,13.0,False
+StraitofGeorgia,half killer whale,20,random,+ other deployments,0.959238968050519,1.0,13.0,False
+StraitofGeorgia,half killer whale,20,top + random,local only,0.8575343038501885,1.0,15.0,False
+StraitofGeorgia,half killer whale,20,top + random,+ other deployments,0.9462271067377951,1.0,15.0,False
+StraitofGeorgia,half killer whale,20,diverse,local only,0.9548406498478782,1.0,12.0,False
+StraitofGeorgia,half killer whale,20,diverse,+ other deployments,0.9657197008836245,1.0,12.0,False
+StraitofGeorgia,half killer whale,40,random,local only,0.9383018199904891,1.0,16.0,False
+StraitofGeorgia,half killer whale,40,random,+ other deployments,0.9619490562587967,1.0,16.0,False
+StraitofGeorgia,half killer whale,40,top + random,local only,0.9487054001672293,1.0,31.0,False
+StraitofGeorgia,half killer whale,40,top + random,+ other deployments,0.965762082336681,1.0,31.0,False
+StraitofGeorgia,half killer whale,40,diverse,local only,0.9345431767665896,1.0,24.0,False
+StraitofGeorgia,half killer whale,40,diverse,+ other deployments,0.9588109844040892,1.0,24.0,False
+StraitofGeorgia,half killer whale,100,random,local only,0.9471555864069033,1.0,50.0,False
+StraitofGeorgia,half killer whale,100,random,+ other deployments,0.9636205648568088,1.0,50.0,False
+StraitofGeorgia,half killer whale,100,top + random,local only,0.956972493970621,1.0,71.0,False
+StraitofGeorgia,half killer whale,100,top + random,+ other deployments,0.9682391321492702,1.0,71.0,False
+StraitofGeorgia,half killer whale,100,diverse,local only,0.9418761188928473,1.0,72.0,False
+StraitofGeorgia,half killer whale,100,diverse,+ other deployments,0.961186135259449,1.0,72.0,False
+StraitofGeorgia,half killer whale,10,random,local only,0.9259735603976588,2.0,6.0,False
+StraitofGeorgia,half killer whale,10,random,+ other deployments,0.963448298125478,2.0,6.0,False
+StraitofGeorgia,half killer whale,10,top + random,local only,0.9160437101329874,2.0,8.0,False
+StraitofGeorgia,half killer whale,10,top + random,+ other deployments,0.9577347855588849,2.0,8.0,False
+StraitofGeorgia,half killer whale,10,diverse,local only,0.953776062302786,2.0,4.0,False
+StraitofGeorgia,half killer whale,10,diverse,+ other deployments,0.9663166059925983,2.0,4.0,False
+StraitofGeorgia,half killer whale,20,random,local only,0.9082075770921156,2.0,9.0,False
+StraitofGeorgia,half killer whale,20,random,+ other deployments,0.9502664505757683,2.0,9.0,False
+StraitofGeorgia,half killer whale,20,top + random,local only,0.9542321473278075,2.0,13.0,False
+StraitofGeorgia,half killer whale,20,top + random,+ other deployments,0.9663624751890653,2.0,13.0,False
+StraitofGeorgia,half killer whale,20,diverse,local only,0.9159374942963575,2.0,13.0,False
+StraitofGeorgia,half killer whale,20,diverse,+ other deployments,0.9553352629930923,2.0,13.0,False
+StraitofGeorgia,half killer whale,40,random,local only,0.9149611221905942,2.0,24.0,False
+StraitofGeorgia,half killer whale,40,random,+ other deployments,0.9595727800537054,2.0,24.0,False
+StraitofGeorgia,half killer whale,40,top + random,local only,0.9583179553576622,2.0,33.0,False
+StraitofGeorgia,half killer whale,40,top + random,+ other deployments,0.9676872100421963,2.0,33.0,False
+StraitofGeorgia,half killer whale,40,diverse,local only,0.9402035429590505,2.0,25.0,False
+StraitofGeorgia,half killer whale,40,diverse,+ other deployments,0.9602873392588442,2.0,25.0,False
+StraitofGeorgia,half killer whale,100,random,local only,0.9390547820111981,2.0,54.0,False
+StraitofGeorgia,half killer whale,100,random,+ other deployments,0.9622968977497933,2.0,54.0,False
+StraitofGeorgia,half killer whale,100,top + random,local only,0.9497372633261008,2.0,74.0,False
+StraitofGeorgia,half killer whale,100,top + random,+ other deployments,0.9664071178313851,2.0,74.0,False
+StraitofGeorgia,half killer whale,100,diverse,local only,0.9469214161626309,2.0,69.0,False
+StraitofGeorgia,half killer whale,100,diverse,+ other deployments,0.9632044049807885,2.0,69.0,False
+StraitofGeorgia,half killer whale,10,random,local only,0.9043735587440003,3.0,6.0,False
+StraitofGeorgia,half killer whale,10,random,+ other deployments,0.9534045782870088,3.0,6.0,False
+StraitofGeorgia,half killer whale,10,top + random,local only,0.9133484922423468,3.0,8.0,False
+StraitofGeorgia,half killer whale,10,top + random,+ other deployments,0.9608300969771898,3.0,8.0,False
+StraitofGeorgia,half killer whale,10,diverse,local only,0.895096642086279,3.0,6.0,False
+StraitofGeorgia,half killer whale,10,diverse,+ other deployments,0.9466139737841405,3.0,6.0,False
+StraitofGeorgia,half killer whale,20,random,local only,0.9366130357547083,3.0,6.0,False
+StraitofGeorgia,half killer whale,20,random,+ other deployments,0.964253850151682,3.0,6.0,False
+StraitofGeorgia,half killer whale,20,top + random,local only,0.9278889037745159,3.0,14.0,False
+StraitofGeorgia,half killer whale,20,top + random,+ other deployments,0.9611898439479767,3.0,14.0,False
+StraitofGeorgia,half killer whale,20,diverse,local only,0.9542723172876699,3.0,11.0,False
+StraitofGeorgia,half killer whale,20,diverse,+ other deployments,0.9649859998226831,3.0,11.0,False
+StraitofGeorgia,half killer whale,40,random,local only,0.9171324135729282,3.0,21.0,False
+StraitofGeorgia,half killer whale,40,random,+ other deployments,0.9546318777997139,3.0,21.0,False
+StraitofGeorgia,half killer whale,40,top + random,local only,0.9418128520469248,3.0,27.0,False
+StraitofGeorgia,half killer whale,40,top + random,+ other deployments,0.9641691967398056,3.0,27.0,False
+StraitofGeorgia,half killer whale,40,diverse,local only,0.9422780951385027,3.0,26.0,False
+StraitofGeorgia,half killer whale,40,diverse,+ other deployments,0.9614313937468739,3.0,26.0,False
+StraitofGeorgia,half killer whale,100,random,local only,0.937121253621848,3.0,53.0,False
+StraitofGeorgia,half killer whale,100,random,+ other deployments,0.9611923011347363,3.0,53.0,False
+StraitofGeorgia,half killer whale,100,top + random,local only,0.9460574156929615,3.0,76.0,False
+StraitofGeorgia,half killer whale,100,top + random,+ other deployments,0.9647354315589771,3.0,76.0,False
+StraitofGeorgia,half killer whale,100,diverse,local only,0.9163169411106658,3.0,67.0,False
+StraitofGeorgia,half killer whale,100,diverse,+ other deployments,0.9573055028973804,3.0,67.0,False
+StraitofGeorgia,half killer whale,10,random,local only,0.9172365028409151,4.0,3.0,False
+StraitofGeorgia,half killer whale,10,random,+ other deployments,0.9527547896542725,4.0,3.0,False
+StraitofGeorgia,half killer whale,10,top + random,local only,0.9016068612098738,4.0,7.0,False
+StraitofGeorgia,half killer whale,10,top + random,+ other deployments,0.9582874857089151,4.0,7.0,False
+StraitofGeorgia,half killer whale,10,diverse,local only,0.9551649494126342,4.0,5.0,False
+StraitofGeorgia,half killer whale,10,diverse,+ other deployments,0.9658688510041126,4.0,5.0,False
+StraitofGeorgia,half killer whale,20,random,local only,0.9527275604850238,4.0,5.0,False
+StraitofGeorgia,half killer whale,20,random,+ other deployments,0.9662108507420398,4.0,5.0,False
+StraitofGeorgia,half killer whale,20,top + random,local only,0.9439342215837094,4.0,16.0,False
+StraitofGeorgia,half killer whale,20,top + random,+ other deployments,0.9685769629181051,4.0,16.0,False
+StraitofGeorgia,half killer whale,20,diverse,local only,0.95207394845618,4.0,12.0,False
+StraitofGeorgia,half killer whale,20,diverse,+ other deployments,0.9652780908411791,4.0,12.0,False
+StraitofGeorgia,half killer whale,40,random,local only,0.916343838233953,4.0,22.0,False
+StraitofGeorgia,half killer whale,40,random,+ other deployments,0.9565094535832724,4.0,22.0,False
+StraitofGeorgia,half killer whale,40,top + random,local only,0.948168597631283,4.0,28.0,False
+StraitofGeorgia,half killer whale,40,top + random,+ other deployments,0.9677922593274493,4.0,28.0,False
+StraitofGeorgia,half killer whale,40,diverse,local only,0.9448961730166231,4.0,28.0,False
+StraitofGeorgia,half killer whale,40,diverse,+ other deployments,0.9625182479116602,4.0,28.0,False
+StraitofGeorgia,half killer whale,100,random,local only,0.9332033290434734,4.0,42.0,False
+StraitofGeorgia,half killer whale,100,random,+ other deployments,0.9609570131832741,4.0,42.0,False
+StraitofGeorgia,half killer whale,100,top + random,local only,0.9406639334383662,4.0,70.0,False
+StraitofGeorgia,half killer whale,100,top + random,+ other deployments,0.963374082805305,4.0,70.0,False
+StraitofGeorgia,half killer whale,100,diverse,local only,0.9411871080170536,4.0,70.0,False
+StraitofGeorgia,half killer whale,100,diverse,+ other deployments,0.9619894993123149,4.0,70.0,False
+StraitofGeorgia,10 % killer whale,10,random,local only,0.9759841687489432,0.0,0.0,True
+StraitofGeorgia,10 % killer whale,10,random,+ other deployments,0.9493272936659598,0.0,0.0,False
+StraitofGeorgia,10 % killer whale,10,top,local only,0.9759841687489432,0.0,10.0,True
+StraitofGeorgia,10 % killer whale,10,top + random,local only,0.9478511617471929,0.0,5.0,False
+StraitofGeorgia,10 % killer whale,10,top + random,+ other deployments,0.963191747484649,0.0,5.0,False
+StraitofGeorgia,10 % killer whale,10,uncertain,local only,0.610682603818289,0.0,6.0,False
+StraitofGeorgia,10 % killer whale,10,diverse,local only,0.9174959144184407,0.0,2.0,False
+StraitofGeorgia,10 % killer whale,10,diverse,+ other deployments,0.9607052293324915,0.0,2.0,False
+StraitofGeorgia,10 % killer whale,20,random,local only,0.8909038640753634,0.0,2.0,False
+StraitofGeorgia,10 % killer whale,20,random,+ other deployments,0.9631217455455664,0.0,2.0,False
+StraitofGeorgia,10 % killer whale,20,top,local only,0.8287642772212434,0.0,18.0,False
+StraitofGeorgia,10 % killer whale,20,top + random,local only,0.9432520843381622,0.0,10.0,False
+StraitofGeorgia,10 % killer whale,20,top + random,+ other deployments,0.9633869893088608,0.0,10.0,False
+StraitofGeorgia,10 % killer whale,20,uncertain,local only,0.726551950651723,0.0,9.0,False
+StraitofGeorgia,10 % killer whale,20,diverse,local only,0.9131523604143659,0.0,4.0,False
+StraitofGeorgia,10 % killer whale,20,diverse,+ other deployments,0.9605590475034723,0.0,4.0,False
+StraitofGeorgia,10 % killer whale,40,random,local only,0.8798220267324148,0.0,3.0,False
+StraitofGeorgia,10 % killer whale,40,random,+ other deployments,0.9621116193747301,0.0,3.0,False
+StraitofGeorgia,10 % killer whale,40,top,local only,0.8652328591201492,0.0,27.0,False
+StraitofGeorgia,10 % killer whale,40,top + random,local only,0.9379419603818786,0.0,19.0,False
+StraitofGeorgia,10 % killer whale,40,top + random,+ other deployments,0.9641859932354934,0.0,19.0,False
+StraitofGeorgia,10 % killer whale,40,uncertain,local only,0.8302561820188785,0.0,15.0,False
+StraitofGeorgia,10 % killer whale,40,diverse,local only,0.9119401954504509,0.0,10.0,False
+StraitofGeorgia,10 % killer whale,40,diverse,+ other deployments,0.9575792557508132,0.0,10.0,False
+StraitofGeorgia,10 % killer whale,100,random,local only,0.9493066239358382,0.0,8.0,False
+StraitofGeorgia,10 % killer whale,100,random,+ other deployments,0.9650109472884716,0.0,8.0,False
+StraitofGeorgia,10 % killer whale,100,top,local only,0.9259884817825079,0.0,27.0,False
+StraitofGeorgia,10 % killer whale,100,top + random,local only,0.9269692032996587,0.0,27.0,False
+StraitofGeorgia,10 % killer whale,100,top + random,+ other deployments,0.9612991173914288,0.0,27.0,False
+StraitofGeorgia,10 % killer whale,100,uncertain,local only,0.9119018952241277,0.0,17.0,False
+StraitofGeorgia,10 % killer whale,100,diverse,local only,0.907103809399143,0.0,26.0,False
+StraitofGeorgia,10 % killer whale,100,diverse,+ other deployments,0.9567113739055386,0.0,26.0,False
+StraitofGeorgia,10 % killer whale,10,random,local only,0.9759841687489432,1.0,0.0,True
+StraitofGeorgia,10 % killer whale,10,random,+ other deployments,0.966132790331188,1.0,0.0,False
+StraitofGeorgia,10 % killer whale,10,top,local only,0.9759841687489432,1.0,10.0,True
+StraitofGeorgia,10 % killer whale,10,top + random,local only,0.9461386247072792,1.0,5.0,False
+StraitofGeorgia,10 % killer whale,10,top + random,+ other deployments,0.9615293678541754,1.0,5.0,False
+StraitofGeorgia,10 % killer whale,10,uncertain,local only,0.5734604612278547,1.0,6.0,False
+StraitofGeorgia,10 % killer whale,10,diverse,local only,0.8967436496303351,1.0,2.0,False
+StraitofGeorgia,10 % killer whale,10,diverse,+ other deployments,0.9561526181324875,1.0,2.0,False
+StraitofGeorgia,10 % killer whale,20,random,local only,0.8781677434745259,1.0,1.0,False
+StraitofGeorgia,10 % killer whale,20,random,+ other deployments,0.9634127206776553,1.0,1.0,False
+StraitofGeorgia,10 % killer whale,20,top,local only,0.9759841687489432,1.0,20.0,True
+StraitofGeorgia,10 % killer whale,20,top + random,local only,0.9218274452654933,1.0,11.0,False
+StraitofGeorgia,10 % killer whale,20,top + random,+ other deployments,0.9584223151347847,1.0,11.0,False
+StraitofGeorgia,10 % killer whale,20,uncertain,local only,0.6906911826028191,1.0,8.0,False
+StraitofGeorgia,10 % killer whale,20,diverse,local only,0.9493940019497416,1.0,4.0,False
+StraitofGeorgia,10 % killer whale,20,diverse,+ other deployments,0.965247318847043,1.0,4.0,False
+StraitofGeorgia,10 % killer whale,40,random,local only,0.8969170645361826,1.0,4.0,False
+StraitofGeorgia,10 % killer whale,40,random,+ other deployments,0.9625920899175964,1.0,4.0,False
+StraitofGeorgia,10 % killer whale,40,top,local only,0.8839128507869647,1.0,28.0,False
+StraitofGeorgia,10 % killer whale,40,top + random,local only,0.9404015932726578,1.0,20.0,False
+StraitofGeorgia,10 % killer whale,40,top + random,+ other deployments,0.9632303140609261,1.0,20.0,False
+StraitofGeorgia,10 % killer whale,40,uncertain,local only,0.8163894995524079,1.0,11.0,False
+StraitofGeorgia,10 % killer whale,40,diverse,local only,0.9331237751003191,1.0,10.0,False
+StraitofGeorgia,10 % killer whale,40,diverse,+ other deployments,0.9618970523684428,1.0,10.0,False
+StraitofGeorgia,10 % killer whale,100,random,local only,0.8958124150713405,1.0,8.0,False
+StraitofGeorgia,10 % killer whale,100,random,+ other deployments,0.9627856706163795,1.0,8.0,False
+StraitofGeorgia,10 % killer whale,100,top,local only,0.9161578824523496,1.0,28.0,False
+StraitofGeorgia,10 % killer whale,100,top + random,local only,0.9153621944874945,1.0,28.0,False
+StraitofGeorgia,10 % killer whale,100,top + random,+ other deployments,0.9598639224395961,1.0,28.0,False
+StraitofGeorgia,10 % killer whale,100,uncertain,local only,0.8766082564881279,1.0,14.0,False
+StraitofGeorgia,10 % killer whale,100,diverse,local only,0.902130874762987,1.0,27.0,False
+StraitofGeorgia,10 % killer whale,100,diverse,+ other deployments,0.9559685618423241,1.0,27.0,False
+StraitofGeorgia,10 % killer whale,10,random,local only,0.8660278243072862,2.0,1.0,False
+StraitofGeorgia,10 % killer whale,10,random,+ other deployments,0.9598009378104051,2.0,1.0,False
+StraitofGeorgia,10 % killer whale,10,top,local only,0.9759841687489432,2.0,10.0,True
+StraitofGeorgia,10 % killer whale,10,top + random,local only,0.9665931203376132,2.0,5.0,False
+StraitofGeorgia,10 % killer whale,10,top + random,+ other deployments,0.9713320771902741,2.0,5.0,False
+StraitofGeorgia,10 % killer whale,10,uncertain,local only,0.6226796977333119,2.0,6.0,False
+StraitofGeorgia,10 % killer whale,10,diverse,local only,0.9267113276999642,2.0,2.0,False
+StraitofGeorgia,10 % killer whale,10,diverse,+ other deployments,0.961225066162391,2.0,2.0,False
+StraitofGeorgia,10 % killer whale,20,random,local only,0.9462606134344687,2.0,1.0,False
+StraitofGeorgia,10 % killer whale,20,random,+ other deployments,0.9667048808252189,2.0,1.0,False
+StraitofGeorgia,10 % killer whale,20,top,local only,0.814311532929179,2.0,19.0,False
+StraitofGeorgia,10 % killer whale,20,top + random,local only,0.9438861400341979,2.0,12.0,False
+StraitofGeorgia,10 % killer whale,20,top + random,+ other deployments,0.9628247461704447,2.0,12.0,False
+StraitofGeorgia,10 % killer whale,20,uncertain,local only,0.7073811076900539,2.0,8.0,False
+StraitofGeorgia,10 % killer whale,20,diverse,local only,0.9324334148407533,2.0,2.0,False
+StraitofGeorgia,10 % killer whale,20,diverse,+ other deployments,0.9632470449361296,2.0,2.0,False
+StraitofGeorgia,10 % killer whale,40,random,local only,0.9457787334547735,2.0,6.0,False
+StraitofGeorgia,10 % killer whale,40,random,+ other deployments,0.9647773510804386,2.0,6.0,False
+StraitofGeorgia,10 % killer whale,40,top,local only,0.8858583157526807,2.0,28.0,False
+StraitofGeorgia,10 % killer whale,40,top + random,local only,0.8999215457572427,2.0,20.0,False
+StraitofGeorgia,10 % killer whale,40,top + random,+ other deployments,0.9554625265137944,2.0,20.0,False
+StraitofGeorgia,10 % killer whale,40,uncertain,local only,0.7995106411505823,2.0,12.0,False
+StraitofGeorgia,10 % killer whale,40,diverse,local only,0.9404623691897842,2.0,9.0,False
+StraitofGeorgia,10 % killer whale,40,diverse,+ other deployments,0.9626622621219568,2.0,9.0,False
+StraitofGeorgia,10 % killer whale,100,random,local only,0.9385259788386211,2.0,8.0,False
+StraitofGeorgia,10 % killer whale,100,random,+ other deployments,0.9660616771259063,2.0,8.0,False
+StraitofGeorgia,10 % killer whale,100,top,local only,0.9265236340384947,2.0,28.0,False
+StraitofGeorgia,10 % killer whale,100,top + random,local only,0.9271230849543647,2.0,28.0,False
+StraitofGeorgia,10 % killer whale,100,top + random,+ other deployments,0.962357265891089,2.0,28.0,False
+StraitofGeorgia,10 % killer whale,100,uncertain,local only,0.9000525889050958,2.0,14.0,False
+StraitofGeorgia,10 % killer whale,100,diverse,local only,0.9281064104957469,2.0,25.0,False
+StraitofGeorgia,10 % killer whale,100,diverse,+ other deployments,0.963423892383258,2.0,25.0,False
+StraitofGeorgia,10 % killer whale,10,random,local only,0.8692304798193434,3.0,1.0,False
+StraitofGeorgia,10 % killer whale,10,random,+ other deployments,0.9612410904955071,3.0,1.0,False
+StraitofGeorgia,10 % killer whale,10,top,local only,0.9759841687489432,3.0,10.0,True
+StraitofGeorgia,10 % killer whale,10,top + random,local only,0.939987469821765,3.0,5.0,False
+StraitofGeorgia,10 % killer whale,10,top + random,+ other deployments,0.9600756516383938,3.0,5.0,False
+StraitofGeorgia,10 % killer whale,10,uncertain,local only,0.6804500433405213,3.0,4.0,False
+StraitofGeorgia,10 % killer whale,10,diverse,local only,0.9503492569478381,3.0,1.0,False
+StraitofGeorgia,10 % killer whale,10,diverse,+ other deployments,0.9655641091981969,3.0,1.0,False
+StraitofGeorgia,10 % killer whale,20,random,local only,0.7764085247489986,3.0,1.0,False
+StraitofGeorgia,10 % killer whale,20,random,+ other deployments,0.9607886808153805,3.0,1.0,False
+StraitofGeorgia,10 % killer whale,20,top,local only,0.9759841687489432,3.0,20.0,True
+StraitofGeorgia,10 % killer whale,20,top + random,local only,0.9607478862214167,3.0,10.0,False
+StraitofGeorgia,10 % killer whale,20,top + random,+ other deployments,0.9694460910397892,3.0,10.0,False
+StraitofGeorgia,10 % killer whale,20,uncertain,local only,0.8216563833570099,3.0,8.0,False
+StraitofGeorgia,10 % killer whale,20,diverse,local only,0.8974627499808985,3.0,5.0,False
+StraitofGeorgia,10 % killer whale,20,diverse,+ other deployments,0.9600879527691518,3.0,5.0,False
+StraitofGeorgia,10 % killer whale,40,random,local only,0.9220326162839156,3.0,8.0,False
+StraitofGeorgia,10 % killer whale,40,random,+ other deployments,0.9601159722992634,3.0,8.0,False
+StraitofGeorgia,10 % killer whale,40,top,local only,0.9033603569600613,3.0,27.0,False
+StraitofGeorgia,10 % killer whale,40,top + random,local only,0.912391174529679,3.0,21.0,False
+StraitofGeorgia,10 % killer whale,40,top + random,+ other deployments,0.9577216457826276,3.0,21.0,False
+StraitofGeorgia,10 % killer whale,40,uncertain,local only,0.8614159018506342,3.0,8.0,False
+StraitofGeorgia,10 % killer whale,40,diverse,local only,0.9381088759519077,3.0,11.0,False
+StraitofGeorgia,10 % killer whale,40,diverse,+ other deployments,0.9624191953836032,3.0,11.0,False
+StraitofGeorgia,10 % killer whale,100,random,local only,0.9447034108548037,3.0,10.0,False
+StraitofGeorgia,10 % killer whale,100,random,+ other deployments,0.9660206694738449,3.0,10.0,False
+StraitofGeorgia,10 % killer whale,100,top,local only,0.9394534735659947,3.0,27.0,False
+StraitofGeorgia,10 % killer whale,100,top + random,local only,0.9411940667373829,3.0,27.0,False
+StraitofGeorgia,10 % killer whale,100,top + random,+ other deployments,0.964695772648448,3.0,27.0,False
+StraitofGeorgia,10 % killer whale,100,uncertain,local only,0.9253580439102335,3.0,13.0,False
+StraitofGeorgia,10 % killer whale,100,diverse,local only,0.9100777113216232,3.0,26.0,False
+StraitofGeorgia,10 % killer whale,100,diverse,+ other deployments,0.9584533069897883,3.0,26.0,False
+StraitofGeorgia,10 % killer whale,10,random,local only,0.842363843345086,4.0,1.0,False
+StraitofGeorgia,10 % killer whale,10,random,+ other deployments,0.9591084025284659,4.0,1.0,False
+StraitofGeorgia,10 % killer whale,10,top,local only,0.9759841687489432,4.0,10.0,True
+StraitofGeorgia,10 % killer whale,10,top + random,local only,0.9402790833293069,4.0,5.0,False
+StraitofGeorgia,10 % killer whale,10,top + random,+ other deployments,0.9585746281964507,4.0,5.0,False
+StraitofGeorgia,10 % killer whale,10,uncertain,local only,0.5681912737918541,4.0,6.0,False
+StraitofGeorgia,10 % killer whale,10,diverse,local only,0.9510833564026058,4.0,1.0,False
+StraitofGeorgia,10 % killer whale,10,diverse,+ other deployments,0.9660964242747074,4.0,1.0,False
+StraitofGeorgia,10 % killer whale,20,random,local only,0.9299721991703932,4.0,3.0,False
+StraitofGeorgia,10 % killer whale,20,random,+ other deployments,0.9632422294913137,4.0,3.0,False
+StraitofGeorgia,10 % killer whale,20,top,local only,0.9759841687489432,4.0,20.0,True
+StraitofGeorgia,10 % killer whale,20,top + random,local only,0.9617916192077166,4.0,11.0,False
+StraitofGeorgia,10 % killer whale,20,top + random,+ other deployments,0.9688242526220333,4.0,11.0,False
+StraitofGeorgia,10 % killer whale,20,uncertain,local only,0.6977238728689523,4.0,9.0,False
+StraitofGeorgia,10 % killer whale,20,diverse,local only,0.9527449869274528,4.0,4.0,False
+StraitofGeorgia,10 % killer whale,20,diverse,+ other deployments,0.9633691807201343,4.0,4.0,False
+StraitofGeorgia,10 % killer whale,40,random,local only,0.9153063449638469,4.0,2.0,False
+StraitofGeorgia,10 % killer whale,40,random,+ other deployments,0.964953013213999,4.0,2.0,False
+StraitofGeorgia,10 % killer whale,40,top,local only,0.9085145640264959,4.0,28.0,False
+StraitofGeorgia,10 % killer whale,40,top + random,local only,0.9414636271801667,4.0,22.0,False
+StraitofGeorgia,10 % killer whale,40,top + random,+ other deployments,0.9619107098598713,4.0,22.0,False
+StraitofGeorgia,10 % killer whale,40,uncertain,local only,0.8407440447775736,4.0,11.0,False
+StraitofGeorgia,10 % killer whale,40,diverse,local only,0.9454607759983028,4.0,11.0,False
+StraitofGeorgia,10 % killer whale,40,diverse,+ other deployments,0.9635457991726067,4.0,11.0,False
+StraitofGeorgia,10 % killer whale,100,random,local only,0.9529332556417374,4.0,13.0,False
+StraitofGeorgia,10 % killer whale,100,random,+ other deployments,0.9676926771682315,4.0,13.0,False
+StraitofGeorgia,10 % killer whale,100,top,local only,0.9339173788068814,4.0,28.0,False
+StraitofGeorgia,10 % killer whale,100,top + random,local only,0.9407183783941738,4.0,28.0,False
+StraitofGeorgia,10 % killer whale,100,top + random,+ other deployments,0.9630666471468498,4.0,28.0,False
+StraitofGeorgia,10 % killer whale,100,uncertain,local only,0.9106874007621213,4.0,15.0,False
+StraitofGeorgia,10 % killer whale,100,diverse,local only,0.9296144209672418,4.0,27.0,False
+StraitofGeorgia,10 % killer whale,100,diverse,+ other deployments,0.9605693679934072,4.0,27.0,False
+Tekteksen,-,0,no labels (other deployments),-,0.9383133724761408,,,
+Tekteksen,half killer whale,10,random,local only,0.8769652412782678,0.0,5.0,False
+Tekteksen,half killer whale,10,random,+ other deployments,0.9365909402223622,0.0,5.0,False
+Tekteksen,half killer whale,10,top,local only,0.9383133724761408,0.0,10.0,True
+Tekteksen,half killer whale,10,top + random,local only,0.9284903782572143,0.0,7.0,False
+Tekteksen,half killer whale,10,top + random,+ other deployments,0.9517913870101737,0.0,7.0,False
+Tekteksen,half killer whale,10,uncertain,local only,0.6495147630047842,0.0,6.0,False
+Tekteksen,half killer whale,10,diverse,local only,0.923931562655382,0.0,3.0,False
+Tekteksen,half killer whale,10,diverse,+ other deployments,0.9485893328925663,0.0,3.0,False
+Tekteksen,half killer whale,20,random,local only,0.9243832092424005,0.0,7.0,False
+Tekteksen,half killer whale,20,random,+ other deployments,0.9432736119237762,0.0,7.0,False
+Tekteksen,half killer whale,20,top,local only,0.9383133724761408,0.0,20.0,True
+Tekteksen,half killer whale,20,top + random,local only,0.9100459419293554,0.0,14.0,False
+Tekteksen,half killer whale,20,top + random,+ other deployments,0.9461692830073579,0.0,14.0,False
+Tekteksen,half killer whale,20,uncertain,local only,0.7920791343368553,0.0,12.0,False
+Tekteksen,half killer whale,20,diverse,local only,0.927050097340333,0.0,10.0,False
+Tekteksen,half killer whale,20,diverse,+ other deployments,0.9516442828699353,0.0,10.0,False
+Tekteksen,half killer whale,40,random,local only,0.9294772117756094,0.0,23.0,False
+Tekteksen,half killer whale,40,random,+ other deployments,0.9471328831632125,0.0,23.0,False
+Tekteksen,half killer whale,40,top,local only,0.9383133724761408,0.0,40.0,True
+Tekteksen,half killer whale,40,top + random,local only,0.9519896874981212,0.0,28.0,False
+Tekteksen,half killer whale,40,top + random,+ other deployments,0.9542879637419731,0.0,28.0,False
+Tekteksen,half killer whale,40,uncertain,local only,0.8088216063977024,0.0,19.0,False
+Tekteksen,half killer whale,40,diverse,local only,0.9508374872115183,0.0,19.0,False
+Tekteksen,half killer whale,40,diverse,+ other deployments,0.9529504776367498,0.0,19.0,False
+Tekteksen,half killer whale,100,random,local only,0.9448787399909042,0.0,46.0,False
+Tekteksen,half killer whale,100,random,+ other deployments,0.9544578163724018,0.0,46.0,False
+Tekteksen,half killer whale,100,top,local only,0.8419835296479793,0.0,99.0,False
+Tekteksen,half killer whale,100,top + random,local only,0.9503585154906862,0.0,76.0,False
+Tekteksen,half killer whale,100,top + random,+ other deployments,0.952922878313971,0.0,76.0,False
+Tekteksen,half killer whale,100,uncertain,local only,0.8934475140864597,0.0,57.0,False
+Tekteksen,half killer whale,100,diverse,local only,0.950941061797818,0.0,55.0,False
+Tekteksen,half killer whale,100,diverse,+ other deployments,0.9542030312232664,0.0,55.0,False
+Tekteksen,half killer whale,10,random,local only,0.8620038622462646,1.0,5.0,False
+Tekteksen,half killer whale,10,random,+ other deployments,0.9263686234797053,1.0,5.0,False
+Tekteksen,half killer whale,10,top + random,local only,0.891762529042059,1.0,7.0,False
+Tekteksen,half killer whale,10,top + random,+ other deployments,0.9439960777561001,1.0,7.0,False
+Tekteksen,half killer whale,10,diverse,local only,0.9347247986453308,1.0,3.0,False
+Tekteksen,half killer whale,10,diverse,+ other deployments,0.9501941483207256,1.0,3.0,False
+Tekteksen,half killer whale,20,random,local only,0.9339544311504573,1.0,10.0,False
+Tekteksen,half killer whale,20,random,+ other deployments,0.9479397992220457,1.0,10.0,False
+Tekteksen,half killer whale,20,top + random,local only,0.9229305087294873,1.0,14.0,False
+Tekteksen,half killer whale,20,top + random,+ other deployments,0.9479906326923873,1.0,14.0,False
+Tekteksen,half killer whale,20,diverse,local only,0.9236396914155891,1.0,11.0,False
+Tekteksen,half killer whale,20,diverse,+ other deployments,0.9502832170344391,1.0,11.0,False
+Tekteksen,half killer whale,40,random,local only,0.9304503881491474,1.0,18.0,False
+Tekteksen,half killer whale,40,random,+ other deployments,0.9528278874243228,1.0,18.0,False
+Tekteksen,half killer whale,40,top + random,local only,0.9249580097806872,1.0,31.0,False
+Tekteksen,half killer whale,40,top + random,+ other deployments,0.9433743405378302,1.0,31.0,False
+Tekteksen,half killer whale,40,diverse,local only,0.9496582814019645,1.0,20.0,False
+Tekteksen,half killer whale,40,diverse,+ other deployments,0.9549493996848137,1.0,20.0,False
+Tekteksen,half killer whale,100,random,local only,0.9435349782657891,1.0,45.0,False
+Tekteksen,half killer whale,100,random,+ other deployments,0.9502117493870982,1.0,45.0,False
+Tekteksen,half killer whale,100,top + random,local only,0.949905043465988,1.0,75.0,False
+Tekteksen,half killer whale,100,top + random,+ other deployments,0.953216797847404,1.0,75.0,False
+Tekteksen,half killer whale,100,diverse,local only,0.9545775280266895,1.0,60.0,False
+Tekteksen,half killer whale,100,diverse,+ other deployments,0.9545163081798628,1.0,60.0,False
+Tekteksen,half killer whale,10,random,local only,0.8990196774261624,2.0,7.0,False
+Tekteksen,half killer whale,10,random,+ other deployments,0.9299080754504906,2.0,7.0,False
+Tekteksen,half killer whale,10,top + random,local only,0.9081240225333107,2.0,8.0,False
+Tekteksen,half killer whale,10,top + random,+ other deployments,0.9474278422981014,2.0,8.0,False
+Tekteksen,half killer whale,10,diverse,local only,0.9192402415735736,2.0,4.0,False
+Tekteksen,half killer whale,10,diverse,+ other deployments,0.9500686813535187,2.0,4.0,False
+Tekteksen,half killer whale,20,random,local only,0.9114563063442958,2.0,12.0,False
+Tekteksen,half killer whale,20,random,+ other deployments,0.9409466533362679,2.0,12.0,False
+Tekteksen,half killer whale,20,top + random,local only,0.9134514581456484,2.0,12.0,False
+Tekteksen,half killer whale,20,top + random,+ other deployments,0.9508740051152088,2.0,12.0,False
+Tekteksen,half killer whale,20,diverse,local only,0.9340402166039167,2.0,9.0,False
+Tekteksen,half killer whale,20,diverse,+ other deployments,0.9527041391833977,2.0,9.0,False
+Tekteksen,half killer whale,40,random,local only,0.9326148606288656,2.0,24.0,False
+Tekteksen,half killer whale,40,random,+ other deployments,0.9506925138323501,2.0,24.0,False
+Tekteksen,half killer whale,40,top + random,local only,0.9493924798664499,2.0,30.0,False
+Tekteksen,half killer whale,40,top + random,+ other deployments,0.9571433448682133,2.0,30.0,False
+Tekteksen,half killer whale,40,diverse,local only,0.9553567976872019,2.0,17.0,False
+Tekteksen,half killer whale,40,diverse,+ other deployments,0.9566772040075032,2.0,17.0,False
+Tekteksen,half killer whale,100,random,local only,0.9404501994373484,2.0,42.0,False
+Tekteksen,half killer whale,100,random,+ other deployments,0.9498357970402727,2.0,42.0,False
+Tekteksen,half killer whale,100,top + random,local only,0.952320227437158,2.0,72.0,False
+Tekteksen,half killer whale,100,top + random,+ other deployments,0.9561842331319863,2.0,72.0,False
+Tekteksen,half killer whale,100,diverse,local only,0.9498337108516566,2.0,61.0,False
+Tekteksen,half killer whale,100,diverse,+ other deployments,0.9529209755338588,2.0,61.0,False
+Tekteksen,half killer whale,10,random,local only,0.9323270877341794,3.0,5.0,False
+Tekteksen,half killer whale,10,random,+ other deployments,0.95050068771746,3.0,5.0,False
+Tekteksen,half killer whale,10,top + random,local only,0.9155703670253644,3.0,8.0,False
+Tekteksen,half killer whale,10,top + random,+ other deployments,0.9444709773378231,3.0,8.0,False
+Tekteksen,half killer whale,10,diverse,local only,0.8977220533252381,3.0,2.0,False
+Tekteksen,half killer whale,10,diverse,+ other deployments,0.9517088152845017,3.0,2.0,False
+Tekteksen,half killer whale,20,random,local only,0.7774166013352256,3.0,9.0,False
+Tekteksen,half killer whale,20,random,+ other deployments,0.9325491283950649,3.0,9.0,False
+Tekteksen,half killer whale,20,top + random,local only,0.922119080169473,3.0,12.0,False
+Tekteksen,half killer whale,20,top + random,+ other deployments,0.9471673814146038,3.0,12.0,False
+Tekteksen,half killer whale,20,diverse,local only,0.953093031461947,3.0,8.0,False
+Tekteksen,half killer whale,20,diverse,+ other deployments,0.9562090998120447,3.0,8.0,False
+Tekteksen,half killer whale,40,random,local only,0.9269253377485779,3.0,24.0,False
+Tekteksen,half killer whale,40,random,+ other deployments,0.9427663790590192,3.0,24.0,False
+Tekteksen,half killer whale,40,top + random,local only,0.947193039404699,3.0,28.0,False
+Tekteksen,half killer whale,40,top + random,+ other deployments,0.9521703285333081,3.0,28.0,False
+Tekteksen,half killer whale,40,diverse,local only,0.9538629922429783,3.0,17.0,False
+Tekteksen,half killer whale,40,diverse,+ other deployments,0.9573952802307142,3.0,17.0,False
+Tekteksen,half killer whale,100,random,local only,0.9448202436869441,3.0,48.0,False
+Tekteksen,half killer whale,100,random,+ other deployments,0.9537156936869091,3.0,48.0,False
+Tekteksen,half killer whale,100,top + random,local only,0.9498151872166117,3.0,74.0,False
+Tekteksen,half killer whale,100,top + random,+ other deployments,0.9532885435090621,3.0,74.0,False
+Tekteksen,half killer whale,100,diverse,local only,0.9543407318705687,3.0,60.0,False
+Tekteksen,half killer whale,100,diverse,+ other deployments,0.9545104508019845,3.0,60.0,False
+Tekteksen,half killer whale,10,random,local only,0.8408376261137678,4.0,3.0,False
+Tekteksen,half killer whale,10,random,+ other deployments,0.9336800981984114,4.0,3.0,False
+Tekteksen,half killer whale,10,top + random,local only,0.8581843078019119,4.0,8.0,False
+Tekteksen,half killer whale,10,top + random,+ other deployments,0.9284805811682628,4.0,8.0,False
+Tekteksen,half killer whale,10,diverse,local only,0.9242176917205431,4.0,5.0,False
+Tekteksen,half killer whale,10,diverse,+ other deployments,0.9455508851163656,4.0,5.0,False
+Tekteksen,half killer whale,20,random,local only,0.8966548346394001,4.0,11.0,False
+Tekteksen,half killer whale,20,random,+ other deployments,0.9337287419283892,4.0,11.0,False
+Tekteksen,half killer whale,20,top + random,local only,0.9319533028777445,4.0,17.0,False
+Tekteksen,half killer whale,20,top + random,+ other deployments,0.9508622089844705,4.0,17.0,False
+Tekteksen,half killer whale,20,diverse,local only,0.9366071845239892,4.0,8.0,False
+Tekteksen,half killer whale,20,diverse,+ other deployments,0.9524971412050354,4.0,8.0,False
+Tekteksen,half killer whale,40,random,local only,0.9341627784069755,4.0,21.0,False
+Tekteksen,half killer whale,40,random,+ other deployments,0.9476428446930267,4.0,21.0,False
+Tekteksen,half killer whale,40,top + random,local only,0.9304294100193016,4.0,30.0,False
+Tekteksen,half killer whale,40,top + random,+ other deployments,0.9456163188757362,4.0,30.0,False
+Tekteksen,half killer whale,40,diverse,local only,0.9441022932268609,4.0,18.0,False
+Tekteksen,half killer whale,40,diverse,+ other deployments,0.9523624485086859,4.0,18.0,False
+Tekteksen,half killer whale,100,random,local only,0.9525750568806766,4.0,51.0,False
+Tekteksen,half killer whale,100,random,+ other deployments,0.9547624309333396,4.0,51.0,False
+Tekteksen,half killer whale,100,top + random,local only,0.9549094550133859,4.0,72.0,False
+Tekteksen,half killer whale,100,top + random,+ other deployments,0.9560547277041058,4.0,72.0,False
+Tekteksen,half killer whale,100,diverse,local only,0.9538064295613637,4.0,60.0,False
+Tekteksen,half killer whale,100,diverse,+ other deployments,0.9542490980351355,4.0,60.0,False
+Tekteksen,10 % killer whale,10,random,local only,0.5978736228418161,0.0,1.0,False
+Tekteksen,10 % killer whale,10,random,+ other deployments,0.9075246237509507,0.0,1.0,False
+Tekteksen,10 % killer whale,10,top,local only,0.9383133724761408,0.0,10.0,True
+Tekteksen,10 % killer whale,10,top + random,local only,0.8899316446144956,0.0,5.0,False
+Tekteksen,10 % killer whale,10,top + random,+ other deployments,0.9318217553794504,0.0,5.0,False
+Tekteksen,10 % killer whale,10,uncertain,local only,0.5131717179988279,0.0,1.0,False
+Tekteksen,10 % killer whale,10,diverse,local only,0.9383133724761408,0.0,0.0,True
+Tekteksen,10 % killer whale,10,diverse,+ other deployments,0.9320795884137356,0.0,0.0,False
+Tekteksen,10 % killer whale,20,random,local only,0.4639028436486935,0.0,2.0,False
+Tekteksen,10 % killer whale,20,random,+ other deployments,0.9185970223463585,0.0,2.0,False
+Tekteksen,10 % killer whale,20,top,local only,0.8793010088428688,0.0,17.0,False
+Tekteksen,10 % killer whale,20,top + random,local only,0.9390385952072838,0.0,10.0,False
+Tekteksen,10 % killer whale,20,top + random,+ other deployments,0.951128976816877,0.0,10.0,False
+Tekteksen,10 % killer whale,20,uncertain,local only,0.5078216628919178,0.0,1.0,False
+Tekteksen,10 % killer whale,20,diverse,local only,0.9066977793818478,0.0,2.0,False
+Tekteksen,10 % killer whale,20,diverse,+ other deployments,0.9463526499591426,0.0,2.0,False
+Tekteksen,10 % killer whale,40,random,local only,0.8498169550887243,0.0,7.0,False
+Tekteksen,10 % killer whale,40,random,+ other deployments,0.9413346704259686,0.0,7.0,False
+Tekteksen,10 % killer whale,40,top,local only,0.9241303606119365,0.0,25.0,False
+Tekteksen,10 % killer whale,40,top + random,local only,0.9301750932460597,0.0,17.0,False
+Tekteksen,10 % killer whale,40,top + random,+ other deployments,0.9448732934817143,0.0,17.0,False
+Tekteksen,10 % killer whale,40,uncertain,local only,0.7280587519369861,0.0,4.0,False
+Tekteksen,10 % killer whale,40,diverse,local only,0.9244767488139876,0.0,6.0,False
+Tekteksen,10 % killer whale,40,diverse,+ other deployments,0.944940411475444,0.0,6.0,False
+Tekteksen,10 % killer whale,100,random,local only,0.9315441421867118,0.0,11.0,False
+Tekteksen,10 % killer whale,100,random,+ other deployments,0.9464563374247212,0.0,11.0,False
+Tekteksen,10 % killer whale,100,top,local only,0.9260161703775021,0.0,33.0,False
+Tekteksen,10 % killer whale,100,top + random,local only,0.9489912243484239,0.0,32.0,False
+Tekteksen,10 % killer whale,100,top + random,+ other deployments,0.9538757437007559,0.0,32.0,False
+Tekteksen,10 % killer whale,100,uncertain,local only,0.7982430656230787,0.0,14.0,False
+Tekteksen,10 % killer whale,100,diverse,local only,0.9461353244326374,0.0,21.0,False
+Tekteksen,10 % killer whale,100,diverse,+ other deployments,0.9547582179005064,0.0,21.0,False
+Tekteksen,10 % killer whale,10,random,local only,0.9383133724761408,1.0,0.0,True
+Tekteksen,10 % killer whale,10,random,+ other deployments,0.9159026547817009,1.0,0.0,False
+Tekteksen,10 % killer whale,10,top,local only,0.9383133724761408,1.0,10.0,True
+Tekteksen,10 % killer whale,10,top + random,local only,0.9105190840077937,1.0,5.0,False
+Tekteksen,10 % killer whale,10,top + random,+ other deployments,0.9328771816543355,1.0,5.0,False
+Tekteksen,10 % killer whale,10,uncertain,local only,0.5658444223869458,1.0,2.0,False
+Tekteksen,10 % killer whale,10,diverse,local only,0.9383133724761408,1.0,0.0,True
+Tekteksen,10 % killer whale,10,diverse,+ other deployments,0.9433047387659333,1.0,0.0,False
+Tekteksen,10 % killer whale,20,random,local only,0.8473418775118366,1.0,2.0,False
+Tekteksen,10 % killer whale,20,random,+ other deployments,0.9252751777759066,1.0,2.0,False
+Tekteksen,10 % killer whale,20,top,local only,0.8986924054704055,1.0,17.0,False
+Tekteksen,10 % killer whale,20,top + random,local only,0.9284368157117665,1.0,11.0,False
+Tekteksen,10 % killer whale,20,top + random,+ other deployments,0.9416128570136337,1.0,11.0,False
+Tekteksen,10 % killer whale,20,uncertain,local only,0.6198410710020086,1.0,3.0,False
+Tekteksen,10 % killer whale,20,diverse,local only,0.9320816711859293,1.0,2.0,False
+Tekteksen,10 % killer whale,20,diverse,+ other deployments,0.9466611553627379,1.0,2.0,False
+Tekteksen,10 % killer whale,40,random,local only,0.9030837509712848,1.0,6.0,False
+Tekteksen,10 % killer whale,40,random,+ other deployments,0.9495083081483013,1.0,6.0,False
+Tekteksen,10 % killer whale,40,top,local only,0.923893637902341,1.0,25.0,False
+Tekteksen,10 % killer whale,40,top + random,local only,0.9410682206055114,1.0,19.0,False
+Tekteksen,10 % killer whale,40,top + random,+ other deployments,0.9475537309191921,1.0,19.0,False
+Tekteksen,10 % killer whale,40,uncertain,local only,0.6533365163635416,1.0,4.0,False
+Tekteksen,10 % killer whale,40,diverse,local only,0.9385338890317197,1.0,4.0,False
+Tekteksen,10 % killer whale,40,diverse,+ other deployments,0.9486787218310233,1.0,4.0,False
+Tekteksen,10 % killer whale,100,random,local only,0.9206391292362053,1.0,12.0,False
+Tekteksen,10 % killer whale,100,random,+ other deployments,0.9473698180633925,1.0,12.0,False
+Tekteksen,10 % killer whale,100,top,local only,0.9257077805567722,1.0,40.0,False
+Tekteksen,10 % killer whale,100,top + random,local only,0.9556154584628783,1.0,32.0,False
+Tekteksen,10 % killer whale,100,top + random,+ other deployments,0.9573668405273082,1.0,32.0,False
+Tekteksen,10 % killer whale,100,uncertain,local only,0.8702863452793077,1.0,17.0,False
+Tekteksen,10 % killer whale,100,diverse,local only,0.9467255347803224,1.0,18.0,False
+Tekteksen,10 % killer whale,100,diverse,+ other deployments,0.9534028400957314,1.0,18.0,False
+Tekteksen,10 % killer whale,10,random,local only,0.9081158676182086,2.0,2.0,False
+Tekteksen,10 % killer whale,10,random,+ other deployments,0.9368901517315531,2.0,2.0,False
+Tekteksen,10 % killer whale,10,top,local only,0.9383133724761408,2.0,10.0,True
+Tekteksen,10 % killer whale,10,top + random,local only,0.9276898846609128,2.0,5.0,False
+Tekteksen,10 % killer whale,10,top + random,+ other deployments,0.9453630903546265,2.0,5.0,False
+Tekteksen,10 % killer whale,10,uncertain,local only,0.55013644263583,2.0,2.0,False
+Tekteksen,10 % killer whale,10,diverse,local only,0.9383133724761408,2.0,0.0,True
+Tekteksen,10 % killer whale,10,diverse,+ other deployments,0.9383230038481479,2.0,0.0,False
+Tekteksen,10 % killer whale,20,random,local only,0.8931617227470053,2.0,3.0,False
+Tekteksen,10 % killer whale,20,random,+ other deployments,0.9403007924553826,2.0,3.0,False
+Tekteksen,10 % killer whale,20,top,local only,0.7948399290302272,2.0,18.0,False
+Tekteksen,10 % killer whale,20,top + random,local only,0.93396066328722,2.0,11.0,False
+Tekteksen,10 % killer whale,20,top + random,+ other deployments,0.9478218926607648,2.0,11.0,False
+Tekteksen,10 % killer whale,20,uncertain,local only,0.6896764697240274,2.0,3.0,False
+Tekteksen,10 % killer whale,20,diverse,local only,0.8628161659294841,2.0,1.0,False
+Tekteksen,10 % killer whale,20,diverse,+ other deployments,0.932381595716654,2.0,1.0,False
+Tekteksen,10 % killer whale,40,random,local only,0.8810701296935429,2.0,1.0,False
+Tekteksen,10 % killer whale,40,random,+ other deployments,0.9430227272508762,2.0,1.0,False
+Tekteksen,10 % killer whale,40,top,local only,0.9084347864998256,2.0,27.0,False
+Tekteksen,10 % killer whale,40,top + random,local only,0.9435583901721912,2.0,20.0,False
+Tekteksen,10 % killer whale,40,top + random,+ other deployments,0.9495355252596366,2.0,20.0,False
+Tekteksen,10 % killer whale,40,uncertain,local only,0.8203684587782103,2.0,7.0,False
+Tekteksen,10 % killer whale,40,diverse,local only,0.91923553403044,2.0,3.0,False
+Tekteksen,10 % killer whale,40,diverse,+ other deployments,0.9486258383763397,2.0,3.0,False
+Tekteksen,10 % killer whale,100,random,local only,0.8451159536243611,2.0,8.0,False
+Tekteksen,10 % killer whale,100,random,+ other deployments,0.9386994530548923,2.0,8.0,False
+Tekteksen,10 % killer whale,100,top,local only,0.9175697900859134,2.0,38.0,False
+Tekteksen,10 % killer whale,100,top + random,local only,0.9489439788619585,2.0,34.0,False
+Tekteksen,10 % killer whale,100,top + random,+ other deployments,0.9563708980160984,2.0,34.0,False
+Tekteksen,10 % killer whale,100,uncertain,local only,0.8753418369601558,2.0,17.0,False
+Tekteksen,10 % killer whale,100,diverse,local only,0.9379031254661317,2.0,19.0,False
+Tekteksen,10 % killer whale,100,diverse,+ other deployments,0.9513674504664104,2.0,19.0,False
+Tekteksen,10 % killer whale,10,random,local only,0.8178321983958783,3.0,1.0,False
+Tekteksen,10 % killer whale,10,random,+ other deployments,0.9171397998136398,3.0,1.0,False
+Tekteksen,10 % killer whale,10,top,local only,0.762009071848434,3.0,9.0,False
+Tekteksen,10 % killer whale,10,top + random,local only,0.8983385937584848,3.0,6.0,False
+Tekteksen,10 % killer whale,10,top + random,+ other deployments,0.9334477701404335,3.0,6.0,False
+Tekteksen,10 % killer whale,10,uncertain,local only,0.8565938095029729,3.0,2.0,False
+Tekteksen,10 % killer whale,10,diverse,local only,0.8585533224905144,3.0,1.0,False
+Tekteksen,10 % killer whale,10,diverse,+ other deployments,0.94526742842018,3.0,1.0,False
+Tekteksen,10 % killer whale,20,random,local only,0.9073780665052089,3.0,1.0,False
+Tekteksen,10 % killer whale,20,random,+ other deployments,0.9323901717694234,3.0,1.0,False
+Tekteksen,10 % killer whale,20,top,local only,0.8624258851984505,3.0,17.0,False
+Tekteksen,10 % killer whale,20,top + random,local only,0.9398032201603418,3.0,12.0,False
+Tekteksen,10 % killer whale,20,top + random,+ other deployments,0.949588221503168,3.0,12.0,False
+Tekteksen,10 % killer whale,20,uncertain,local only,0.8367549922265958,3.0,2.0,False
+Tekteksen,10 % killer whale,20,diverse,local only,0.8422830055263122,3.0,2.0,False
+Tekteksen,10 % killer whale,20,diverse,+ other deployments,0.9519917685167161,3.0,2.0,False
+Tekteksen,10 % killer whale,40,random,local only,0.7926504045481209,3.0,6.0,False
+Tekteksen,10 % killer whale,40,random,+ other deployments,0.93344657348735,3.0,6.0,False
+Tekteksen,10 % killer whale,40,top,local only,0.9077528540972162,3.0,25.0,False
+Tekteksen,10 % killer whale,40,top + random,local only,0.9471412306865441,3.0,18.0,False
+Tekteksen,10 % killer whale,40,top + random,+ other deployments,0.9520083531620548,3.0,18.0,False
+Tekteksen,10 % killer whale,40,uncertain,local only,0.7836060907611015,3.0,6.0,False
+Tekteksen,10 % killer whale,40,diverse,local only,0.9473302725666917,3.0,6.0,False
+Tekteksen,10 % killer whale,40,diverse,+ other deployments,0.9524280107762939,3.0,6.0,False
+Tekteksen,10 % killer whale,100,random,local only,0.9330639419163355,3.0,8.0,False
+Tekteksen,10 % killer whale,100,random,+ other deployments,0.945689671558984,3.0,8.0,False
+Tekteksen,10 % killer whale,100,top,local only,0.9131608843531461,3.0,40.0,False
+Tekteksen,10 % killer whale,100,top + random,local only,0.9499469771510506,3.0,30.0,False
+Tekteksen,10 % killer whale,100,top + random,+ other deployments,0.9549457301766011,3.0,30.0,False
+Tekteksen,10 % killer whale,100,uncertain,local only,0.856152228367366,3.0,18.0,False
+Tekteksen,10 % killer whale,100,diverse,local only,0.9485273014343727,3.0,20.0,False
+Tekteksen,10 % killer whale,100,diverse,+ other deployments,0.9527449008422739,3.0,20.0,False
+Tekteksen,10 % killer whale,10,random,local only,0.5986287389575322,4.0,1.0,False
+Tekteksen,10 % killer whale,10,random,+ other deployments,0.9251076820241478,4.0,1.0,False
+Tekteksen,10 % killer whale,10,top,local only,0.9383133724761408,4.0,10.0,True
+Tekteksen,10 % killer whale,10,top + random,local only,0.9152911777813482,4.0,5.0,False
+Tekteksen,10 % killer whale,10,top + random,+ other deployments,0.9362548535403366,4.0,5.0,False
+Tekteksen,10 % killer whale,10,uncertain,local only,0.7465119594576094,4.0,1.0,False
+Tekteksen,10 % killer whale,10,diverse,local only,0.9383133724761408,4.0,0.0,True
+Tekteksen,10 % killer whale,10,diverse,+ other deployments,0.9341256608587514,4.0,0.0,False
+Tekteksen,10 % killer whale,20,random,local only,0.9000065391212247,4.0,2.0,False
+Tekteksen,10 % killer whale,20,random,+ other deployments,0.9319101775129295,4.0,2.0,False
+Tekteksen,10 % killer whale,20,top,local only,0.8442166294335895,4.0,19.0,False
+Tekteksen,10 % killer whale,20,top + random,local only,0.9353376042665976,4.0,10.0,False
+Tekteksen,10 % killer whale,20,top + random,+ other deployments,0.94281193682422,4.0,10.0,False
+Tekteksen,10 % killer whale,20,uncertain,local only,0.8487332984246466,4.0,2.0,False
+Tekteksen,10 % killer whale,20,diverse,local only,0.9072018881141966,4.0,4.0,False
+Tekteksen,10 % killer whale,20,diverse,+ other deployments,0.9421642049726358,4.0,4.0,False
+Tekteksen,10 % killer whale,40,random,local only,0.9143936878790937,4.0,6.0,False
+Tekteksen,10 % killer whale,40,random,+ other deployments,0.941909939763654,4.0,6.0,False
+Tekteksen,10 % killer whale,40,top,local only,0.9175637634581743,4.0,30.0,False
+Tekteksen,10 % killer whale,40,top + random,local only,0.9481636142565724,4.0,22.0,False
+Tekteksen,10 % killer whale,40,top + random,+ other deployments,0.9517941120475961,4.0,22.0,False
+Tekteksen,10 % killer whale,40,uncertain,local only,0.7577070354126739,4.0,4.0,False
+Tekteksen,10 % killer whale,40,diverse,local only,0.9413180286301763,4.0,8.0,False
+Tekteksen,10 % killer whale,40,diverse,+ other deployments,0.9513150427268118,4.0,8.0,False
+Tekteksen,10 % killer whale,100,random,local only,0.9487768429543026,4.0,9.0,False
+Tekteksen,10 % killer whale,100,random,+ other deployments,0.942632146056222,4.0,9.0,False
+Tekteksen,10 % killer whale,100,top,local only,0.9286138388565267,4.0,46.0,False
+Tekteksen,10 % killer whale,100,top + random,local only,0.9509801039258956,4.0,37.0,False
+Tekteksen,10 % killer whale,100,top + random,+ other deployments,0.9539054134819083,4.0,37.0,False
+Tekteksen,10 % killer whale,100,uncertain,local only,0.8770154860627952,4.0,15.0,False
+Tekteksen,10 % killer whale,100,diverse,local only,0.9515183081301867,4.0,26.0,False
+Tekteksen,10 % killer whale,100,diverse,+ other deployments,0.9539452155480851,4.0,26.0,False

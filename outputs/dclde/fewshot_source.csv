@@ -1,181 +1,301 @@
 site,k,draw,model,pr_auc
 BarkleyCanyon,5,0,alpha 0,0.9176369751487192
-BarkleyCanyon,5,0,alpha 0.1,0.9213499111324295
-BarkleyCanyon,5,0,alpha 0.3,0.9246554460855144
-BarkleyCanyon,5,0,alpha 1,0.9237521917844146
-BarkleyCanyon,5,0,alpha 3,0.9032656675843241
-BarkleyCanyon,5,0,rank average: local-only + other deployments,0.8115599299891092
+BarkleyCanyon,5,0,alpha 0.1,0.9207102917446723
+BarkleyCanyon,5,0,alpha 0.3,0.9231444163573725
+BarkleyCanyon,5,0,alpha 1,0.9188861721247166
+BarkleyCanyon,5,0,alpha 3,0.8921777995265083
+BarkleyCanyon,5,0,rank average: local-only + other deployments,0.892064890480196
 BarkleyCanyon,5,1,alpha 0,0.9193213342022288
-BarkleyCanyon,5,1,alpha 0.1,0.9238865039502687
-BarkleyCanyon,5,1,alpha 0.3,0.9290692400418669
-BarkleyCanyon,5,1,alpha 1,0.9301974698666415
-BarkleyCanyon,5,1,alpha 3,0.9166822996176762
-BarkleyCanyon,5,1,rank average: local-only + other deployments,0.8248648390829321
+BarkleyCanyon,5,1,alpha 0.1,0.9229977040868098
+BarkleyCanyon,5,1,alpha 0.3,0.927089763043495
+BarkleyCanyon,5,1,alpha 1,0.9252581535130643
+BarkleyCanyon,5,1,alpha 3,0.9054453349816685
+BarkleyCanyon,5,1,rank average: local-only + other deployments,0.896473837479374
 BarkleyCanyon,5,2,alpha 0,0.9472551870607366
-BarkleyCanyon,5,2,alpha 0.1,0.9506455781436924
-BarkleyCanyon,5,2,alpha 0.3,0.953552422441889
-BarkleyCanyon,5,2,alpha 1,0.9512623745527943
-BarkleyCanyon,5,2,alpha 3,0.9302065078470623
-BarkleyCanyon,5,2,rank average: local-only + other deployments,0.8487995083144695
+BarkleyCanyon,5,2,alpha 0.1,0.9495799187450848
+BarkleyCanyon,5,2,alpha 0.3,0.9510651310227798
+BarkleyCanyon,5,2,alpha 1,0.9436345415773886
+BarkleyCanyon,5,2,alpha 3,0.9143144503894362
+BarkleyCanyon,5,2,rank average: local-only + other deployments,0.912973923961439
 BarkleyCanyon,5,3,alpha 0,0.9546222029393232
-BarkleyCanyon,5,3,alpha 0.1,0.9575245904524559
-BarkleyCanyon,5,3,alpha 0.3,0.9607606004184991
-BarkleyCanyon,5,3,alpha 1,0.9608147916000735
-BarkleyCanyon,5,3,alpha 3,0.9459260157637616
-BarkleyCanyon,5,3,rank average: local-only + other deployments,0.8764504404514946
+BarkleyCanyon,5,3,alpha 0.1,0.9575252195397432
+BarkleyCanyon,5,3,alpha 0.3,0.9600671211686767
+BarkleyCanyon,5,3,alpha 1,0.9576090860451212
+BarkleyCanyon,5,3,alpha 3,0.9355925136800979
+BarkleyCanyon,5,3,rank average: local-only + other deployments,0.9283831663825831
 BarkleyCanyon,5,4,alpha 0,0.9312297246813964
-BarkleyCanyon,5,4,alpha 0.1,0.9413255938454475
-BarkleyCanyon,5,4,alpha 0.3,0.9545306738789272
-BarkleyCanyon,5,4,alpha 1,0.9657487283229499
-BarkleyCanyon,5,4,alpha 3,0.9542469206335026
-BarkleyCanyon,5,4,rank average: local-only + other deployments,0.888028566622731
+BarkleyCanyon,5,4,alpha 0.1,0.9411597062038362
+BarkleyCanyon,5,4,alpha 0.3,0.9549374741138109
+BarkleyCanyon,5,4,alpha 1,0.9662456130353416
+BarkleyCanyon,5,4,alpha 3,0.9489464139192146
+BarkleyCanyon,5,4,rank average: local-only + other deployments,0.9365818629768015
 BarkleyCanyon,20,0,alpha 0,0.9324240832864636
-BarkleyCanyon,20,0,alpha 0.1,0.9419962623086223
-BarkleyCanyon,20,0,alpha 0.3,0.9486393455296488
-BarkleyCanyon,20,0,alpha 1,0.9484906300589097
-BarkleyCanyon,20,0,alpha 3,0.9337219648388166
-BarkleyCanyon,20,0,rank average: local-only + other deployments,0.8202652324377724
+BarkleyCanyon,20,0,alpha 0.1,0.9419426851103557
+BarkleyCanyon,20,0,alpha 0.3,0.9488217408885735
+BarkleyCanyon,20,0,alpha 1,0.9481880226163051
+BarkleyCanyon,20,0,alpha 3,0.9334127120939171
+BarkleyCanyon,20,0,rank average: local-only + other deployments,0.894854221015295
 BarkleyCanyon,20,1,alpha 0,0.9207239010856405
-BarkleyCanyon,20,1,alpha 0.1,0.924846781838479
-BarkleyCanyon,20,1,alpha 0.3,0.9262724470130446
-BarkleyCanyon,20,1,alpha 1,0.9186965554562945
-BarkleyCanyon,20,1,alpha 3,0.8938252530715034
-BarkleyCanyon,20,1,rank average: local-only + other deployments,0.7966106576874536
+BarkleyCanyon,20,1,alpha 0.1,0.9243043041843975
+BarkleyCanyon,20,1,alpha 0.3,0.9255754355318053
+BarkleyCanyon,20,1,alpha 1,0.9176549613466596
+BarkleyCanyon,20,1,alpha 3,0.8964333294499255
+BarkleyCanyon,20,1,rank average: local-only + other deployments,0.8822266576411153
 BarkleyCanyon,20,2,alpha 0,0.9407394020734706
-BarkleyCanyon,20,2,alpha 0.1,0.949694856078639
-BarkleyCanyon,20,2,alpha 0.3,0.9570355249535223
-BarkleyCanyon,20,2,alpha 1,0.9580450007852852
-BarkleyCanyon,20,2,alpha 3,0.9456508329909792
-BarkleyCanyon,20,2,rank average: local-only + other deployments,0.843501683424292
+BarkleyCanyon,20,2,alpha 0.1,0.9500336025003833
+BarkleyCanyon,20,2,alpha 0.3,0.9581801690017228
+BarkleyCanyon,20,2,alpha 1,0.9591185124262551
+BarkleyCanyon,20,2,alpha 3,0.9479628473367658
+BarkleyCanyon,20,2,rank average: local-only + other deployments,0.9108908993519825
 BarkleyCanyon,20,3,alpha 0,0.921706789301889
-BarkleyCanyon,20,3,alpha 0.1,0.9288636020564487
-BarkleyCanyon,20,3,alpha 0.3,0.9342798452409559
-BarkleyCanyon,20,3,alpha 1,0.9361632947908363
-BarkleyCanyon,20,3,alpha 3,0.9262977351931034
-BarkleyCanyon,20,3,rank average: local-only + other deployments,0.8168562751065837
+BarkleyCanyon,20,3,alpha 0.1,0.9285791679193476
+BarkleyCanyon,20,3,alpha 0.3,0.9340725866657236
+BarkleyCanyon,20,3,alpha 1,0.9358106530979148
+BarkleyCanyon,20,3,alpha 3,0.9269979734782344
+BarkleyCanyon,20,3,rank average: local-only + other deployments,0.8926404183765249
 BarkleyCanyon,20,4,alpha 0,0.9459447992506768
-BarkleyCanyon,20,4,alpha 0.1,0.9526379925271388
-BarkleyCanyon,20,4,alpha 0.3,0.9584367984247955
-BarkleyCanyon,20,4,alpha 1,0.9598276256283104
-BarkleyCanyon,20,4,alpha 3,0.9493316228822698
-BarkleyCanyon,20,4,rank average: local-only + other deployments,0.8516422427566663
+BarkleyCanyon,20,4,alpha 0.1,0.9525958333433328
+BarkleyCanyon,20,4,alpha 0.3,0.9588666208436676
+BarkleyCanyon,20,4,alpha 1,0.9600746123911688
+BarkleyCanyon,20,4,alpha 3,0.950452587136006
+BarkleyCanyon,20,4,rank average: local-only + other deployments,0.9134814319392414
 Cpe_Elz,5,0,alpha 0,0.9320786615805863
-Cpe_Elz,5,0,alpha 0.1,0.932846013216362
-Cpe_Elz,5,0,alpha 0.3,0.933933765646093
-Cpe_Elz,5,0,alpha 1,0.9336842228633513
-Cpe_Elz,5,0,alpha 3,0.9228736701832047
-Cpe_Elz,5,0,rank average: local-only + other deployments,0.9028696934335658
+Cpe_Elz,5,0,alpha 0.1,0.9301902303786317
+Cpe_Elz,5,0,alpha 0.3,0.9269096109382419
+Cpe_Elz,5,0,alpha 1,0.917052492521419
+Cpe_Elz,5,0,alpha 3,0.8998594700452879
+Cpe_Elz,5,0,rank average: local-only + other deployments,0.926742792224275
 Cpe_Elz,5,1,alpha 0,0.8151930563363745
-Cpe_Elz,5,1,alpha 0.1,0.8212648951964768
-Cpe_Elz,5,1,alpha 0.3,0.8315944760333779
-Cpe_Elz,5,1,alpha 1,0.8540033058103793
-Cpe_Elz,5,1,alpha 3,0.8697735996349676
-Cpe_Elz,5,1,rank average: local-only + other deployments,0.8272180236998524
+Cpe_Elz,5,1,alpha 0.1,0.8166114435948142
+Cpe_Elz,5,1,alpha 0.3,0.8199082855958824
+Cpe_Elz,5,1,alpha 1,0.8285506177062376
+Cpe_Elz,5,1,alpha 3,0.8388979333098512
+Cpe_Elz,5,1,rank average: local-only + other deployments,0.8719875800103247
 Cpe_Elz,5,2,alpha 0,0.8883708913131007
-Cpe_Elz,5,2,alpha 0.1,0.8915029957251117
-Cpe_Elz,5,2,alpha 0.3,0.8962382560965468
-Cpe_Elz,5,2,alpha 1,0.9037553196523872
-Cpe_Elz,5,2,alpha 3,0.9012554763075711
-Cpe_Elz,5,2,rank average: local-only + other deployments,0.8762805421223137
+Cpe_Elz,5,2,alpha 0.1,0.8878244075464731
+Cpe_Elz,5,2,alpha 0.3,0.8872346051627137
+Cpe_Elz,5,2,alpha 1,0.8851022005853043
+Cpe_Elz,5,2,alpha 3,0.8797950922016988
+Cpe_Elz,5,2,rank average: local-only + other deployments,0.9072031030753963
 Cpe_Elz,5,3,alpha 0,0.9079874473578688
-Cpe_Elz,5,3,alpha 0.1,0.908932843690903
-Cpe_Elz,5,3,alpha 0.3,0.9100192498464851
-Cpe_Elz,5,3,alpha 1,0.9098316871562191
-Cpe_Elz,5,3,alpha 3,0.902148761777017
-Cpe_Elz,5,3,rank average: local-only + other deployments,0.873510735205596
+Cpe_Elz,5,3,alpha 0.1,0.9058016720753836
+Cpe_Elz,5,3,alpha 0.3,0.9021024690782075
+Cpe_Elz,5,3,alpha 1,0.8926675147637803
+Cpe_Elz,5,3,alpha 3,0.8812735581922099
+Cpe_Elz,5,3,rank average: local-only + other deployments,0.9060765676029493
 Cpe_Elz,5,4,alpha 0,0.9415022987146471
-Cpe_Elz,5,4,alpha 0.1,0.9440440517507183
-Cpe_Elz,5,4,alpha 0.3,0.9476325599397424
-Cpe_Elz,5,4,alpha 1,0.9514544907127881
-Cpe_Elz,5,4,alpha 3,0.9452798932797538
-Cpe_Elz,5,4,rank average: local-only + other deployments,0.9257780267937818
+Cpe_Elz,5,4,alpha 0.1,0.9421128543989379
+Cpe_Elz,5,4,alpha 0.3,0.9425868294993108
+Cpe_Elz,5,4,alpha 1,0.9401222156190431
+Cpe_Elz,5,4,alpha 3,0.9283761685085972
+Cpe_Elz,5,4,rank average: local-only + other deployments,0.9407607114872273
 Cpe_Elz,20,0,alpha 0,0.9393798929304013
-Cpe_Elz,20,0,alpha 0.1,0.9421242341289792
-Cpe_Elz,20,0,alpha 0.3,0.9448301331778265
-Cpe_Elz,20,0,alpha 1,0.9451495093779794
-Cpe_Elz,20,0,alpha 3,0.935161603507577
-Cpe_Elz,20,0,rank average: local-only + other deployments,0.9149290410211499
+Cpe_Elz,20,0,alpha 0.1,0.938631456962545
+Cpe_Elz,20,0,alpha 0.3,0.9371868314331521
+Cpe_Elz,20,0,alpha 1,0.9337778717730654
+Cpe_Elz,20,0,alpha 3,0.9279033727521906
+Cpe_Elz,20,0,rank average: local-only + other deployments,0.9347095144677461
 Cpe_Elz,20,1,alpha 0,0.9224689535362186
-Cpe_Elz,20,1,alpha 0.1,0.9255873137013806
-Cpe_Elz,20,1,alpha 0.3,0.9292096510020508
-Cpe_Elz,20,1,alpha 1,0.9311115001922119
-Cpe_Elz,20,1,alpha 3,0.9223867535003601
-Cpe_Elz,20,1,rank average: local-only + other deployments,0.8973908183415704
+Cpe_Elz,20,1,alpha 0.1,0.9210380698798655
+Cpe_Elz,20,1,alpha 0.3,0.9189751649364153
+Cpe_Elz,20,1,alpha 1,0.9148971916557197
+Cpe_Elz,20,1,alpha 3,0.9095688655421784
+Cpe_Elz,20,1,rank average: local-only + other deployments,0.9207228435104282
 Cpe_Elz,20,2,alpha 0,0.936105638973272
-Cpe_Elz,20,2,alpha 0.1,0.9384927506923825
-Cpe_Elz,20,2,alpha 0.3,0.9407306135566889
-Cpe_Elz,20,2,alpha 1,0.9391543238032435
-Cpe_Elz,20,2,alpha 3,0.9259538260061722
-Cpe_Elz,20,2,rank average: local-only + other deployments,0.909836701273804
+Cpe_Elz,20,2,alpha 0.1,0.9344211033753649
+Cpe_Elz,20,2,alpha 0.3,0.9317508978855985
+Cpe_Elz,20,2,alpha 1,0.9254916516031211
+Cpe_Elz,20,2,alpha 3,0.9155239014321507
+Cpe_Elz,20,2,rank average: local-only + other deployments,0.9283002511045003
 Cpe_Elz,20,3,alpha 0,0.9458105033990296
-Cpe_Elz,20,3,alpha 0.1,0.9481841557579038
-Cpe_Elz,20,3,alpha 0.3,0.9507666016318311
-Cpe_Elz,20,3,alpha 1,0.9513151002091825
-Cpe_Elz,20,3,alpha 3,0.9429888364175081
-Cpe_Elz,20,3,rank average: local-only + other deployments,0.9221860348343611
+Cpe_Elz,20,3,alpha 0.1,0.9446368983608511
+Cpe_Elz,20,3,alpha 0.3,0.9428602072867741
+Cpe_Elz,20,3,alpha 1,0.9388400545577779
+Cpe_Elz,20,3,alpha 3,0.9318038814008982
+Cpe_Elz,20,3,rank average: local-only + other deployments,0.9390335444340657
 Cpe_Elz,20,4,alpha 0,0.9470132000101499
-Cpe_Elz,20,4,alpha 0.1,0.9489243177839397
-Cpe_Elz,20,4,alpha 0.3,0.9508095246357348
-Cpe_Elz,20,4,alpha 1,0.9500895355015768
-Cpe_Elz,20,4,alpha 3,0.940184020327379
-Cpe_Elz,20,4,rank average: local-only + other deployments,0.9216491708867302
+Cpe_Elz,20,4,alpha 0.1,0.9458285672008971
+Cpe_Elz,20,4,alpha 0.3,0.9435866765107226
+Cpe_Elz,20,4,alpha 1,0.9380542465562911
+Cpe_Elz,20,4,alpha 3,0.9297292098046667
+Cpe_Elz,20,4,rank average: local-only + other deployments,0.9357506888300176
 LimeKiln,5,0,alpha 0,0.9732522940480614
-LimeKiln,5,0,alpha 0.1,0.9727149552801133
-LimeKiln,5,0,alpha 0.3,0.971045033971707
-LimeKiln,5,0,alpha 1,0.9636878539429766
-LimeKiln,5,0,alpha 3,0.9437806305433462
-LimeKiln,5,0,rank average: local-only + other deployments,0.9515044678705153
+LimeKiln,5,0,alpha 0.1,0.9731937643643098
+LimeKiln,5,0,alpha 0.3,0.9726163543748597
+LimeKiln,5,0,alpha 1,0.9699756357251462
+LimeKiln,5,0,alpha 3,0.9647672630906284
+LimeKiln,5,0,rank average: local-only + other deployments,0.9701091125286911
 LimeKiln,5,1,alpha 0,0.9361555292605988
-LimeKiln,5,1,alpha 0.1,0.9375837529382718
-LimeKiln,5,1,alpha 0.3,0.9387277371177664
-LimeKiln,5,1,alpha 1,0.9351909195424184
-LimeKiln,5,1,alpha 3,0.9217460051337271
-LimeKiln,5,1,rank average: local-only + other deployments,0.933122852699259
+LimeKiln,5,1,alpha 0.1,0.9405118028935797
+LimeKiln,5,1,alpha 0.3,0.9459845328934318
+LimeKiln,5,1,alpha 1,0.9533642139887796
+LimeKiln,5,1,alpha 3,0.9561408001318115
+LimeKiln,5,1,rank average: local-only + other deployments,0.9540579320450672
 LimeKiln,5,2,alpha 0,0.9730831454181463
-LimeKiln,5,2,alpha 0.1,0.9727658893725719
-LimeKiln,5,2,alpha 0.3,0.971208773581001
-LimeKiln,5,2,alpha 1,0.9634916793397533
-LimeKiln,5,2,alpha 3,0.9423572568422052
-LimeKiln,5,2,rank average: local-only + other deployments,0.9509864971058782
+LimeKiln,5,2,alpha 0.1,0.9730582631572859
+LimeKiln,5,2,alpha 0.3,0.9723979825537127
+LimeKiln,5,2,alpha 1,0.969953458474735
+LimeKiln,5,2,alpha 3,0.9647624066494147
+LimeKiln,5,2,rank average: local-only + other deployments,0.9696044502011695
 LimeKiln,5,3,alpha 0,0.9633040418233072
-LimeKiln,5,3,alpha 0.1,0.9630420226961025
-LimeKiln,5,3,alpha 0.3,0.9616171643040213
-LimeKiln,5,3,alpha 1,0.9529267876485816
-LimeKiln,5,3,alpha 3,0.9311220271827018
-LimeKiln,5,3,rank average: local-only + other deployments,0.9459820847044716
+LimeKiln,5,3,alpha 0.1,0.963865303075184
+LimeKiln,5,3,alpha 0.3,0.9644404526996533
+LimeKiln,5,3,alpha 1,0.9638994054702081
+LimeKiln,5,3,alpha 3,0.9607249689297254
+LimeKiln,5,3,rank average: local-only + other deployments,0.9654894344482704
 LimeKiln,5,4,alpha 0,0.9732016334222601
-LimeKiln,5,4,alpha 0.1,0.9741451456102778
-LimeKiln,5,4,alpha 0.3,0.974661499711126
-LimeKiln,5,4,alpha 1,0.9702674116493224
-LimeKiln,5,4,alpha 3,0.9515701509773262
-LimeKiln,5,4,rank average: local-only + other deployments,0.9605555410720719
+LimeKiln,5,4,alpha 0.1,0.9744107567036906
+LimeKiln,5,4,alpha 0.3,0.9751707562863524
+LimeKiln,5,4,alpha 1,0.9736763392262676
+LimeKiln,5,4,alpha 3,0.9683052380030114
+LimeKiln,5,4,rank average: local-only + other deployments,0.9722973173580467
 LimeKiln,20,0,alpha 0,0.9686916343496674
-LimeKiln,20,0,alpha 0.1,0.9678397090374375
-LimeKiln,20,0,alpha 0.3,0.9656305561680674
-LimeKiln,20,0,alpha 1,0.9572790728229161
-LimeKiln,20,0,alpha 3,0.9428929769680523
-LimeKiln,20,0,rank average: local-only + other deployments,0.9467805416063164
+LimeKiln,20,0,alpha 0.1,0.9684873984534358
+LimeKiln,20,0,alpha 0.3,0.9679075563201873
+LimeKiln,20,0,alpha 1,0.9655702666800183
+LimeKiln,20,0,alpha 3,0.9618905096598713
+LimeKiln,20,0,rank average: local-only + other deployments,0.9667276935622046
 LimeKiln,20,1,alpha 0,0.9741776932353652
-LimeKiln,20,1,alpha 0.1,0.9743306167004874
-LimeKiln,20,1,alpha 0.3,0.9734832343588822
-LimeKiln,20,1,alpha 1,0.9681284135358874
-LimeKiln,20,1,alpha 3,0.9553847415646025
-LimeKiln,20,1,rank average: local-only + other deployments,0.9561577411956108
+LimeKiln,20,1,alpha 0.1,0.9742407356604532
+LimeKiln,20,1,alpha 0.3,0.9736070891509347
+LimeKiln,20,1,alpha 1,0.9714738181061268
+LimeKiln,20,1,alpha 3,0.9670856859164767
+LimeKiln,20,1,rank average: local-only + other deployments,0.9710590998722135
 LimeKiln,20,2,alpha 0,0.9673163076341387
-LimeKiln,20,2,alpha 0.1,0.9666065847656439
-LimeKiln,20,2,alpha 0.3,0.9638412774359641
-LimeKiln,20,2,alpha 1,0.952475639658118
-LimeKiln,20,2,alpha 3,0.9317003048596593
-LimeKiln,20,2,rank average: local-only + other deployments,0.9467942912628593
+LimeKiln,20,2,alpha 0.1,0.9675230839546262
+LimeKiln,20,2,alpha 0.3,0.9672815377807997
+LimeKiln,20,2,alpha 1,0.9655298673717001
+LimeKiln,20,2,alpha 3,0.9613326757735805
+LimeKiln,20,2,rank average: local-only + other deployments,0.9664763333204495
 LimeKiln,20,3,alpha 0,0.9738568789145808
-LimeKiln,20,3,alpha 0.1,0.9739109064876366
-LimeKiln,20,3,alpha 0.3,0.9729663227133801
-LimeKiln,20,3,alpha 1,0.9690233449419374
-LimeKiln,20,3,alpha 3,0.9581572864826648
-LimeKiln,20,3,rank average: local-only + other deployments,0.9522360535871249
+LimeKiln,20,3,alpha 0.1,0.9737313146540557
+LimeKiln,20,3,alpha 0.3,0.9732217661266829
+LimeKiln,20,3,alpha 1,0.9712781522091481
+LimeKiln,20,3,alpha 3,0.9673112812624308
+LimeKiln,20,3,rank average: local-only + other deployments,0.9696698985946561
 LimeKiln,20,4,alpha 0,0.968687826780778
-LimeKiln,20,4,alpha 0.1,0.9680189688072521
-LimeKiln,20,4,alpha 0.3,0.9659822283354161
-LimeKiln,20,4,alpha 1,0.9576005809270984
-LimeKiln,20,4,alpha 3,0.9427407059485039
-LimeKiln,20,4,rank average: local-only + other deployments,0.9454701382949866
+LimeKiln,20,4,alpha 0.1,0.9686820107175929
+LimeKiln,20,4,alpha 0.3,0.9683023854231712
+LimeKiln,20,4,alpha 1,0.966256186045294
+LimeKiln,20,4,alpha 3,0.9622766305579254
+LimeKiln,20,4,rank average: local-only + other deployments,0.9659524262851098
+StraitofGeorgia,5,0,alpha 0,0.9290521508562719
+StraitofGeorgia,5,0,alpha 0.1,0.9346052714064421
+StraitofGeorgia,5,0,alpha 0.3,0.9427019998687374
+StraitofGeorgia,5,0,alpha 1,0.9566438021763852
+StraitofGeorgia,5,0,alpha 3,0.9663133954706405
+StraitofGeorgia,5,0,rank average: local-only + other deployments,0.9623271807763234
+StraitofGeorgia,5,1,alpha 0,0.8313251359259537
+StraitofGeorgia,5,1,alpha 0.1,0.8479339676886947
+StraitofGeorgia,5,1,alpha 0.3,0.8753777097304075
+StraitofGeorgia,5,1,alpha 1,0.9261767741053158
+StraitofGeorgia,5,1,alpha 3,0.9548709760974324
+StraitofGeorgia,5,1,rank average: local-only + other deployments,0.9352161738029477
+StraitofGeorgia,5,2,alpha 0,0.8415752922061266
+StraitofGeorgia,5,2,alpha 0.1,0.8628706059760197
+StraitofGeorgia,5,2,alpha 0.3,0.8938893818198644
+StraitofGeorgia,5,2,alpha 1,0.9382835328592958
+StraitofGeorgia,5,2,alpha 3,0.9611803938051228
+StraitofGeorgia,5,2,rank average: local-only + other deployments,0.9376946641329416
+StraitofGeorgia,5,3,alpha 0,0.8892445773057729
+StraitofGeorgia,5,3,alpha 0.1,0.9004236059947365
+StraitofGeorgia,5,3,alpha 0.3,0.917657469181282
+StraitofGeorgia,5,3,alpha 1,0.9454605489998019
+StraitofGeorgia,5,3,alpha 3,0.9620602856554329
+StraitofGeorgia,5,3,rank average: local-only + other deployments,0.9517215785526559
+StraitofGeorgia,5,4,alpha 0,0.9292012843609603
+StraitofGeorgia,5,4,alpha 0.1,0.9366101351843474
+StraitofGeorgia,5,4,alpha 0.3,0.9467922885273223
+StraitofGeorgia,5,4,alpha 1,0.9608418977014337
+StraitofGeorgia,5,4,alpha 3,0.9684074970110067
+StraitofGeorgia,5,4,rank average: local-only + other deployments,0.9664264796403512
+StraitofGeorgia,20,0,alpha 0,0.9484828866539236
+StraitofGeorgia,20,0,alpha 0.1,0.9525208983287592
+StraitofGeorgia,20,0,alpha 0.3,0.9574370502825817
+StraitofGeorgia,20,0,alpha 1,0.9640503972442215
+StraitofGeorgia,20,0,alpha 3,0.9684180338897358
+StraitofGeorgia,20,0,rank average: local-only + other deployments,0.9689204080870243
+StraitofGeorgia,20,1,alpha 0,0.9483706364345335
+StraitofGeorgia,20,1,alpha 0.1,0.9529835310901623
+StraitofGeorgia,20,1,alpha 0.3,0.9582123818544179
+StraitofGeorgia,20,1,alpha 1,0.9647297507337893
+StraitofGeorgia,20,1,alpha 3,0.9686746815305789
+StraitofGeorgia,20,1,rank average: local-only + other deployments,0.9695528831576079
+StraitofGeorgia,20,2,alpha 0,0.9368777499514909
+StraitofGeorgia,20,2,alpha 0.1,0.9445376124050264
+StraitofGeorgia,20,2,alpha 0.3,0.9534939684756807
+StraitofGeorgia,20,2,alpha 1,0.9643154009459176
+StraitofGeorgia,20,2,alpha 3,0.9699235192519854
+StraitofGeorgia,20,2,rank average: local-only + other deployments,0.966520877053316
+StraitofGeorgia,20,3,alpha 0,0.9388409525170998
+StraitofGeorgia,20,3,alpha 0.1,0.9457304330653943
+StraitofGeorgia,20,3,alpha 0.3,0.9534942560362412
+StraitofGeorgia,20,3,alpha 1,0.962838599041143
+StraitofGeorgia,20,3,alpha 3,0.968249511000866
+StraitofGeorgia,20,3,rank average: local-only + other deployments,0.9651868796375209
+StraitofGeorgia,20,4,alpha 0,0.9326386708662822
+StraitofGeorgia,20,4,alpha 0.1,0.9397300801355449
+StraitofGeorgia,20,4,alpha 0.3,0.9480532841761282
+StraitofGeorgia,20,4,alpha 1,0.9591103402661538
+StraitofGeorgia,20,4,alpha 3,0.9661252738373759
+StraitofGeorgia,20,4,rank average: local-only + other deployments,0.965085878923538
+Tekteksen,5,0,alpha 0,0.8979273036155822
+Tekteksen,5,0,alpha 0.1,0.9095729434012829
+Tekteksen,5,0,alpha 0.3,0.9222365945740205
+Tekteksen,5,0,alpha 1,0.9374471391508346
+Tekteksen,5,0,alpha 3,0.9475560126839787
+Tekteksen,5,0,rank average: local-only + other deployments,0.9355515648535674
+Tekteksen,5,1,alpha 0,0.8418849527119026
+Tekteksen,5,1,alpha 0.1,0.8780682673454908
+Tekteksen,5,1,alpha 0.3,0.9108438212831824
+Tekteksen,5,1,alpha 1,0.9397602773809226
+Tekteksen,5,1,alpha 3,0.9513134160310204
+Tekteksen,5,1,rank average: local-only + other deployments,0.9296925769787711
+Tekteksen,5,2,alpha 0,0.8569178960724169
+Tekteksen,5,2,alpha 0.1,0.8789394789948682
+Tekteksen,5,2,alpha 0.3,0.9037204752588281
+Tekteksen,5,2,alpha 1,0.930536518719642
+Tekteksen,5,2,alpha 3,0.9431559557245761
+Tekteksen,5,2,rank average: local-only + other deployments,0.9309724033169592
+Tekteksen,5,3,alpha 0,0.8685787056090863
+Tekteksen,5,3,alpha 0.1,0.8929971338146367
+Tekteksen,5,3,alpha 0.3,0.9171630353460122
+Tekteksen,5,3,alpha 1,0.939508514826329
+Tekteksen,5,3,alpha 3,0.9487531402889536
+Tekteksen,5,3,rank average: local-only + other deployments,0.936262201232348
+Tekteksen,5,4,alpha 0,0.9231397221645922
+Tekteksen,5,4,alpha 0.1,0.9298384416456313
+Tekteksen,5,4,alpha 0.3,0.9368866349109859
+Tekteksen,5,4,alpha 1,0.944314897652823
+Tekteksen,5,4,alpha 3,0.9492211521880278
+Tekteksen,5,4,rank average: local-only + other deployments,0.9430954652788641
+Tekteksen,20,0,alpha 0,0.9213929316989374
+Tekteksen,20,0,alpha 0.1,0.9282001791343555
+Tekteksen,20,0,alpha 0.3,0.9355161090419593
+Tekteksen,20,0,alpha 1,0.943964643772136
+Tekteksen,20,0,alpha 3,0.9492554076951945
+Tekteksen,20,0,rank average: local-only + other deployments,0.9388808681588812
+Tekteksen,20,1,alpha 0,0.9358051777451092
+Tekteksen,20,1,alpha 0.1,0.9388173645112798
+Tekteksen,20,1,alpha 0.3,0.9422992768425287
+Tekteksen,20,1,alpha 1,0.9472402024393376
+Tekteksen,20,1,alpha 3,0.9505679942516804
+Tekteksen,20,1,rank average: local-only + other deployments,0.9527306312250212
+Tekteksen,20,2,alpha 0,0.9350290768602187
+Tekteksen,20,2,alpha 0.1,0.9411527366955947
+Tekteksen,20,2,alpha 0.3,0.9455401357333195
+Tekteksen,20,2,alpha 1,0.9499204652718672
+Tekteksen,20,2,alpha 3,0.9514918291288903
+Tekteksen,20,2,rank average: local-only + other deployments,0.9525217954354723
+Tekteksen,20,3,alpha 0,0.931960089581191
+Tekteksen,20,3,alpha 0.1,0.9387116737720125
+Tekteksen,20,3,alpha 0.3,0.945318330427395
+Tekteksen,20,3,alpha 1,0.9517012309560404
+Tekteksen,20,3,alpha 3,0.9529995672850442
+Tekteksen,20,3,rank average: local-only + other deployments,0.9450325127127136
+Tekteksen,20,4,alpha 0,0.9228437916359856
+Tekteksen,20,4,alpha 0.1,0.9319306895509237
+Tekteksen,20,4,alpha 0.3,0.9403572108670245
+Tekteksen,20,4,alpha 1,0.9485059178028326
+Tekteksen,20,4,alpha 3,0.9509381793906394
+Tekteksen,20,4,rank average: local-only + other deployments,0.9435192088317924
