@@ -129,9 +129,16 @@ Short entries, newest at the bottom. This file feeds the supervisor updates; `RE
 - **Smaller results:** per-site normalisation now helps only at Barkley Canyon (+0.11 / +0.13); the rank average of both models beats EfficientNet, not Perch; Watkins clips help only on the outer coast (not beyond noise); AdaBN no longer helps; EfficientNet fine-tuned on the local windows stays below Perch with the same windows + the other deployments; a threshold from 5 local windows per class fixes EfficientNet at Tekteksen (F1 0.53 → 0.75) but can hurt elsewhere.
 - Checks: the regularisation strength (C) sits at the edge of the grid (0.001) everywhere, but a wider grid changes validation by ≤ 0.001 and held-out by ≤ 0.02, so the grid is kept. Three silent windows (all-zero audio) get finite, identical Perch embeddings (a warning only).
 
+## 2026-12-07: Tekteksen's labels checked against the audio
+- **Annotation times are right** (`checks.py timing`): for 1,000 annotated calls per deployment, the energy (1-12 kHz, above each frequency's median) in the annotated span peaks when it is not shifted (within 0.3 s at all five deployments, 0.0 s at Tekteksen), for calls in the first and the second half of the files, so no clock offset or sample-rate drift. File names, headers (128 kHz, 300 s) and UTC agree too.
+- **The "empty" killer whale windows were a display problem:** zoomed to 0-3 kHz, the 4 of 6 random killer whale windows that looked empty hold faint calls (0.7-1.6 kHz) inside the annotated spans.
+- **One encounter is annotated only in part** (`checks.py gaps`, Perch run along every Tekteksen and Strait of Georgia file, 5 s windows every 2.5 s, trained on the other deployments): two files of 11 July 2022 stop being annotated after 55 s and 138 s while the calls go on (Perch calls 77 % of the later windows killer whale; clear calls by eye, `annotation_gaps.png`). 36 of our background windows come from there, 26 of Perch's top 50 negatives; without them PR-AUC rises by 0.01 (Perch 0.928 → 0.940, EfficientNet 0.853 → 0.865). Elsewhere Tekteksen's unannotated audio is called killer whale in 2.5 % of the windows (Strait of Georgia 5.8 %).
+- **So the earlier "labels look incomplete" was too strong:** Tekteksen is hard mainly because its calls are hard to detect (Perch finds 60 % of the windows with an annotated call, Strait of Georgia 87 %). Its "abiotic" annotations are 5 s snippets at the start, middle and end of each file, not events. README and `deployments.csv` corrected.
+- Code: `checks.py timing` and `gaps`, `perch.py embed_sliding` (21,777 windows; 47 min on the CPU).
+
 ## Next
 - Send the short follow-up with the five-deployment results to Mohammed (drafted).
-- Barkley Canyon (dolphins) is still the weak spot: dolphin negatives from more sources, or another outer-coast deployment. Check Tekteksen's annotation times against the audio.
+- Barkley Canyon (dolphins) is still the weak spot: dolphin negatives from more sources, or another outer-coast deployment.
 - Later, only if they answer a specific question: a real labelling loop (k-means choice, label, retrain), more models (BirdNET, SurfPerch, AVES), Hoplite active learning, fine-tuning Perch.
 
 ## Environment

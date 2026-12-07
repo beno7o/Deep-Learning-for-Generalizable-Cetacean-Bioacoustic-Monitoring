@@ -1,0 +1,6 @@
+,calls,peak at (s),peak height (dB),"peak at (s), calls in the first half of their file","peak at (s), calls in the second half of their file"
+BarkleyCanyon,948,0.1,0.32,0.1,0.0
+LimeKiln,1000,0.1,0.77,0.1,0.1
+Cpe_Elz,1000,-0.1,0.14,-0.1,-0.3
+StraitofGeorgia,1000,0.0,0.25,0.0,0.0
+Tekteksen,1000,0.0,0.36,0.0,0.0

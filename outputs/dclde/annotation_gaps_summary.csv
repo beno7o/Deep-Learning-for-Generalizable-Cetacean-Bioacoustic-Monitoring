@@ -1,0 +1,11 @@
+,Tekteksen,StraitofGeorgia
+share of windows called killer whale: with an annotated call,0.604,0.874
+share of windows called killer whale: touching no annotation,0.034,0.058
+"share of windows called killer whale: touching no annotation, gap files left out",0.025,0.058
+EfficientNet: PR-AUC,0.853,
+"EfficientNet: PR-AUC, gap windows left out",0.865,
+"EfficientNet: of its top 50 negatives, in the gaps",20.0,
+Perch: PR-AUC,0.928,
+"Perch: PR-AUC, gap windows left out",0.94,
+"Perch: of its top 50 negatives, in the gaps",26.0,
+background windows in the gaps,36.0,

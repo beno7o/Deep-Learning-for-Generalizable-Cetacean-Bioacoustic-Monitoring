@@ -1,6 +1,8 @@
 """Perch 2.0 on the DCLDE windows (runs in the .venv-perch environment).
 
 embed: one 1536-d embedding per 5 s window (a window is exactly Perch's input), saved next to waveforms.npy.
+embed_sliding: 5 s windows every 2.5 s through every downloaded file of Tekteksen and Strait of Georgia, for the
+  annotation-gap check in src/DCLDE/checks.py (saved next to waveforms.npy)
 check: do the windows group by deployment or by class? (Phase 2, step 9)
   * nearest neighbours (cosine, windows of the same sound file excluded, since their windows overlap):
     share from the same deployment vs with the same label
@@ -8,7 +10,7 @@ check: do the windows group by deployment or by class? (Phase 2, step 9)
     5-fold, folds by sound file)
   * UMAP picture coloured by deployment and by label
 
-Usage: .venv-perch\\Scripts\\python -m src.DCLDE.perch [embed|check]
+Usage: .venv-perch\\Scripts\\python -m src.DCLDE.perch [embed|embed_sliding|check]
 """
 import sys
 import time
@@ -21,6 +23,10 @@ from src.DCLDE.windows import RANDOM_WAVEFORMS, WAVEFORMS, WINDOWS_CSV
 
 EMBEDDINGS = WAVEFORMS.with_name("perch_v2.npy")
 RANDOM_EMBEDDINGS = WAVEFORMS.with_name("perch_v2_random.npy")  # unlabelled random windows
+SLIDING = ["Tekteksen", "StraitofGeorgia"]  # whole files, for the annotation-gap check
+SLIDING_CSV = WAVEFORMS.with_name("sliding_windows.csv")
+SLIDING_EMBEDDINGS = WAVEFORMS.with_name("perch_v2_sliding.npy")
+SLIDE_HOP_S = 2.5
 CHECK_CSV = config.DCLDE_OUT / "embedding_check.csv"
 UMAP_PNG = config.DCLDE_OUT / "perch_umap.png"
 UMAP_XY = WAVEFORMS.with_name("perch_umap_xy.npy")
@@ -56,6 +62,44 @@ def embed(src=WAVEFORMS, dst=EMBEDDINGS, check: int = 64):
             print(f"{min(i + BATCH, len(X))}/{len(X)} windows, {(time.time() - t0) / 60:.1f} min", flush=True)
     np.save(dst, out)
     print("saved", dst, out.shape)
+
+
+def file_windows(job):
+    """Start times and 5 s windows every SLIDE_HOP_S seconds through one whole file (32 kHz, each scaled to peak 0.5,
+    as in waveforms.npy)."""
+    import soundfile as sf
+    import soxr
+    from src.DCLDE.windows import N_SAMPLES, SAMPLE_RATE, audio_path
+
+    y, sr = sf.read(str(audio_path(*job)), dtype="float32", always_2d=True)
+    y = soxr.resample(y[:, 0], sr, SAMPLE_RATE).astype(np.float32)
+    starts = np.arange(0, len(y) - N_SAMPLES + 1, int(SLIDE_HOP_S * SAMPLE_RATE))
+    X = np.stack([y[t:t + N_SAMPLES] for t in starts])
+    return starts / SAMPLE_RATE, 0.5 * X / np.maximum(np.abs(X).max(axis=1, keepdims=True), 1e-9)
+
+
+def embed_sliding(deployments=SLIDING, ahead: int = 3):
+    from collections import deque
+    from concurrent.futures import ThreadPoolExecutor
+    from src.Perch.embed import load_model
+
+    files = pd.read_csv(config.DCLDE_OUT / "subset_files.csv")
+    jobs = [tuple(j) for j in files.loc[files.dataset.isin(deployments), ["dataset", "file"]].to_numpy()]
+    model, rows, out = load_model(), [], []
+    with ThreadPoolExecutor(ahead) as ex:
+        queue = deque(ex.submit(file_windows, j) for j in jobs[:ahead])  # a file's windows take ~76 MB
+        for k, job in enumerate(jobs):
+            starts, X = queue.popleft().result()
+            if k + ahead < len(jobs):
+                queue.append(ex.submit(file_windows, jobs[k + ahead]))
+            out += [np.asarray(model.batch_embed(X[i:i + BATCH]).embeddings).reshape(-1, 1536)
+                    for i in range(0, len(X), BATCH)]
+            rows += [(*job, t) for t in starts]
+            if (k + 1) % 10 == 0:
+                print(f"{k + 1}/{len(jobs)} files, {len(rows)} windows", flush=True)
+    np.save(SLIDING_EMBEDDINGS, np.concatenate(out))
+    pd.DataFrame(rows, columns=["Dataset", "Soundfile", "start"]).to_csv(SLIDING_CSV, index=False)
+    print("saved", SLIDING_EMBEDDINGS, len(rows))
 
 
 def neighbours(E: np.ndarray, files: np.ndarray, k: int = K) -> np.ndarray:
@@ -133,4 +177,5 @@ def plot_umap(w: pd.DataFrame, xy: np.ndarray):
 
 if __name__ == "__main__":
     {"embed": embed, "check": check, "embed_random": lambda: embed(RANDOM_WAVEFORMS, RANDOM_EMBEDDINGS),
+     "embed_sliding": embed_sliding,
      "plot": lambda: plot_umap(pd.read_csv(WINDOWS_CSV), np.load(UMAP_XY))}[sys.argv[1]]()

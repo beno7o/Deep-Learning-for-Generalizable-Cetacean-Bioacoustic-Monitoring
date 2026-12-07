@@ -56,6 +56,7 @@ On whole unseen **sessions** (the strictest split) both drop further and Perch's
 | DCLDE: second round (confidence intervals, missing-label check, which windows to label, Watkins clips, EfficientNet with local windows) | done |
 | DCLDE: two more deployments (Strait of Georgia + Tekteksen, 183 files, 9.1 GB); everything above rerun with five held-out tests | done (first version: three) |
 | DCLDE: how many training deployments does a new site need (every combination) | done |
+| DCLDE: Tekteksen's labels checked against the audio (annotation times, unannotated stretches) | done |
 
 ## Folder structure (REPSOL layout)
 
@@ -102,7 +103,7 @@ onlab-cetacean/
     │   ├── perch.py              # Perch 2.0 embeddings of the windows, site-vs-class check, UMAP
     │   ├── scaling.py            # every combination of training deployments
     │   ├── improve.py            # first tries: per-site normalisation, a few local labels, local thresholds
-    │   ├── checks.py             # confidence intervals (resampled days), missing-label check
+    │   ├── checks.py             # confidence intervals (resampled days), missing labels, annotation timing and gaps
     │   └── fewshot.py            # which windows to label, the other deployments' data, Watkins clips, EfficientNet
     ├── EfficientNet/
     │   ├── model.py              # EfficientNet-B0 for 1-channel spectrograms
@@ -508,9 +509,12 @@ Elizabeth but not on Barkley Canyon (second round).
   (`top_false_positives_*.png`), so precision there is underestimated. At Barkley Canyon they are real errors
   (dolphin whistles and clicks), at Strait of Georgia mostly annotated abiotic tones and humpback calls. Checked
   without listening in the [second round](#second-round-how-sure-are-the-numbers-and-what-else-helps).
-- **Tekteksen's labels look noisy both ways:** besides the calls in its top-scoring background windows, 4 of 6 random
-  killer whale windows show no visible call (faint calls, or annotation times off). This is probably why it is the
-  hardest deployment even by file (0.90 / 0.93); its annotation times are worth checking against the audio.
+- **Tekteksen's labels are mostly fine, its calls are hard:** its annotation times match the sound, and the killer
+  whale windows that looked empty hold faint calls below 1.6 kHz (lost in a 0-16 kHz spectrogram). Its top false
+  positives come mostly from one encounter that was annotated only in part
+  ([second round](#second-round-how-sure-are-the-numbers-and-what-else-helps)). It is the hardest deployment even by
+  file (0.90 / 0.93) mainly because its calls are hard to detect: Perch, trained on the other four, finds 60 % of
+  the 5 s windows that hold an annotated call (Strait of Georgia 87 %).
 - **With four training deployments Perch is ahead on all five** (first version: EfficientNet ahead on Barkley
   Canyon), beyond day-to-day noise at Strait of Georgia and Tekteksen (second round).
 
@@ -552,13 +556,15 @@ its validation days, so the baselines differ a little from the table above.
 
 ### Second round: how sure are the numbers, and what else helps?
 
-`src/DCLDE/checks.py` (confidence intervals, missing labels), `src/DCLDE/fewshot.py` (Watkins clips, which windows
-to label, the other deployments' data, EfficientNet with local windows). Same test days as the first tries.
+`src/DCLDE/checks.py` (confidence intervals, missing labels, annotation timing and gaps), `src/DCLDE/fewshot.py`
+(Watkins clips, which windows to label, the other deployments' data, EfficientNet with local windows). Same test days
+as the first tries.
 
 In short: single held-out numbers vary a lot from day to day, so only paired differences are reliable. Four
 training deployments instead of two help both models beyond noise (except EfficientNet at Barkley Canyon), and Perch
-is ahead of EfficientNet everywhere. The top false positives are partly unannotated calls (Cape Elizabeth,
-Tekteksen), but real errors at Barkley Canyon (dolphins) and Strait of Georgia. Without local labels, per-site
+is ahead of EfficientNet everywhere. The top false positives are partly unannotated calls (Cape Elizabeth; at
+Tekteksen mostly one encounter annotated only in part), but real errors at Barkley Canyon (dolphins) and Strait of
+Georgia. The annotation times themselves are right. Without local labels, per-site
 normalisation helps at Barkley Canyon and little else does. With local labels, keep the other deployments' data in
 the training: about 20 windows chosen per k-means cluster then give at least 0.94 everywhere (from a balanced
 pool), and Perch beats EfficientNet fine-tuned on the same windows.
@@ -603,8 +609,20 @@ should sit near annotated ones).
   Kiln most of Perch's top 12 are annotated humpback and other biological sounds from one 2016 recording, years away
   from any killer whale annotation; the background windows among them sit next to annotated calls and look like
   calls (probably missed ones).
-- **Tekteksen: not testable this way.** Every one of its negatives is within 10 min of a call (median 26 s), but by
-  eye its top-scoring background windows contain clear calls (see "Why it fails").
+- **Tekteksen: not testable this way** (every negative is within 10 min of a call, median 26 s), so Perch (trained on
+  the other deployments) was run along every Tekteksen and Strait of Georgia file instead, a 5 s window every 2.5 s
+  (`checks.py gaps`). Two files of one encounter (11 July 2022) stop being annotated after 55 s and 138 s while the
+  calls go on: Perch calls 77 % of the later windows killer whale, and by eye they hold clear calls. 36 background
+  windows come from there, 26 of Perch's top 50 negatives (EfficientNet: 20); leaving them out raises PR-AUC by
+  0.01 (EfficientNet 0.853 → 0.865, Perch 0.928 → 0.940). Elsewhere its unannotated audio is rarely called killer
+  whale (2.5 % of the windows; Strait of Georgia 5.8 %). Its "abiotic" annotations are 5 s snippets at the start,
+  middle and end of every file, so in effect more background.
+- **The annotation times match the sound** at all five deployments (`checks.py timing`): the energy in the annotated
+  spans peaks when they are not shifted (within 0.3 s), for calls early and late in the files
+  ([annotation_timing.png](outputs/dclde/annotation_timing.png)).
+
+![Tekteksen, 11 July 2022: the annotations end, the calls and Perch's score do not](outputs/dclde/annotation_gaps.png)
+
 - Near a call is not proof: such windows can also hold echoes or clicks (killer whale sounds, but not annotated as
   calls).
 
@@ -655,7 +673,7 @@ should sit near annotated ones).
   on DCLDE a plain rank average beats EfficientNet but not Perch).
 - Recording-balanced sampling (a few long recordings dominate training), per-frequency background removal.
 - **Next (Phase 2):** Barkley Canyon stays the weak spot (its dolphins): dolphin negatives from more sources, or
-  another outer-coast deployment; check Tekteksen's annotation times against the audio; choosing windows per
+  another outer-coast deployment; choosing windows per
   k-means cluster in a real labelling loop (label, retrain, choose again), with the other deployments' data in the
   training.
 - Cross-dataset test: train on Watkins, test on DCLDE killer whale (and later DCLDE sites against each other).
