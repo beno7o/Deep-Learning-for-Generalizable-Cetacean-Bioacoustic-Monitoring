@@ -10,7 +10,7 @@ check: do the windows group by deployment or by class? (Phase 2, step 9)
     5-fold, folds by sound file)
   * UMAP picture coloured by deployment and by label
 
-Usage: .venv-perch\\Scripts\\python -m src.DCLDE.perch [embed|embed_sliding|check]
+Usage: .venv-perch\\Scripts\\python -m src.DCLDE.perch [embed|embed_random|embed_sliding|check|plot]
 """
 import sys
 import time

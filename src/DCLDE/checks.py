@@ -1,4 +1,4 @@
-"""How sure are the DCLDE numbers, and are the top "false positives" missing labels? Four checks (Phase 2).
+"""How sure are the DCLDE numbers, and are the top "false positives" missing labels? Five checks (Phase 2).
 
 1. ci: 95 % confidence intervals for the held-out PR-AUCs, by resampling whole recording days (1,000 bootstrap
    samples of the days, with replacement). Every model is scored on the same samples, so differences are paired;
@@ -22,11 +22,14 @@
    embed_sliding): which windows it calls killer whale (validation threshold), with and without an annotated call,
    and per file after its last annotated call. Files where the calling goes on (checked by eye) are GAP_FILES; their
    background windows after the last annotation are left out to see how much they cost.
+5. freq: how high do the kept killer whale annotations reach? Per deployment, the median top of the annotation
+   boxes (HighFreqHz) and the share of boxes that end below 1.6 kHz. Cape Elizabeth's boxes carry no usable
+   frequencies (top at 60 Hz).
 
 Outputs (outputs/dclde/): ci.csv, ci_diff.csv, missing_labels.csv, missing_labels_summary.csv, missing_labels.png,
 annotation_timing.csv, annotation_timing_summary.csv, annotation_timing.png, annotation_gaps.csv,
-annotation_gaps_summary.csv, annotation_gaps.png
-Run: .venv\\Scripts\\python -m src.DCLDE.checks ci|labels|timing|gaps
+annotation_gaps_summary.csv, annotation_gaps.png, annotation_freq.csv
+Run: .venv\\Scripts\\python -m src.DCLDE.checks ci|labels|timing|gaps|freq
 """
 import sys
 
@@ -459,5 +462,15 @@ def plot_gaps(s: pd.DataFrame, kw: pd.DataFrame):
     print("saved", OUT / "annotation_gaps.png")
 
 
+def run_freq():
+    a = load_annotations()
+    a = a[a.Dataset.isin(list(NAMES)) & (a.ClassSpecies == "KW") & (a.KW_certain != 0)]  # certain (or unmarked)
+    r = a.groupby("Dataset").HighFreqHz.agg(calls="size", median_top_hz="median",
+                                             share_top_below_1600_hz=lambda f: (f < 1600).mean())
+    r.index = r.index.map(NAMES)
+    r.round(3).to_csv(OUT / "annotation_freq.csv")
+    print(r.round(3).to_string())
+
+
 if __name__ == "__main__":
-    {"ci": run_ci, "labels": run_labels, "timing": run_timing, "gaps": run_gaps}[sys.argv[1]]()
+    {"ci": run_ci, "labels": run_labels, "timing": run_timing, "gaps": run_gaps, "freq": run_freq}[sys.argv[1]]()

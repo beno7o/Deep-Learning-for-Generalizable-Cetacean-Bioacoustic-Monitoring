@@ -64,7 +64,7 @@ On whole unseen **sessions** (the strictest split) both drop further and Perch's
 onlab-cetacean/
 ├── README.md                     # this file: current state, decisions, results
 ├── notes.md                      # dated log
-├── Preprocess.ipynb              # ⭐ clean → splits → spectrograms (run first)
+├── Preprocess.ipynb              # ⭐ Watkins only: clean → splits → spectrograms (run first)
 ├── Dataset_exploration.ipynb     # EDA of the cleaned dataset
 ├── Perch_embeddings.ipynb        # Perch 2.0 embeddings of all clean clips (Perch kernel)
 ├── Models/                       # one notebook per training run
@@ -113,7 +113,7 @@ onlab-cetacean/
     │   ├── embed.py              # Perch 2.0 embeddings via Perch-Hoplite (resumable chunks)
     │   ├── probe.py              # linear probe + few-shot on the embeddings
     │   └── search.py             # Hoplite database + nearest-neighbour search evaluation
-    └── preprocess/
+    └── preprocess/               # Watkins only (DCLDE: DCLDE/rules → download → windows → perch)
         ├── prepare_watkins.py    # unzip download → raw/, build old/index.csv (2025 vs download)
         ├── clean.py              # → Annotations/audio_annotations.csv + excluded.csv
         ├── split.py              # → main + grouped splits
@@ -138,11 +138,40 @@ D:\UNI&WORK\Watkins\              # config.DATA_ROOT (override with env var WATK
 └── old\                          # 2025 metadata + splits, index.csv (reference only)
 ```
 
-DCLDE 2027 (Phase 2): `Annotations.csv` (50 MB, from the public NOAA/NCEI bucket) in `config.DCLDE_ROOT` (override
-with env var `DCLDE_ROOT`). The audio of the chosen subset goes to `D:\UNI&WORK\DCLDE\audio\<Dataset>\` (`config.DCLDE_AUDIO_DIR`,
-env var `DCLDE_AUDIO`), downloaded by `src/DCLDE/download.py`; the file list is `outputs/dclde/subset_files.csv`.
+DCLDE 2027 (Phase 2): the annotation table is on C:, the audio and everything cut from it on the external drive
+(the window tables and all results are in `outputs/dclde/`, in git):
+
+```
+C:\WORK&UNI\Master\Önlab\DCLDE\   # config.DCLDE_ROOT (override with env var DCLDE_ROOT)
+└── Annotations.csv               # all annotations (50 MB, from the public NOAA/NCEI bucket)
+
+D:\UNI&WORK\DCLDE\
+├── audio\                        # config.DCLDE_AUDIO_DIR (env var DCLDE_AUDIO): chosen subset, never edited
+│   │                             #   (src/DCLDE/download.py, file list outputs/dclde/subset_files.csv; 915 files, 68.5 GB)
+│   ├── BarkleyCanyon\*.wav       # 541 files
+│   ├── Cpe_Elz\*.wav             # Cape Elizabeth, 46 files
+│   ├── LimeKiln\*.wav            # 145 files
+│   ├── StraitofGeorgia\*.wav     # 40 files (added later)
+│   └── Tekteksen\*.wav           # 143 files (added later)
+├── windows\                      # src/DCLDE/windows.py + perch.py; rows listed in outputs/dclde/(random_)windows.csv
+│   ├── waveforms.npy             # 16,546 labelled 5 s windows (32 kHz, float16), row order of windows.csv
+│   ├── random_waveforms.npy      # 2,500 unlabelled random windows (500 per deployment), per-site normalisation only
+│   ├── perch_v2.npy, perch_v2_random.npy          # Perch 2.0 embeddings of both (1536-d)
+│   ├── perch_v2_sliding.npy, sliding_windows.csv  # every 2.5 s through Tekteksen + Strait of Georgia (gap check)
+│   ├── perch_umap_xy.npy         # UMAP of perch_v2.npy → outputs/dclde/perch_umap.png
+│   └── effnet_test_<Dataset>_seed42.pt            # EfficientNet per held-out deployment (experiment.py → fewshot.py)
+└── listen\                       # 77 top-scoring "negatives" exported for a listening check that was dropped (unused)
+```
 
 ## Pipeline
+
+**Preprocessing is separate for the two datasets.** `Preprocess.ipynb` (code in `src/preprocess/`) handles only
+Watkins: it cleans the clips, makes the splits and saves one spectrogram per clip. DCLDE has no notebook; its
+preprocessing is four scripts in `src/DCLDE/`: `rules` → `download` → `windows` → `perch` (embeddings). It saves no
+spectrograms: the 5 s windows are stored once as audio (`waveforms.npy`) so both models get exactly the same input;
+Perch embeds them, and EfficientNet makes each log-mel spectrogram on the fly (`experiment.py`).
+
+**Watkins** (notebooks):
 
 1. `Preprocess.ipynb`: cleaning → splits → spectrograms
 2. `Dataset_exploration.ipynb`
@@ -153,6 +182,15 @@ env var `DCLDE_AUDIO`), downloaded by `src/DCLDE/download.py`; the file list is 
 Command-line equivalents: `python -m src.preprocess.clean`, `python -m src.preprocess.split`,
 `python -m src.preprocess.preprocess`, `python -m src.EfficientNet.train --split main --run EfficientNet_01`,
 `.venv-perch\Scripts\python -m src.Perch.embed`.
+
+**DCLDE** (scripts: `.venv\Scripts\python -m src.DCLDE.<script> <step>`, Perch steps with `.venv-perch`):
+
+1. `summary`, then `rules`: per-deployment summary, and the task / label / split rules applied to `Annotations.csv`
+2. `download`: the chosen subset's audio (MD5-checked, resumable)
+3. `windows`, then `windows random`: labelled 5 s windows with their splits, and the unlabelled random windows
+4. `perch embed`, `perch embed_random`, `perch embed_sliding`: Perch 2.0 embeddings of the three window sets
+5. `experiment perch|effnet|effnet_sitenorm|report` and `perch check`, then `scaling`, `improve`, `fewshot` and
+   `checks` (their steps are in each script's docstring)
 
 ## Data
 
@@ -363,6 +401,9 @@ See `Models/Evaluation.ipynb`, `outputs/evaluation/final_comparison.png`.
   recordings are held out, which the paper did not do.
 - **Unseen sessions** (neighbouring tapes joined, 26 species): Perch 0.38 vs EfficientNet 0.25 macro-F1, so the
   gap grows when the split gets stricter (see [Are the recordings independent sessions?](#are-the-recordings-independent-sessions)).
+- **How sure** (`src/Perch/compare_ci.py` → `outputs/evaluation/perch_vs_efficientnet_ci.csv`, paired bootstrap over
+  test sessions / recordings): Perch − EfficientNet +0.13 macro-F1 on unseen sessions (95 % CI 0.06 to 0.22), +0.06
+  on unseen recordings (−0.004 to 0.12, borderline).
 - Per species the picture is mixed: Perch is better on 18 of 34 species; 5 (Perch) and 6 (EfficientNet) species
   get F1 ≈ 0. The two models fail on different species.
 - Everything on unseen recordings is far below the seen-recording numbers: generalization to new recording
@@ -514,7 +555,9 @@ Elizabeth but not on Barkley Canyon (second round).
   positives come mostly from one encounter that was annotated only in part
   ([second round](#second-round-how-sure-are-the-numbers-and-what-else-helps)). It is the hardest deployment even by
   file (0.90 / 0.93) mainly because its calls are hard to detect: Perch, trained on the other four, finds 60 % of
-  the 5 s windows that hold an annotated call (Strait of Georgia 87 %).
+  the 5 s windows that hold an annotated call (Strait of Georgia 87 %). Its calls are also low: 65 % of its killer whale
+  annotation boxes end below 1.6 kHz, against under 1 % at Barkley Canyon, Lime Kiln and Strait of Georgia
+  (`checks.py freq` → `annotation_freq.csv`; Cape Elizabeth's boxes carry no usable frequencies).
 - **With four training deployments Perch is ahead on all five** (first version: EfficientNet ahead on Barkley
   Canyon), beyond day-to-day noise at Strait of Georgia and Tekteksen (second round).
 
